@@ -282,6 +282,19 @@ def review_matter(m:dict):
             add('UNPROVEN_CHARGE_DISCHARGE',['R2','R3','R4'],f'Claimed {state} for charge {c.get("id","unknown")}','Satisfactory executed/recorded discharge and full scope of release','Obtain discharge evidence and verify registration / lender acceptance',c.get('evidence_ref'),blocker=True,document_id=c.get('evidence_document_id'),locator=c.get('evidence_locator'))
         elif state not in ('vacated','discharged','redeemed','released'):
             add('OUTSTANDING_CHARGE',['R2','R3','R4'],f'Charge {c.get("id","unknown")} not proven discharged','Redemption and release mechanism','Seek documentary release and assess lender priority',c.get('evidence_ref'),blocker=True,document_id=c.get('evidence_document_id'),locator=c.get('evidence_locator'))
+    from .building_society_execution import screen_execution
+    for index, record in enumerate(m.get('building_society_executions', []), 1):
+        screened = screen_execution(**{key: record.get(key) for key in (
+            'execution_date', 'method', 'signatories', 'witnessed', 'attested',
+            'expressed', 'delivery', 'application_date', 'form')})
+        for message in screened['findings']:
+            add('BUILDING_SOCIETY_EXECUTION_REVIEW', ['R2', 'R3', 'R4'],
+                f'Building society record {index}: {message}',
+                'Original instrument, capacity, authority, execution and delivery evidence',
+                'Review the applicable route and evidence with a qualified practitioner',
+                record.get('evidence_ref'), blocker=True,
+                document_id=record.get('evidence_document_id'), locator=record.get('evidence_locator'))
+            issues[-1]['authority_url'] = 'https://www.gov.uk/government/publications/execution-of-deeds/practice-guide-8-execution-of-deeds'
     for code, message, source in identity_findings(m.get('identity_verifications', [])):
         add(code, ['R2','R4'], message, 'Professional status and identity evidence', 'Review identity route and professional evidence with practitioner', blocker=True)
         issues[-1]['authority_url'] = SOURCE_URLS[source]

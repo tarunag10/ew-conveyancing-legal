@@ -13,7 +13,7 @@
 | Auction, buy-to-let, bridging, corporate borrowers, ILA | Yes (reference and checklist) | No lender-specific Part 2 content, approved security package or lawyer certification |
 | Leasehold, building safety, commercial, VAT/TOGC | Yes (reference) | Specialist provisions require matter-specific review |
 | Forms library (100 entries) | Yes (index) | TR1 Word and PDF hashes checked on 28 November 2026; other binary revisions and panel coverage remain selective |
-| Dated source registry (83) | Yes | General source-check baseline 27 Oct 2026, later checks separately dated; 66 rule records indexed, legal sign-off remains outstanding |
+| Dated source registry (84) | Yes | General source-check baseline 27 Oct 2026, later checks separately dated; 67 rule records indexed, legal sign-off remains outstanding |
 | Buyer-side completion money reconciliation | Yes, executable | Input-only; actual client account/lender evidence not confirmed |
 | Narrow basic residential SDLT/LTT calculator | Yes, executable | Illustrative bands with freshness warnings; complex cases refused |
 | Selected statutory days / OS priority date | Yes, executable | Holiday list required; contractual notice analysis manual |
