@@ -98,6 +98,7 @@ def main(argv=None):
     p=sub.add_parser('workflow');p.add_argument('profile',nargs='?');p.add_argument('--list',action='store_true');p.add_argument('--output',help='New workflow JSON path; never overwrites an existing file')
     p=sub.add_parser('export-actions');p.add_argument('file');p.add_argument('output')
     p=sub.add_parser('review');p.add_argument('file')
+    p=sub.add_parser('building-society-execution');p.add_argument('file',help='JSON object with one building society execution record')
     p=sub.add_parser('completion');p.add_argument('file')
     p=sub.add_parser('sdlt-assess');p.add_argument('file')
     p=sub.add_parser('tax-estimate');p.add_argument('--jurisdiction',choices=['england','wales'],required=True);p.add_argument('--price',required=True);p.add_argument('--as-of',required=True);p.add_argument('--additional',action='store_true');p.add_argument('--acknowledge-simple',action='store_true');p.add_argument('--complexity',action='append',default=[])
@@ -123,6 +124,10 @@ def main(argv=None):
         elif args.command in ('review','completion'):
             j=json.loads(Path(args.file).read_text(encoding='utf-8'))
             result=review_matter(j) if args.command=='review' else completion(j)
+        elif args.command=='building-society-execution':
+            record=json.loads(Path(args.file).read_text(encoding='utf8'))
+            reviewed=review_matter({'building_society_executions':[record]})
+            result={'status':'review_required','legal_approval':False,'issues':reviewed['issues'],'completion_blockers':reviewed['completion_blockers']}
         elif args.command=='sdlt-assess':
             from .sdlt import estimate_assessed_sdlt
             result=estimate_assessed_sdlt(json.loads(Path(args.file).read_text(encoding='utf8')))
