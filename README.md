@@ -17,6 +17,8 @@ For the shortest supported install route in each host, see [Install the public s
 
 See the [capability and validation matrix](docs/CAPABILITIES.md) for implementation status, evidence and limits, and [source-watch coverage](docs/SOURCE_WATCH_COVERAGE.md) for monitoring gaps.
 
+See the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for release blockers, work in progress and pilot acceptance criteria.
+
 ## What is included
 
 - 15 stages for intake, CDD/AML, title, searches, enquiries, finance, reporting, exchange, completion, tax, registration and closing. Each workflow output includes stage-specific deliverables and fillable evidence, findings, actions, client/lender decisions and human-review records. **39 transaction profiles**, including commercial, auction, unregistered, bridging, corporate, transfers, shared ownership and development.
