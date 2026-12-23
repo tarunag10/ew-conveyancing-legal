@@ -176,3 +176,7 @@ For funding, record `financials.source_document_ids` explicitly. Unlinked legacy
 Supply a GBP ledger with a non-empty expected array and an actual array, which can be empty. Use stable line IDs, pseudonymous party and facility IDs and positive integer pence. Split shared payments by funding pool. Advances and confirmed client funds are incoming. Seller balances net of deposit, costs and tax are outgoing. Each facility must balance separately. Never enter bank credentials or account numbers. An arithmetic match never authorises release.
 
 The update command replaces each supplied section in full. Preserve the ledger, source links and reopened requirements when editing. The CLI refuses duplicate JSON keys, missing conditional dependencies and cycles. Review the audit after a change and regenerate any exported reports, which are static snapshots.
+
+## Enquiries and replies
+
+See the [enquiry register](ENQUIRY_REGISTER.md) for tracker import, the fictional replay, revised answers, lender referrals and follow-up drafts.

@@ -468,6 +468,13 @@
       "items": {
         "$ref": "#/$defs/revisionEvent"
       }
+    },
+    "enquiry_events": {
+      "type": "array",
+      "description": "Append-only. Event order, version and evidence links are checked on replay.",
+      "items": {
+        "$ref": "#/$defs/enquiryEvent"
+      }
     }
   },
   "$defs": {
@@ -927,6 +934,37 @@
         "owner"
       ],
       "additionalProperties": false
+    },
+    "enquiryEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "kind",
+        "data"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+        },
+        "kind": {
+          "enum": [
+            "question",
+            "revise",
+            "approve",
+            "dispatch",
+            "reply",
+            "refer",
+            "lender",
+            "determine"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "minProperties": 1
+        }
+      }
     }
   },
   "additionalProperties": true

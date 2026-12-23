@@ -1,0 +1,15 @@
+{
+  "matter_id": "DEMO-REPLIES",
+  "events": [
+    {"event_id":"E2","kind":"reply","data":{
+      "question_id":"Q1","version":"V1","id":"R2","status":"answered",
+      "document_id":"D3","locator":"paragraph 1","received_on":"2026-12-04",
+      "answers":{"route":"West","plan":"Plan A"}
+    }},
+    {"event_id":"H1","kind":"determine","data":{
+      "question_id":"Q1","version":"V1","reply_id":"R2","result":"satisfied",
+      "reason":"Correction reconciles the earlier east reference with C2. Plan A identified.",
+      "reviewed_at":"2026-12-05","reviewed_by":"Synthetic reviewer","reconciled_replies":["R1","R2"]
+    }}
+  ]
+}

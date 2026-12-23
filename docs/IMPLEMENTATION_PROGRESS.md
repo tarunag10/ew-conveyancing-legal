@@ -36,3 +36,9 @@ The [diary protocol](TRANSACTION_DIARY.md) covers the shared calendar adapter, r
 Migration changes unlabelled holiday arrays to illustrations only. Missing coverage or receipt yields an unresolved row. Check the winter example, live rule and calendar before use. The calculator cannot independently confirm the completeness of a supplied calendar, an external grant or the meaning of a service clause. No automatic filing, external reminders or contract interpretation.
 
 Python 3.12 with structured PDF enabled ran 631 tests, 626 passed and five official Word checks were unavailable. The formal bridge ran 12, 11 passed and one skipped without Lake. All 15 focused diary tests passed, along with plan, release, workbench, CLI, agent and offline benchmark checks. Further work includes specialised contractual calendars and independently reviewed live transaction examples. B4 is the next implementation slice.
+
+## 23 December 2026 | B4 enquiry reconciliation
+
+The [enquiry register](ENQUIRY_REGISTER.md) now imports fresh initial enquiry trackers, proposes internal questions from review issues and records separate draft approval, dispatch, replies, referral, lender decision and practitioner determination events. Explicit source revision links control reopening. Stage-specific blocker lists are confined to recorded enquiries. Free-text detection is heuristic. A practitioner must map unstructured replies, judge legal sufficiency and verify authority.
+
+Python 3.12 with structured PDF enabled ran 656 tests, 651 passed and five official Word cases skipped. The formal bridge ran 12, 11 passed and one skipped without Lake. All 25 new tests passed, including the four tracker profiles and the fictional access correction replay. The example dashboard and six-event audit were reproduced. Plan, release, CLI, workbench, agent and evaluation self-checks passed. B6 remains open for a full 15-stage replay and independent reviews.

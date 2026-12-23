@@ -113,7 +113,11 @@ def build_parser():
     q.add_argument('matter');q.add_argument('--field',required=True);q.add_argument('--value',required=True);q.add_argument('--document-id',required=True);q.add_argument('--locator',required=True)
     q=sub.add_parser('update-data',help='Apply a controlled manual factual patch, never lawyer approval')
     q.add_argument('matter');q.add_argument('--patch',required=True)
-    for key in ('review','deadlines','accounting','security-map','form-preflight'):
+    for key in ('record-enquiries', 'import-enquiries'):
+        q=sub.add_parser(key, help='Append reviewed events or import a fresh initial enquiry tracker')
+        q.add_argument('matter')
+        q.add_argument('input')
+    for key in ('review','enquiries','deadlines','accounting','security-map','form-preflight'):
         q=sub.add_parser(key);q.add_argument('matter');q.add_argument('--output')
     q=sub.add_parser('post-completion');q.add_argument('matter');q.add_argument('--as-of');q.add_argument('--output')
     q=sub.add_parser('requisitions');q.add_argument('matter');q.add_argument('--as-of');q.add_argument('--output')
@@ -146,6 +150,17 @@ def main(argv=None):
             m=read_matter(args.matter);expected=digest(m)
             obs_add(m,args.field,args.value,args.document_id,args.locator)
             result=write_matter(args.matter,m,'observation_added',{'field':args.field,'document_id':args.document_id},expected_revision=expected)
+        elif action in ('record-enquiries', 'import-enquiries'):
+            from .enquiries import append_batch, from_schedule
+            m = read_matter(args.matter)
+            expected = digest(m)
+            payload = read_json(args.input)
+            if action == 'import-enquiries':
+                payload = from_schedule(m, payload)
+            ids = append_batch(m, payload)
+            result = {'appended': ids, 'external_actions': 0}
+            if ids:
+                result['save'] = write_matter(args.matter, m, action, {'event_ids': ids}, expected_revision=expected)
         elif action=='update-data':
             m=read_matter(args.matter);expected=digest(m);patch=read_json(args.patch)
             result=write_matter(args.matter,merge_manual(m,patch),'manual_data_patch',{'fields':sorted(patch)},expected_revision=expected)
@@ -165,6 +180,8 @@ def main(argv=None):
         else:
             m=read_matter(args.matter);lr=lender_data()
             if action=='review': result=save_output(review(m,lr),args.output)
+            elif action=='enquiries':
+                result=save_output(review(m,lr)['enquiries'],args.output)
             elif action=='deadlines':
                 matches=lender_lookup(m.get('lender',{}).get('name',''),lr).get('matches',[])
                 result=save_output(deadlines(m,matches[0] if len(matches)==1 else None),args.output)
