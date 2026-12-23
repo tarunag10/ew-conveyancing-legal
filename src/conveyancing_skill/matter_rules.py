@@ -760,6 +760,13 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
             linked = row["evidence"]
             issues.append(issue("DIARY-" + row["key"], row["title"] + " unresolved", "high",
                                 [linked["document_id"]] if linked else [], row["notes"], row["owner"]))
+    from .enquiries import project
+    register = project(m, issues)
+    for row in register['items']:
+        if row['flags']:
+            refs = [r['document_id'] + ' ' + r['locator'] for r in row['references']]
+            issues.append(issue('ENQUIRY-' + row['id'], 'Open enquiry for ' + row['issue_id'], 'high',
+                                refs, row['next_action']))
     tasks=[{'issue_id':x['id'],'action':x['suggested_action'],'status':'outstanding','owner':x['owner'],'deadline':None} for x in issues]
     by_id = {task['issue_id']: task for task in tasks}
     for row in dd['deadlines']:
@@ -774,7 +781,7 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
             'review_type':'supervised_preflight_not_legal_opinion','issue_count':len(issues),
             'risk_level':max((x['severity'] for x in issues),key=lambda x:RISK[x],default='info'),
             'issues':issues,'requirements':reqsummary,'lender':lender_result,'securities_count':len(m.get('securities',[])),
-            'evidence_revisions':summary(m),'financial_reconciliation':financial,'deadlines':dd,'actions':tasks,
+            'enquiries':register,'evidence_revisions':summary(m),'financial_reconciliation':financial,'deadlines':dd,'actions':tasks,
             'ready_to_certify':False,'ready_to_exchange':False,'ready_to_release_funds':False,'ready_to_file':False,
             'authority_sources':AUTHORITIES,
             'limitations':['AI cannot certify title, confirm true lender consent, verify client account funds or file forms.',

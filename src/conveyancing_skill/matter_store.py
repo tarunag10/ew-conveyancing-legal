@@ -98,6 +98,12 @@ def validate_matter(m: dict) -> list[str]:
     if not errors:
         from .revisions import validation_errors
         errors.extend(validation_errors(m))
+        if 'enquiry_events' in m:
+            from .enquiries import replay
+            try:
+                replay(m)
+            except ValueError as exc:
+                errors.append(str(exc))
         from .diary import Diary
         try:
             Diary().project(m)
@@ -291,6 +297,10 @@ def write_matter(path: str|Path,m:dict, action:str='revision',detail:dict|None=N
             raise MatterError('Matter changed or already exists; reload and review before retrying')
         if old is not None and old.get('review',{}).get('decision') in ('approved','lawyer-approved'):
             raise MatterError('Cannot automatically overwrite a lawyer-approved matter')
+        if old and old.get('enquiry_events'):
+            prior_events = old['enquiry_events']
+            if m.get('enquiry_events', [])[:len(prior_events)] != prior_events:
+                raise MatterError('Cannot rewrite enquiry history')
         event={'seq':len(history)+1,'at':timestamp(),'action':action,
                'prev_hash':prior['event_hash'] if prior else 'GENESIS','old_matter_hash':old_hash,
                'new_matter_hash':digest(m),'detail':detail or {}}

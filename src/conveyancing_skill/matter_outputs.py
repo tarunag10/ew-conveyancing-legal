@@ -13,6 +13,17 @@ from .matter_store import MatterError, publish_text
 from .matter_intelligence import current_observations
 
 DRAFTS = {
+ 'enquiry-follow-ups': {
+  'subject':'$reference: outstanding replies',
+  'body':'''Dear Colleagues,
+
+Please address the following outstanding points against the numbered enquiries.
+
+$issues
+
+Kind regards,
+[Authorised fee earner / firm signature]'''},
+
  'lender-report': {
   'subject':'Matter $reference: lender decision requested on outstanding title/security matters',
   'body':"""Dear Lender Solicitor,
@@ -208,17 +219,23 @@ def _observed(m:dict,field:str)->str:
 
 def draft(matter:dict,report:dict,kind:str)->dict:
     if kind not in DRAFTS:raise MatterError('Unknown draft kind; available: '+', '.join(sorted(DRAFTS)))
+    visible = [x for x in report['issues'] if not x['id'].startswith('ENQUIRY-')]
     data={
         'reference':matter['matter_id'],
         'property':_observed(matter,'property_address'),
         'borrower':_observed(matter,'buyer_name'),
-        'issues':'\n'.join(f"{i}. {x['title']}\n   Proposed next step: {x['suggested_action']}\n   Evidence: {', '.join(x.get('evidence_refs') or []) or '[VERIFY SOURCE]'}" for i,x in enumerate(report['issues'][:16],1)) or '[No verified outstanding list supplied; manual review required]'
+        'issues':'\n'.join(f"{i}. {x['title']}\n   Proposed next step: {x['suggested_action']}\n   Evidence: {', '.join(x.get('evidence_refs') or []) or '[VERIFY SOURCE]'}" for i,x in enumerate(visible[:16],1)) or '[No verified outstanding list supplied; manual review required]'
     }
+    included = min(16, len(visible))
+    if kind == 'enquiry-follow-ups':
+        drafts = [r['follow_up'] for r in report['enquiries']['items'] if r['follow_up']]
+        included = len(drafts)
+        data['issues'] = '\n\n'.join(drafts) or '[No current follow-up points. Do not send.]'
     t=DRAFTS[kind]
     return {'draft_type':kind,'subject':Template(t['subject']).safe_substitute(data),
             'body':Template(t['body']).safe_substitute(data),
             'status':'DRAFT ONLY – NOT APPROVED OR SENT',
-            'open_issues_included':min(16,len(report['issues'])),'unlisted_issues':max(0,len(report['issues'])-16),
+            'open_issues_included':included,'unlisted_issues':max(0,len(report['issues'])-included),
             'warnings':['Review legal scope, actual parties, names, references, dates and all evidence before use.',
                         'No email, certification, undertaking or filing is sent by this command.']}
 
@@ -260,6 +277,20 @@ def _diary_detail(row):
     return " · ".join(detail)
 
 
+def _enquiry_lines(report):
+    register = report.get("enquiries", {})
+    for row in register.get("items", []):
+        flags = ", ".join(row["flags"]) or "no open flags"
+        yield (f"{row['id']} ({row['issue_id']}, {row['version']}) · {row['stage']} · {row['phase']} · "
+               f"lender {row['lender']['status']} · {flags}. {row['next_action']}")
+        if row["follow_up"]:
+            yield "Follow-up draft for review. " + row["follow_up"].replace("\n", " ")
+    if register.get("items"):
+        for key in ("exchange", "completion"):
+            yield key.title() + " enquiry blockers · " + (", ".join(register[key+"_blockers"]) or "none recorded")
+        yield register["scope"]
+
+
 def markdown_report(report:dict)->str:
     lines=[f"# Matter {report['matter_id']}: preflight review",'',
            '> DRAFT, UNSUPERVISED: not a title certificate, lender consent or completion authority.', '',
@@ -273,6 +304,9 @@ def markdown_report(report:dict)->str:
     lines.extend(['## Deadlines',''])
     for d in report['deadlines']['deadlines']:
         lines.append(f"- {d['title']}: **{d['due_date'] or 'Unresolved'}**. {_diary_detail(d)}")
+    enquiries = list(_enquiry_lines(report))
+    if enquiries:
+        lines.extend(['', '## Enquiry register', '', *('- ' + line for line in enquiries)])
     revisions = list(_revision_lines(report))
     if revisions:
         lines.extend(['', '## Evidence revisions', '', *('- ' + line for line in revisions)])
@@ -302,7 +336,7 @@ def html_dashboard(report:dict)->str:
         refs=escape('; '.join(x.get('evidence_refs') or []))
         rows.append('<tr><th scope="row">'+escape(x['id'])+'</th><td>'+escape(x['severity'])+'</td><td>'+escape(x['title'])+'</td><td>'+refs+'</td><td>'+escape(x['suggested_action'])+'</td></tr>')
     detail = ''
-    for heading, entries in [('Evidence revisions', _revision_lines(report)),
+    for heading, entries in [('Enquiry register', _enquiry_lines(report)), ('Evidence revisions', _revision_lines(report)),
                              ('Financial reconciliation', _finance_lines(report))]:
         items = ''.join('<li>' + escape(line) + '</li>' for line in entries)
         if items:

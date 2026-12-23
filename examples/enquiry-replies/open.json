@@ -1,0 +1,19 @@
+{
+  "matter_id": "DEMO-REPLIES",
+  "events": [
+    {"event_id":"V1","kind":"question","data":{
+      "id":"Q1","issue_id":"ACCESS","stage":"exchange",
+      "question":"Please identify the access route and provide the plan.",
+      "parts":{"route":"Which route?","plan":"Which supporting plan?"},
+      "expected":{"route":"West"},
+      "sources":[{"document_id":"D1","locator":"C2"}]
+    }},
+    {"event_id":"A1","kind":"approve","data":{"question_id":"Q1","version":"V1","actor":"Synthetic reviewer","date":"2026-12-01","reference":"review-1"}},
+    {"event_id":"S1","kind":"dispatch","data":{"question_id":"Q1","version":"V1","actor":"Synthetic clerk","date":"2026-12-02","reference":"dispatch-log-1"}},
+    {"event_id":"E1","kind":"reply","data":{
+      "question_id":"Q1","version":"V1","id":"R1","status":"partial",
+      "document_id":"D2","locator":"paragraph 1","received_on":"2026-12-03",
+      "answers":{"route":"East","plan":"To follow"}
+    }}
+  ]
+}
