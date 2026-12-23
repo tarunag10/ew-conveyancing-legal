@@ -31,7 +31,7 @@
             "properties": {
               "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{2,79}$"},
               "stage": {"type": "string"},
-              "kind": {"enum": ["review", "instruction", "event", "lender_response", "register", "deed"]},
+              "kind": {"enum": ["review", "instruction", "event", "lender_response", "register", "deed", "retract"]},
               "reviewer": {"type": "string", "minLength": 1},
               "date": {"type": "string", "format": "date"},
               "note": {"type": "string", "minLength": 1},

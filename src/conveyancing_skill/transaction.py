@@ -10,6 +10,7 @@ from .matter_store import MatterError, digest, safe_id
 
 FIELDS = {
     'review': {'decision'},
+    'retract': {'record_id'},
     'event': {'event'},
     'deed': {'required_id'},
     'register': {'title_number', 'lender_id', 'other_entries'},
@@ -49,6 +50,7 @@ def validate_log(m):
     stages = {s['id'] for s in workflow(log['profile'])['stages']}
     docs = {d['document_id']: d for d in m['documents']}
     seen = set()
+    retractable = {}
     for row in log['records']:
         require(isinstance(row, dict) and isinstance(row.get('kind'), str)
                 and row['kind'] in FIELDS, 'Unknown transaction record')
@@ -71,7 +73,12 @@ def validate_log(m):
                     and type(ref['revision']) is int and ref['revision'] == doc.get('revision', 1),
                     'Evidence revision mismatch')
         stage = row['stage']
-        if kind == 'review':
+        if kind in ('register', 'deed', 'event'):
+            retractable[row['id']] = stage
+        if kind == 'retract':
+            require(retractable.pop(row['record_id'], None) == stage,
+                    'Retraction requires a prior unretracted register, deed or event in the same stage')
+        elif kind == 'review':
             require(row['decision'] in ('reviewed', 'reopened', 'not_applicable'), 'Invalid review decision')
         elif kind == 'event':
             require(EVENTS.get(stage) == row['event'], 'Invalid transaction event')
@@ -165,13 +172,19 @@ def transaction(m, profile, as_of, directory=None):
     registers = {}
     deeds = {}
     events = set()
+    retired = {r['record_id']: r['id'] for r in log['records'] if r['kind'] == 'retract'}
     for row in log['records']:
         stage = stages[row['stage']]
         stale = any(docs[r['document_id']].get('superseded_by') for r in row['references'])
         if row['kind'] in ('review', 'register'):
             stale = stale or scope(m, row) != row['scope_hash']
-        item = dict(row, stale=stale)
+        item = dict(row, stale=stale, retracted_by=retired.get(row['id']))
         stage['records'].append(item)
+        if item['retracted_by']:
+            continue
+        if row['kind'] == 'retract' and stale:
+            flag('HISTORY-' + row['id'], 'Retraction evidence superseded',
+                 'Recheck the correction against current evidence.', row['references'])
         if row['kind'] == 'review':
             stage['decision'] = item
         elif row['kind'] == 'event' and not stale:

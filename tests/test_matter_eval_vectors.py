@@ -364,3 +364,23 @@ class FinancedPurchaseVectors(unittest.TestCase):
             self.assertFalse(result['closure_authorised'])
             self.assertTrue(all(s['status'] in ('blocked', 'outstanding') for s in result['stages']))
         self.assertEqual(self.m, before)
+
+    def test_retract_mistyped_title_keeps_audit_and_expected_scope(self):
+        self.m['registration'] = {'title_numbers': ['AB123']}
+        self.add('D11', 'official_register', 'AB123 L1')
+        typo = entry('typo', 'registration', 'register', 'D11', title_number='AB132',
+                     lender_id='L1', other_entries='matched')
+        retract = entry('fix', 'registration', 'retract', 'D11', record_id='typo')
+        with self.assertRaises(ValueError):
+            record(self.m, PROFILE, [retract])
+        record(self.m, PROFILE, [typo])
+        self.assertEqual(transaction(self.m, PROFILE, AS_OF)['register_comparison']['AB132'], 'unexpected_title')
+        record(self.m, PROFILE, [retract])
+        with self.assertRaises(ValueError):
+            record(self.m, PROFILE, [dict(retract, id='second')])
+        self.assertEqual(transaction(self.m, PROFILE, AS_OF)['register_comparison'], {'AB123': 'missing'})
+        record(self.m, PROFILE, [dict(typo, id='correct', title_number='AB123')])
+        report, issues = self.checkpoint('corrected')
+        self.assertEqual(report['register_comparison'], {'AB123': 'matched'})
+        self.assertNotIn('REG-COMPARE-AB132', issues)
+        self.assertEqual(report['stages'][13]['records'][0]['retracted_by'], 'fix')
