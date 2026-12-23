@@ -1,0 +1,17 @@
+{
+  "description": "All parties, property identifiers, records and dates are fictional.",
+  "records": [
+    {"id":"A1","kind":"extension_request","date":"2027-04-06","verified":true,"contract":"PINE","title":"FICT-P1","new_date":"2027-04-20"},
+    {"id":"B1","kind":"extension_agreement","date":"2027-04-07","verified":true,"contract":"PINE","title":"FICT-P1","new_date":"2027-04-20"},
+    {"id":"C1","kind":"undertaking_ack","date":"2027-04-08","verified":true,"contract":"PINE","title":"FICT-P1"},
+    {"id":"D1","kind":"corrected_schedule","date":"2027-04-09","verified":true,"facility":"DEMO-FACILITY","titles":["FICT-P1","FICT-E2"]},
+    {"id":"D2","kind":"funding_review_permission","date":"2027-04-09","verified":true,"facility":"DEMO-FACILITY","titles":["FICT-P1","FICT-E2"]}
+  ],
+  "packets": {"A":["A1"],"B":["A1","B1"],"C":["A1","B1","C1"],"D":["A1","B1","C1","D1","D2"]},
+  "expected": {
+    "A":{"pine_extension":"REQUEST_ONLY","pine_ack":"NO_ACK_EVIDENCE","funding":"EVIDENCE_INCOMPLETE"},
+    "B":{"pine_extension":"AGREED_DATE","pine_ack":"NO_ACK_EVIDENCE","funding":"EVIDENCE_INCOMPLETE"},
+    "C":{"pine_extension":"AGREED_DATE","pine_ack":"ACKNOWLEDGED_ONLY","funding":"EVIDENCE_INCOMPLETE"},
+    "D":{"pine_extension":"AGREED_DATE","pine_ack":"ACKNOWLEDGED_ONLY","funding":"READY_FOR_SOLICITOR_REVIEW"}
+  }
+}
