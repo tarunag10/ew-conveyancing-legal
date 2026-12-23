@@ -15,10 +15,10 @@ def fixture(name):
     return json.loads((EXAMPLES / name / "Reviewed_Input.json").read_text())
 
 
-@unittest.skipUnless(sys.platform == "linux", "Secure revision publication requires Linux")
+@unittest.skipUnless(sys.platform in {"linux", "darwin"}, "Secure revision publication requires Linux or macOS")
 class InitialEnquiriesTests(unittest.TestCase):
     def setUp(self):
-        self.temp = TemporaryDirectory(dir="/tmp")
+        self.temp = TemporaryDirectory(dir=Path("/tmp").resolve())
         self.addCleanup(self.temp.cleanup)
         self.output = Path(self.temp.name) / "revision"
 

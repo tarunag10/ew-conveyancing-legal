@@ -4,15 +4,28 @@ from datetime import date
 COMMENCEMENT = date(2027, 1, 1)
 
 
+def calendar_date(value):
+    try:
+        parsed = date.fromisoformat(value)
+    except (ValueError, TypeError):
+        return None
+    return parsed if parsed.isoformat() == value else None
+
+
 def screen_execution(execution_date, method, signatories=(), witnessed=None, attested=None,
                      expressed=None, delivery=None, application_date=None, form=None):
     """Return review findings, never a legal clearance. application_date is not a legal trigger."""
     findings = []
     signatories = signatories or ()
-    try:
-        executed = date.fromisoformat(execution_date) if execution_date else None
-    except (TypeError, ValueError):
-        executed = None
+    executed = calendar_date(execution_date)
+    applied = calendar_date(application_date)
+    if application_date is not None and applied is None:
+        findings.append('application date invalid')
+    if applied and executed and applied < executed:
+        findings.append('application predates execution: verify chronology')
+    form = form.strip().upper() if isinstance(form, str) else None
+    if not isinstance(signatories, (list, tuple)) or not all(isinstance(s, str) for s in signatories):
+        signatories = ()
     if executed is None:
         findings.append('execution date missing or invalid')
     if method in ('two_officers', 'witnessed_director'):
@@ -44,4 +57,5 @@ def screen_execution(execution_date, method, signatories=(), witnessed=None, att
     elif delivery not in ('delivered', 'presumption'):
         findings.append('delivery evidence and any contrary intention require review')
     findings.append('qualified practitioner review of execution, authority and applicable evidence required')
-    return {'findings': findings, 'status': 'review_required', 'legal_approval': False}
+    return {'execution_date': execution_date, 'application_date': application_date,
+            'form': form, 'method': method, 'findings': findings, 'status': 'review_required', 'legal_approval': False}

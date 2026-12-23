@@ -127,7 +127,7 @@ class DraftIntegrationTests(unittest.TestCase):
         from conveyancing_skill.form_outputs import publish
         record = example(); record["pending_first_registration"] = False
         with TemporaryDirectory() as folder:
-            output = Path(folder) / "log.json"
+            output = Path(folder).resolve() / "log.json"
             publish(output, prepare(record))
             result = json.loads(output.read_text())
         self.assertEqual(result["search_from_basis"], record["search_from_basis"])

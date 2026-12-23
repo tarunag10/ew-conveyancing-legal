@@ -7,9 +7,9 @@ from html import escape
 from pathlib import Path
 from string import Template
 import json
-import os
+from io import StringIO
 
-from .matter_store import MatterError
+from .matter_store import MatterError, publish_text
 
 DRAFTS = {
  'lender-report': {
@@ -239,18 +239,19 @@ def markdown_report(report:dict)->str:
     return '\n'.join(lines)
 
 def export_handoff(report:dict,outfile:str,format:str='csv')->dict:
-    path=Path(outfile);path.parent.mkdir(parents=True,exist_ok=True)
+    path=Path(outfile)
     tasks=[{'matter_id':report['matter_id'],'issue_id':x['issue_id'],'action':x['action'],
             'owner':x.get('owner') or '', 'deadline':x.get('deadline') or '',
             'status':x['status'],'external_system_status':'NOT SENT'} for x in report['actions']]
     if format=='csv':
-        with path.open('w',encoding='utf-8',newline='') as f:
-            writer=DictWriter(f,fieldnames=['matter_id','issue_id','action','owner','deadline','status','external_system_status']);writer.writeheader();writer.writerows(tasks)
+        with StringIO(newline='') as f:
+            writer=DictWriter(f,fieldnames=['matter_id','issue_id','action','owner','deadline','status','external_system_status']);writer.writeheader();writer.writerows(
+                {key: "'" + value if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")) else value
+                 for key, value in task.items()} for task in tasks)
+            publish_text(path, f.getvalue())
     elif format=='json':
-        path.write_text(json.dumps({'format':'offline_pending_approval','system':'not_connected','tasks':tasks},indent=2)+'\n',encoding='utf-8')
+        publish_text(path, json.dumps({'format':'offline_pending_approval','system':'not_connected','tasks':tasks},indent=2)+'\n')
     else:raise MatterError('Export format must be csv or json')
-    try:os.chmod(path,0o600)
-    except OSError:pass
     return {'output':str(path),'task_count':len(tasks),'integration':'file_based_manual_handoff_only','remote_updates':0,'status':'PREVIEW_NOT_UPLOADED'}
 
 def html_dashboard(report:dict)->str:

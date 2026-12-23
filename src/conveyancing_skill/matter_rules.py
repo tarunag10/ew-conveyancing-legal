@@ -599,6 +599,17 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
     errors=validate_matter(m)
     if errors:raise MatterError('; '.join(errors))
     issues=[]
+    if m.get('building_society_executions'):
+        from .engine import review_matter
+        result = review_matter({'building_society_executions': m['building_society_executions']})
+        for number, finding in enumerate(result['issues'], 1):
+            entry = issue(f'BUILDING-SOCIETY-{number}', finding['recorded_fact'], 'high',
+                          [finding['evidence_ref']], finding['next_action'], 'solicitor')
+            for field in ('authority_url', 'execution_date', 'application_date', 'form', 'method',
+                          'record_index', 'evidence_location', 'completion_blocker'):
+                if field in finding:
+                    entry[field] = finding[field]
+            issues.append(entry)
     for c in contradictions(m):
         refs=[f"{entry.get('document_id')} {entry.get('locator')}" for variant in c['variants'] for entry in variant]
         issues.append(issue('FACT-'+c['field'].upper(),'Contradictory '+c['field']+' in matter evidence',c['severity'],refs,c['action']))

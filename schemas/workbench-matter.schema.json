@@ -17,6 +17,7 @@
     "review"
   ],
   "properties": {
+    "building_society_executions": {"$ref": "matter.schema.json#/properties/building_society_executions"},
     "schema_version": {
       "const": "1.0.0"
     },

@@ -294,7 +294,13 @@ def review_matter(m:dict):
                 'Review the applicable route and evidence with a qualified practitioner',
                 record.get('evidence_ref'), blocker=True,
                 document_id=record.get('evidence_document_id'), locator=record.get('evidence_locator'))
-            issues[-1]['authority_url'] = 'https://www.gov.uk/government/publications/execution-of-deeds/practice-guide-8-execution-of-deeds'
+            issues[-1].update({k: screened[k] for k in ('execution_date', 'application_date', 'form', 'method')})
+            issues[-1]['record_index'] = index
+            issues[-1]['authority_url'] = (
+                'https://www.gov.uk/government/publications/discharge-of-charges-pg31/practice-guide-31-discharges-of-charges'
+                if screened['form'] in ('DS1', 'DS3') or 'PG31' in message else
+                'https://www.gov.uk/government/publications/execution-of-deeds/practice-guide-8-execution-of-deeds'
+            )
     for code, message, source in identity_findings(m.get('identity_verifications', [])):
         add(code, ['R2','R4'], message, 'Professional status and identity evidence', 'Review identity route and professional evidence with practitioner', blocker=True)
         issues[-1]['authority_url'] = SOURCE_URLS[source]
@@ -332,6 +338,10 @@ def validate_observations(value, schema=None, path='matter'):
            'string':isinstance(value,str),'boolean':type(value) is bool}
     if kind in valid and not valid[kind]:
         raise LegalReviewRequired(f'{path}: expected {kind}')
+    if schema.get('format') == 'date':
+        from .building_society_execution import calendar_date
+        if calendar_date(value) is None:
+            raise LegalReviewRequired(f'{path}: expected a valid YYYY-MM-DD date')
     if 'enum' in schema and value not in schema['enum']:
         raise LegalReviewRequired(f'{path}: unsupported value')
     if kind=='object':

@@ -9,7 +9,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from .matter_store import MatterError, new_matter, read_matter, validate_matter, write_matter, verify_audit, timestamp, digest
+from .matter_store import publish_text, MatterError, new_matter, read_matter, validate_matter, write_matter, verify_audit, timestamp, digest
 from .matter_intelligence import ingest_into, compare_text_files
 from .matter_rules import review, deadlines, lender_lookup, AUTHORITIES, accounting
 from .matter_outputs import draft, export_handoff, html_dashboard, markdown_report, DRAFTS
@@ -23,23 +23,32 @@ def lender_data():
     module=Path(__file__).resolve()
     for root in (module.parents[2],module.parent/'data'):
         candidate=root/'knowledge/lenders/lender-directory.json'
-        if candidate.is_file():return read_json(candidate)
-    return {'lenders':[], 'research_as_of':None, 'warning':'Lender index not installed; verify source packaging.'}
+        if candidate.is_file():
+            data = read_json(candidate)
+            rows = data.get('lenders') if isinstance(data, dict) else None
+            if not isinstance(rows, list) or not rows or not data.get('research_as_of'):
+                raise MatterError('Lender directory is empty, undated or malformed')
+            for row in rows:
+                if not isinstance(row, dict) or not isinstance(row.get('lender'), str) or not row['lender'].strip():
+                    raise MatterError('Invalid lender directory entry')
+                aliases = row.get('aliases', [])
+                if not isinstance(aliases, list) or not all(isinstance(name, str) for name in aliases):
+                    raise MatterError('Invalid lender aliases')
+            return data
+    raise MatterError('Lender index not installed. Verify source packaging.')
 
 def save_output(value,output:str|None,kind='json'):
     data=(json.dumps(value,indent=2,ensure_ascii=False,sort_keys=True)+'\n') if kind=='json' else value
     if output:
-        f=Path(output);f.parent.mkdir(parents=True,exist_ok=True)
-        f.write_text(data,encoding='utf-8')
-        try:f.chmod(0o600)
-        except OSError:pass
+        f=Path(output)
+        publish_text(f, data)
         return {'written':str(f),'kind':kind,'status':'LOCAL OUTPUT ONLY'}
     if kind=='html':return {'html':data,'status':'NOT HOSTED'}
     if kind=='markdown':return {'markdown':data}
     return value
 
 def merge_manual(m:dict,updates:dict)->dict:
-    allowed={'roles','requirements','securities','dates','financials','registration','execution','specialist','lender','post_completion'}
+    allowed={'roles','requirements','securities','building_society_executions','dates','financials','registration','execution','specialist','lender','post_completion'}
     notallowed=set(updates)-allowed
     if notallowed:raise MatterError('Disallowed fields in manual patch: '+', '.join(sorted(notallowed)))
     for k,v in updates.items():
@@ -103,7 +112,9 @@ def main(argv=None):
             result=write_matter(args.matter,merge_manual(m,patch),'manual_data_patch',{'fields':sorted(patch)},expected_revision=expected)
         elif action=='compare':result=save_output(compare_text_files([args.old_document,args.new_document]),args.output)
         elif action=='lender':result=save_output(lender_lookup(args.name,lender_data()),args.output)
-        elif action=='audit':result=verify_audit(args.matter)
+        elif action=='audit':
+            result=verify_audit(args.matter)
+            result['status']='PASS' if result['valid'] else 'FAIL'
         elif action=='validate':
             d=lender_data();lenders=d.get('lenders',[])
             result={'status':'PASS','lender_directory_entries':len(lenders),'verified_lender_snapshot':d.get('research_as_of'),

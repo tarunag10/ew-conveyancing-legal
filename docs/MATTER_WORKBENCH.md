@@ -152,3 +152,11 @@ A statutory default is not a safe one-size-fits-all legal due date: determine tr
 - Do not publish sensitive report files; store outputs only inside the firm’s approved matter system. Users are responsible for completing and confirming all external actions.
 
 See `docs/INTEGRATION_CONTROLS.md` and `docs/ACCESSIBILITY.md` for the next deployment controls.
+
+## Working with audited files and new exports
+
+Keep the JSON matter, its audit log, lock and any recovery journal together. The workbench checks the audit chain and the exact revision under the same lock before generating reports. If the log is missing or the revision differs, preserve all copies, compare with the approved backup and investigate the discrepancy. Do not manufacture a fresh audit for an edited record. The audit command exits 1 on a failed integrity check. An integrity pass conveys no legal approval.
+
+Choose a new filename for each report, draft, dashboard and handoff. On supported private filesystems the workbench stages the complete export privately and creates the final name with a hard link. An existing destination or a filesystem without hard links will prevent publication. Use JSON to preserve literal values when a CSV cell would start with a spreadsheet formula character.
+
+For a building society, supply a manual patch with a building_society_executions array containing records shaped like examples/building-society-execution.json. As with other array updates, include the complete list to retain earlier entries. Use YYYY-MM-DD for known dates and omit unknown dates. Review the original evidence for each entry, including authority and delivery. Check the application and execution dates separately. A reversed chronology prompts review. DS1 and DS3 findings link to PG31. The general deed guidance is PG8.
