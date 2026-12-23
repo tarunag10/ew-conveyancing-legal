@@ -18,6 +18,19 @@ def iso_day(value):
         return False
 
 def screen(records):
+    if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
+        raise ValueError("Expected an array of evidence records")
+    ids = [row.get("id") for row in records]
+    if any(not isinstance(key, str) or not key.strip() or key.strip() != key for key in ids):
+        raise ValueError("Evidence IDs must be nonempty strings without surrounding whitespace")
+    if len(set(ids)) != len(ids):
+        raise ValueError("Evidence IDs must be unique")
+
+    def both_titles(record):
+        titles = record.get("titles")
+        return (isinstance(titles, list) and all(isinstance(t, str) for t in titles)
+                and sorted(titles) == sorted(TITLES.values()))
+
     def valid(r, kind):
         return (r.get("kind") == kind and r.get("verified") is True
                 and isinstance(r.get("id"), str) and bool(r["id"])
@@ -55,16 +68,23 @@ def screen(records):
         }
     # Both title IDs and the exact facility must match. Review permission is not release authority.
     schedules = [r for r in records if valid(r, "corrected_schedule")
-                 and r.get("facility") == FACILITY and sorted(r.get("titles", [])) == sorted(TITLES.values())]
+                 and r.get("facility") == FACILITY and both_titles(r)]
     approvals = [r for r in records if valid(r, "funding_review_permission")
-                 and r.get("facility") == FACILITY and sorted(r.get("titles", [])) == sorted(TITLES.values())]
+                 and r.get("facility") == FACILITY and both_titles(r)]
     funding = status("READY_FOR_SOLICITOR_REVIEW" if schedules and approvals else "EVIDENCE_INCOMPLETE",
                      schedules + approvals)
     return {"contracts": contracts, "funding": funding, "completion": "NOT_AUTHORISED_BY_CHECKER"}
 
 def main():
-    doc = json.loads(Path(sys.argv[1]).read_text())
-    print(json.dumps(screen(doc["records"]), indent=2))
+    if len(sys.argv) != 2:
+        raise SystemExit("Supply one synthetic evidence packet")
+    try:
+        doc = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+        result = screen(doc.get("records") if isinstance(doc, dict) else None)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"Invalid evidence packet: {exc}") from exc
+    print(json.dumps(result, indent=2))
+
 
 if __name__ == "__main__":
     main()

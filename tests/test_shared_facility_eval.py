@@ -70,5 +70,15 @@ class ScopeTests(unittest.TestCase):
     def test_record_order_not_material(self):
         self.assertEqual(screen(packet("D")), screen(list(reversed(packet("D")))))
 
+    def test_reused_evidence_id_cannot_support_two_decisions(self):
+        with self.assertRaises(ValueError):
+            screen([{'id': 'D1'}, {'id': 'D1'}])
+
+    def test_bad_title_scope_cannot_support_funding(self):
+        records = packet('D')
+        for titles in (None, ['FICT-P1', {}], {'FICT-P1': 1, 'FICT-E2': 2}):
+            records[-1]['titles'] = titles
+            self.assertEqual(screen(records)['funding']['state'], 'EVIDENCE_INCOMPLETE')
+
 if __name__ == "__main__":
     unittest.main()
