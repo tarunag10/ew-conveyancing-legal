@@ -69,6 +69,14 @@ def merge_manual(m:dict,updates:dict)->dict:
         if k=='roles' and not isinstance(v,list):raise MatterError('roles must be a list')
         if k in ('requirements','securities','execution') and not isinstance(v,list):raise MatterError(k+' must be an array')
         if k in ('dates','financials','registration','specialist','lender','post_completion') and not isinstance(v,dict):raise MatterError(k+' must be an object')
+        if k == 'dates':
+            old = m.get('dates', {})
+            if not isinstance(v.get('evidence', {}), dict) or not isinstance(v.get('required_triggers', []), list):
+                raise MatterError('Invalid date controls')
+            if set(old.get('evidence', {})) - set(v.get('evidence', {})):
+                raise MatterError('Do not drop diary evidence in a date update')
+            if set(old.get('required_triggers', [])) - set(v.get('required_triggers', [])):
+                raise MatterError('Keep required diary triggers in a date update')
         if k == 'financials':
             for field in ('ledger', 'source_document_ids'):
                 if field in m.get(k, {}) and field not in v:

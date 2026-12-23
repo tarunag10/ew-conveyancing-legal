@@ -4,6 +4,8 @@
 
 **Critical:** this software cannot authenticate the identity of a signatory, establish a deed's valid execution, confirm legal marketability, act as a lawyer, certify lender title, advise a client without professional supervision, verify firm bank accounts, submit an eCoT, file at HMLR/Companies House, or transfer funds. It doesn't execute anything outside local user-selected files. Read the repo licence before use; live client work also requires firm security/AI approval.
 
+Read the [transaction diary protocol](TRANSACTION_DIARY.md) for verified calendar coverage, linked evidence, disputed service, revised offers and post-completion dates.
+
 ## Features now available
 
 | Area | Implemented v0.2.0 | Not implemented / human gate |

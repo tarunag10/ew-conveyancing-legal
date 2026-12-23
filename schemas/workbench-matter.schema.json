@@ -102,7 +102,8 @@
           "items": {
             "type": "string",
             "format": "date"
-          }
+          },
+          "description": "Legacy illustration only. Supply calendar instead to establish coverage."
         },
         "auction_notice": {
           "type": "object",
@@ -113,7 +114,8 @@
             },
             "days": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 3660
             },
             "unit": {
               "enum": [
@@ -121,11 +123,90 @@
                 "working_days",
                 "business_days"
               ]
+            },
+            "received_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "origin": {
+              "enum": [
+                "served_on",
+                "received_on"
+              ]
+            },
+            "counting_convention": {
+              "const": "exclusive_start"
+            },
+            "service_disputed": {
+              "type": "boolean"
             }
           }
+        },
+        "mortgage_offer_expiry": {
+          "type": "string",
+          "format": "date"
+        },
+        "priority_certificate_expiry": {
+          "type": "string",
+          "format": "date"
+        },
+        "registration_deadline": {
+          "type": "string",
+          "format": "date"
+        },
+        "priority_interrupted": {
+          "type": "boolean"
+        },
+        "extension_confirmed": {
+          "type": "boolean"
+        },
+        "required_triggers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "tax_effective_date",
+              "company_charge_created",
+              "priority_search_receipt",
+              "contractual_completion",
+              "agreed_extended_completion",
+              "mortgage_offer_expiry",
+              "registration_deadline",
+              "auction_notice",
+              "target_completion"
+            ]
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "tax_effective_date",
+              "company_charge_created",
+              "priority_search_receipt",
+              "contractual_completion",
+              "agreed_extended_completion",
+              "mortgage_offer_expiry",
+              "registration_deadline",
+              "auction_notice",
+              "target_completion"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/diaryEvidence"
+          }
+        },
+        "calendar": {
+          "$ref": "#/$defs/diaryCalendar"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "not": {
+        "required": [
+          "calendar",
+          "bank_holidays"
+        ]
+      }
     },
     "financials": {
       "type": "object",
@@ -768,6 +849,84 @@
           "uniqueItems": true
         }
       }
+    },
+    "diaryCalendar": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "const": "england-and-wales"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "from": {
+          "type": "string",
+          "format": "date"
+        },
+        "through": {
+          "type": "string",
+          "format": "date"
+        },
+        "holidays": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "date"
+          },
+          "maxItems": 3660
+        }
+      },
+      "required": [
+        "region",
+        "version",
+        "source",
+        "verified_on",
+        "from",
+        "through",
+        "holidays"
+      ],
+      "additionalProperties": false
+    },
+    "diaryEvidence": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disputed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "document_id",
+        "locator",
+        "date",
+        "owner"
+      ],
+      "additionalProperties": false
     }
   },
   "additionalProperties": true

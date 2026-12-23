@@ -28,3 +28,11 @@ PRs #60, #62, #59 and #63 merged. The replacement extraction stack passed Python
 The [evaluation runner](MATTER_EVALUATIONS.md) implements the public text portion of E1 and E2 before W1. It covers all 150 IDs, 450 authored extracts, 750 trials, 15 stage labels, 11 families, 447 expected holds and 303 limited-review controls. The scorer is tested with reference answers, deliberate mutations and mock failures. Human and model performance remain unmeasured. AU06 and LN01 include real checker tests. DEMO-014 covers selected steps 2–8. Complete the missing deed and final-register checks, specialist profiles and mixed-format fixtures before closing E1/E2.
 
 On Python 3.12 with REQUIRE_STRUCTURED_PDF=1 and Pillow, pdfplumber and ReportLab absent, the main suite ran 615 tests with 610 passing and five skipped for missing official Word originals. The formal bridge ran 12 with 11 passing and one skipped for missing Lake. All 18 evaluation test methods passed. The legacy 44-case mock benchmark ran 264 trials and rejected the blanket-blocking mock. No provider was contacted.
+
+## 23 December 2026 | B3 transaction diary
+
+The [diary protocol](TRANSACTION_DIARY.md) covers the shared calendar adapter, receipt and certificate comparison, tax, charge filing, lender notice, contract dates, offer expiry, operative service, registration and requisitions. Explicit evidence links allow selective invalidation when documents change. Reusable projections recompute changed rows. CLI reads start from the audited snapshot.
+
+Migration changes unlabelled holiday arrays to illustrations only. Missing coverage or receipt yields an unresolved row. Check the winter example, live rule and calendar before use. The calculator cannot independently confirm the completeness of a supplied calendar, an external grant or the meaning of a service clause. No automatic filing, external reminders or contract interpretation.
+
+Python 3.12 with structured PDF enabled ran 631 tests, 626 passed and five official Word checks were unavailable. The formal bridge ran 12, 11 passed and one skipped without Lake. All 15 focused diary tests passed, along with plan, release, workbench, CLI, agent and offline benchmark checks. Further work includes specialised contractual calendars and independently reviewed live transaction examples. B4 is the next implementation slice.

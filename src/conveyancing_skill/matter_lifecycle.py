@@ -1,6 +1,7 @@
 """Matter lifecycle views and quality checks. All deadlines are provisional and sources local."""
 from __future__ import annotations
 from .matter_rules import issue,deadlines,as_date,security_preflight
+from .diary import requisition_date
 
 
 def security_map(m:dict)->dict:
@@ -31,14 +32,7 @@ def requisitions(m:dict,as_of:str|None=None)->dict:
     for i,x in enumerate(r,1):
         rid=x.get('id') or f'REQ-{i}';due=as_date(x.get('deadline'),'requisition deadline')
         served=as_date(x.get('issued_on'),'requisition issued_on')
-        extended=as_date(x.get('extension_confirmed_to'),'requisition extension')
-        effective=extended or due
-        warning=[]
-        if not x.get('actual_requisition_ref'):warning.append('Original HMLR requisition/reference not provided.')
-        if not effective:warning.append('No evidenced response deadline; do not calculate a generic period.')
-        if x.get('extension_requested') and not x.get('extension_approval_ref'):
-            warning.append('Requested extension not evidenced as granted; use original deadline unless confirmed.')
-            effective=due
+        effective, warning = requisition_date(x)
         if x.get('status') in ('answered','response_sent') and not x.get('acknowledgement_ref'):
             warning.append('Sending a response does not prove accepted compliance.')
         overdue=bool(effective and ason and effective<ason and x.get('status') not in ('closed_confirmed','cancelled'))
@@ -68,7 +62,9 @@ def post_completion(m:dict,as_of:str|None=None,lender:dict|None=None)->dict:
                       'last_checked':saved.get('last_checked'),
                       'note':'This is an evidence tracker, not a filing or satisfaction certificate.'})
     entry('tax','SDLT/LTT return, payment, certificate or documented exception', True,due_key='sdlt' if m.get('jurisdiction')=='England' else 'ltt')
-    entry('hmlr','HMLR application with correct title, priority and instruments')
+    entry('hmlr','HMLR application with correct title, priority and instruments',due_key='registration')
+    entry('priority','Check priority protection and noon delivery separately',
+          any(row['key'] == 'priority' for row in dd['deadlines']),due_key='priority')
     entry('previous_charge','Discharge previous security/DS1/e-DS1 as applicable')
     entry('tax_certificate','Retain SDLT5/WRA evidence if reportable', bool(r.get('tax_return_required')))
     entry('company_charge','Companies House company charge filing and acceptance',bool(s.get('uk_company_or_llp_borrower')),due_key='mr01')

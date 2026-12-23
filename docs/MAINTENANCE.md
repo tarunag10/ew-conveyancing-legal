@@ -55,3 +55,9 @@ python3.12 -m venv .target-venv
 ```
 
 The audit fails for unresolved findings. See [dependency security review](DEPENDENCY_SECURITY.md).
+
+### Refresh a local Codex plugin
+
+After a verified merge, use a clean checkout with the matching Git tree. Run `python3.12 tools/sync_local_plugin.py` from the repository root or launch `tools/update_conveyancing_plugin.command` on macOS. This updates only the Codex marketplace named conveyancing-legal-skill. It does not publish to a personal cloud plugin or another marketplace.
+
+For a separate local installation use `python3.12 tools/sync_local_plugin.py --home ../.conveyancing-codex`. The script copies only committed regular files, keeps a copy of an existing same-version cache, uses the Codex marketplace and install commands, and compares every installed file with Git. It refuses to replace an unrelated existing marketplace directory. An obsolete missing local source can be repointed to the committed snapshot. Verify the returned tree against `git rev-parse HEAD^{tree}`. Reopen Codex or start a fresh session after updating. An isolated home is separate from the default installation.

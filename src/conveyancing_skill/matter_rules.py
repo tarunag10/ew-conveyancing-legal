@@ -3,7 +3,7 @@ All findings are triage, not lender approval or legal opinion. No external actio
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from .matter_store import MatterError, validate_matter
@@ -45,69 +45,25 @@ def as_date(value:str|None, label:str='date')->date|None:
     try:return date.fromisoformat(value)
     except (TypeError,ValueError) as e:raise MatterError(f'{label} must be YYYY-MM-DD') from e
 
-def days_before(d:date,n:int,kind:str,holidays:list[str]|None)->date|None:
-    if kind in ('working_days','business_days'):
-        if holidays is None:return None
-        h={as_date(x,'bank holiday') for x in holidays};count=0
-        while count<n:
-            d-=timedelta(days=1)
-            if d.weekday()<5 and d not in h:count+=1
-        return d
-    if kind=='calendar_days':return d-timedelta(days=n)
-    return None
+def _date_offset(d, n, kind, holidays, direction):
+    from .deadline_rules import offset
+    if kind not in ("calendar_days", "working_days", "business_days"):
+        return None
+    return as_date(offset(d, n, kind, holidays, direction)["due_date"])
 
-def days_after(d:date,n:int,kind:str,holidays:list[str]|None)->date|None:
-    if kind=='calendar_days':return d+timedelta(days=n)
-    if kind not in ('working_days','business_days') or holidays is None:return None
-    h={as_date(x,'bank holiday') for x in holidays};count=0
-    while count<n:
-        d+=timedelta(days=1)
-        if d.weekday()<5 and d not in h:count+=1
-    return d
 
-def deadlines(m:dict,lender:dict|None=None)->dict:
-    dt=m.get('dates',{})
-    holidays=dt.get('bank_holidays') if isinstance(dt.get('bank_holidays'),list) else None
-    out=[]
-    def add(key,title,d,trigger,auth=None,notes=''):
-        out.append({'key':key,'title':title,'due_date':d.isoformat() if d else None,'trigger':trigger,
-                    'basis':auth,'official_source':AUTHORITIES[auth]['url'] if auth else None,
-                    'status':'provisional_requires_case_check' if d else 'unresolved','notes':notes})
-    effective=as_date(dt.get('tax_effective_date'),'tax_effective_date')
-    if effective:
-        if m.get('jurisdiction')=='England':
-            add('sdlt','SDLT return and payment',effective+timedelta(days=14),'tax_effective_date','hmrc_sdlt','Ordinary notifiable transaction only. Substantial performance and exemptions require solicitor review; banking cut-off may be earlier.')
-        if m.get('jurisdiction')=='Wales':
-            add('ltt','LTT return and payment',effective+timedelta(days=30),'tax_effective_date','wra_ltt','Ordinary notifiable transaction only; any tax due must be received by filing deadline. See https://www.gov.wales/pay-land-transaction-tax; review transaction/date/exclusions and banking cut-offs.')
-    created=as_date(dt.get('company_charge_created'),'company_charge_created')
-    if created and m.get('specialist',{}).get('uk_company_or_llp_borrower') is True:
-        add('mr01','Companies House charge registration',created+timedelta(days=21),'company_charge_created','companies_house_mr01','21-day period begins the day after creation. Confirm charge regime and delivery/acceptance requirements; missed deadlines may need court order.')
-    pr=as_date(dt.get('priority_search_receipt'),'priority_search_receipt')
-    if pr:
-        # Period only calculable with jurisdiction-specific holidays supplied and verified.
-        p=days_after(pr,30,'working_days',holidays)
-        add('priority','Priority search protection period',p,'priority_search_receipt','hmlr_pg12','Actual OS1/OS2 certificate/receipt and working-day bank holidays must be checked. To guarantee day-list entry by expiry, HMLR advises delivery by noon that day; confirm applicability and instructions.')
-    contractual=as_date(dt.get('contractual_completion'),'contractual_completion')
-    current=as_date(dt.get('agreed_extended_completion'),'agreed_extended_completion')
-    if contractual:add('completion_original','Original contractual completion',contractual,'contractual_completion',None,'Read contract, special conditions, exchange evidence and any valid extension.')
-    if current:add('completion_extended','Proposed/agreed extended completion',current,'agreed_extended_completion',None,'Check actual written extension and whether notice, interest and other rights were reserved.')
-    notice=dt.get('auction_notice',{})
-    if notice:
-        signed=as_date(notice.get('served_on'),'auction_notice.served_on')
-        count=notice.get('days')
-        kind=notice.get('unit')
-        if signed and isinstance(count,int) and count>0 and kind in ('calendar_days','working_days','business_days'):
-            add('notice_to_complete','Notice to complete candidate period end',days_after(signed,count,kind,holidays),'auction_notice',None,'Not a legal determination; check contractual time origin/service, excluded days, termination, interest and actual notice wording.')
-        else:add('notice_to_complete','Notice to complete deadline not established',None,'auction_notice',None,'Exact contract terms and proof of service required.')
-    if lender and lender.get('notice') and m.get('dates',{}).get('target_completion'):
-        notice=lender['notice'];target=as_date(dt['target_completion'],'target_completion')
-        minimum=notice.get('minimum');unit=notice.get('unit')
-        if isinstance(minimum,int) and minimum>=0:
-            earliest=days_before(target,minimum,unit,holidays)
-            add('lender_cot_notice','Indicative latest lender CoT/drawdown notice',earliest,'target_completion',None,'Public directory snapshot only; offer, lender business-day counting, portal acceptance and cut-off must be confirmed. Bank holiday list needed for working-day computation.')
-    out.sort(key=lambda x:(x['due_date'] is None,x['due_date'] or '9999'))
-    return {'deadlines':out,'date_engine':'illustrative; actual transaction, statutory trigger and contract must be solicitor-verified',
-            'holidays_supplied':holidays is not None,'sources_checked_on':SOURCE_DATE}
+def days_before(d, n, kind, holidays):
+    return _date_offset(d, n, kind, holidays, -1)
+
+
+def days_after(d, n, kind, holidays):
+    return _date_offset(d, n, kind, holidays, 1)
+
+
+def deadlines(m: dict, lender: dict | None = None) -> dict:
+    from .diary import Diary
+    return Diary().project(m, lender)
+
 
 def lender_lookup(name:str, directory:dict)->dict:
     matches=[];target=normalize('lender_name',name)
@@ -799,7 +755,21 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
         issues.append(issue('LEGAL-SIGNOFF','Qualified lawyer review is outstanding','critical',[],'Obtain actual matter-specific sign-off through firm-approved process.'))
     match=lender_result['matches'][0] if len(lender_result.get('matches',[]))==1 else None
     dd=deadlines(m,match)
+    for row in dd["deadlines"]:
+        if row["status"] == "unresolved":
+            linked = row["evidence"]
+            issues.append(issue("DIARY-" + row["key"], row["title"] + " unresolved", "high",
+                                [linked["document_id"]] if linked else [], row["notes"], row["owner"]))
     tasks=[{'issue_id':x['id'],'action':x['suggested_action'],'status':'outstanding','owner':x['owner'],'deadline':None} for x in issues]
+    by_id = {task['issue_id']: task for task in tasks}
+    for row in dd['deadlines']:
+        if row['trigger'] == 'requisition':
+            ident = 'REG-REQ-' + row['key'].removeprefix('requisition-')
+            if ident in by_id:
+                by_id[ident].update(deadline=row['due_date'], owner=row['owner'])
+        elif row['due_date']:
+            tasks.append(dict(issue_id='DIARY-' + row['key'], action=row['title'] + '. ' + row['notes'],
+                              status='provisional_requires_case_check', owner=row['owner'], deadline=row['due_date']))
     return {'matter_id':m['matter_id'],'generated_at':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(timespec='seconds'),
             'review_type':'supervised_preflight_not_legal_opinion','issue_count':len(issues),
             'risk_level':max((x['severity'] for x in issues),key=lambda x:RISK[x],default='info'),

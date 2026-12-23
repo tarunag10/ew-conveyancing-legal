@@ -98,6 +98,11 @@ def validate_matter(m: dict) -> list[str]:
     if not errors:
         from .revisions import validation_errors
         errors.extend(validation_errors(m))
+        from .diary import Diary
+        try:
+            Diary().project(m)
+        except MatterError as exc:
+            errors.append(str(exc))
         financials = m.get('financials', {})
         if 'ledger' in financials:
             from .reconciliation import reconcile_lines

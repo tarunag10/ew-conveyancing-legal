@@ -246,6 +246,20 @@ def _finance_lines(report):
         yield diff['kind'] + ' — ' + ', '.join(f'{k}: {v}' for k, v in diff.items() if k != 'kind')
 
 
+def _diary_detail(row):
+    detail = [row['notes'], "Owner " + (row['owner'] or "unassigned"), row['timezone']]
+    if row.get('delivery_by_noon_date'):
+        detail.append("Delivery target 12:00 on " + row['delivery_by_noon_date'])
+    if row.get('certificate_expiry'):
+        detail.append("Certificate records " + row['certificate_expiry'])
+    if row.get('calendar'):
+        detail.append("Calendar " + row['calendar']['version'])
+    if row.get('evidence'):
+        e = row['evidence']
+        detail.append(f"Source {e['document_id']} revision {e['revision']} at {e['locator']}")
+    return " · ".join(detail)
+
+
 def markdown_report(report:dict)->str:
     lines=[f"# Matter {report['matter_id']}: preflight review",'',
            '> DRAFT, UNSUPERVISED: not a title certificate, lender consent or completion authority.', '',
@@ -258,7 +272,7 @@ def markdown_report(report:dict)->str:
                       'Action: '+x.get('suggested_action',''), ''])
     lines.extend(['## Deadlines',''])
     for d in report['deadlines']['deadlines']:
-        lines.append(f"- {d['title']}: **{d['due_date'] or 'Unresolved'}**. {d['notes']}")
+        lines.append(f"- {d['title']}: **{d['due_date'] or 'Unresolved'}**. {_diary_detail(d)}")
     revisions = list(_revision_lines(report))
     if revisions:
         lines.extend(['', '## Evidence revisions', '', *('- ' + line for line in revisions)])
@@ -295,7 +309,7 @@ def html_dashboard(report:dict)->str:
             detail += '<section><h2>' + heading + '</h2><ul>' + items + '</ul></section>'
     dates=[]
     for x in report['deadlines']['deadlines']:
-        dates.append('<li>'+escape(x['title'])+': <strong>'+escape(x['due_date'] or 'UNRESOLVED')+'</strong>. '+escape(x['notes'])+'</li>')
+        dates.append('<li>'+escape(x['title'])+': <strong>'+escape(x['due_date'] or 'UNRESOLVED')+'</strong>. '+escape(_diary_detail(x))+'</li>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       '<title>Matter '+mid+' review</title><style>body{font:1.13rem/1.55 system-ui,sans-serif;margin:auto;padding:1.2rem;max-width:80rem;color:#131313;background:#fff}'
       ':focus-visible{outline:3px solid #005fcc}table{border-collapse:collapse;width:100%}th,td{border:1px solid #444;padding:.5rem;text-align:left;vertical-align:top}'
