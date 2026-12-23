@@ -78,7 +78,7 @@ jobs:
         run: |
           python -m venv .target-venv
           .target-venv/bin/python -m pip install --upgrade pip 'setuptools>=84.1.0'
-          .target-venv/bin/python -m pip install -e ".[documents,ocr,structured-pdf,dev]" reportlab
+          .target-venv/bin/python -m pip install -e ".[documents,ocr,structured-pdf,dev]"
 
       - name: Audit release dependencies (fail closed)
         run: |
@@ -87,6 +87,8 @@ jobs:
           .audit-venv/bin/python tools/audit_environment.py --target-python .target-venv/bin/python
           echo "$PWD/.target-venv/bin" >> "$GITHUB_PATH"
 
+      - name: Install local OCR runtime
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr poppler-utils libleptonica-dev
       - name: Validate package and run tests
         env:
           PYTHONPATH: src

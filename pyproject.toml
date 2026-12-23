@@ -25,16 +25,10 @@ Repository = "https://github.com/tarunag10/ew-conveyancing-legal"
 
 [project.optional-dependencies]
 documents = ["lxml>=4.9", "python-docx>=1.0", "pypdf>=4.0"]
-# 13.0.0 fixes the additional older Pillow advisories on modern Python, but
-# CVE-2026-137940 remains unresolved and the full audit must stay red.
-ocr = ["Pillow>=13.0.0; python_version >= '3.11'", "Pillow>=12.3.0; python_version < '3.11'", "pypdf>=4.0"]
-structured-pdf = [
-  "pdfplumber>=0.11.11,<0.12; python_version >= '3.11'",
-  "pdfplumber>=0.11.10,<0.12; python_version < '3.11'",
-  "Pillow>=13.0.0; python_version >= '3.11'",
-  "Pillow>=12.3.0; python_version < '3.11'",
-]
+ocr = ["pypdf>=4.0"]
+structured-pdf = ["pdfminer.six>=20260107"]
 dev = [
+  "pypdfium2>=5.15.2",
   "packaging>=23",
   "build>=1.2",
   "mypy>=1.10",

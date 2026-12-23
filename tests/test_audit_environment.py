@@ -39,8 +39,13 @@ class TargetProbeTests(unittest.TestCase):
         self.assertEqual([str(self.site)], self.inspect()[0])
 
     def test_missing_full_provider_is_not_a_pass(self):
-        del self.target["packages"]["pillow"]
-        with self.assertRaisesRegex(ValueError, "pillow"):
+        del self.target["packages"]["pdfminer-six"]
+        with self.assertRaisesRegex(ValueError, "pdfminer-six"):
+            self.inspect()
+
+    def test_refuses_reintroduced_pillow(self):
+        self.target["packages"]["pillow"] = "13.0.0"
+        with self.assertRaisesRegex(ValueError, "Pillow"):
             self.inspect()
 
     def test_disallows_system_site_packages(self):

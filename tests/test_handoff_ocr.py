@@ -1,4 +1,7 @@
 import csv
+import subprocess
+import zlib
+from ctypes.util import find_library
 import importlib.util
 import shutil
 import tempfile
@@ -25,43 +28,55 @@ class HandoffTests(unittest.TestCase):
             with self.assertRaises(LegalReviewRequired):export_actions({'stages':[{}]},dest)
             self.assertFalse(dest.exists())
 
+LEPT = find_library('leptonica') or find_library('lept')
+
+
+def scan(path):
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=310, height=62)
+    font = DictionaryObject({NameObject('/Type'): NameObject('/Font'), NameObject('/Subtype'): NameObject('/Type1'),
+                             NameObject('/BaseFont'): NameObject('/Helvetica')})
+    page[NameObject('/Resources')] = DictionaryObject({
+        NameObject('/Font'): DictionaryObject({NameObject('/F1'): font})})
+    content = DecodedStreamObject()
+    content.set_data(b'BT /F1 24 Tf 16 21 Td (TITLE XX123456) Tj ET')
+    page[NameObject('/Contents')] = writer._add_object(content)
+    pdf = path.with_suffix('.pdf')
+    writer.write(str(pdf))
+    if pdf != path:
+        flag = {'.jpg': '-jpeg', '.tiff': '-tiff', '.png': '-png'}[path.suffix]
+        subprocess.run(['pdftoppm', '-singlefile', flag, str(pdf), str(path.with_suffix(''))], check=True)
+        if path.suffix == '.tiff' and not path.exists():
+            path.with_suffix('.tif').rename(path)
+
+
+@unittest.skipUnless(LEPT and shutil.which('pdftoppm') and importlib.util.find_spec('pypdf'), 'OCR runtime unavailable')
 class OCRTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('tesseract'), 'optional local Tesseract unavailable')
     def test_image_ocr_returns_unverified_page_location(self):
-        try:
-            from PIL import Image, ImageDraw
-        except ImportError:
-            self.skipTest('optional Pillow unavailable')
         from conveyancing_skill.ocr import ocr_document
         with tempfile.TemporaryDirectory() as tmp:
-            image=Image.new('RGB',(400,60),'white')
-            ImageDraw.Draw(image).text((10,10),'TITLE XX123456',fill='black')
-            image=image.resize((1600,240))
             for extension in ('png', 'jpg', 'tiff'):
                 with self.subTest(format=extension):
                     path = Path(tmp) / f'scan.{extension}'
-                    image.save(path)
+                    scan(path)
                     result = ocr_document(str(path))
                     self.assertEqual('page 1', result['elements'][0]['location'])
                     self.assertEqual('unverified_ocr', result['elements'][0]['status'])
-                    self.assertTrue(result['elements'][0]['text'])
+                    self.assertIn('TITLE', result['elements'][0]['text'].upper())
 
-    @unittest.skipUnless(shutil.which('tesseract') and shutil.which('pdftoppm'), 'optional OCR tools unavailable')
+    @unittest.skipUnless(shutil.which('tesseract'), 'optional OCR tools unavailable')
     def test_pdf_ocr_reports_the_original_page(self):
-        if importlib.util.find_spec('pypdf') is None:
-            self.skipTest('optional OCR dependencies unavailable')
-        try:
-            from PIL import Image, ImageDraw
-        except ImportError:
-            self.skipTest('optional OCR dependencies unavailable')
         from conveyancing_skill.ocr import ocr_document
         with tempfile.TemporaryDirectory() as tmp:
-            image=Image.new('RGB',(1200,300),'white')
-            ImageDraw.Draw(image).text((30,30),'TITLE XX123456',fill='black')
-            path=Path(tmp)/'scan.pdf'; image.save(path,'PDF',resolution=72)
-            result=ocr_document(str(path))
-            self.assertEqual('page 1',result['elements'][0]['location'])
-            self.assertEqual('unverified_ocr',result['elements'][0]['status'])
+            path = Path(tmp)/'scan.pdf'
+            scan(path)
+            result = ocr_document(str(path))
+            self.assertIn('TITLE', result['elements'][0]['text'].upper())
+            self.assertEqual('page 1', result['elements'][0]['location'])
+            self.assertEqual('unverified_ocr', result['elements'][0]['status'])
 
 
 class OCRFailureTests(unittest.TestCase):
@@ -79,18 +94,15 @@ class OCRFailureTests(unittest.TestCase):
             with self.assertRaises(LegalReviewRequired):
                 ocr_document(str(path))
 
-    @unittest.skipUnless(importlib.util.find_spec('PIL'), 'optional Pillow unavailable')
     def test_missing_ocr_tool_is_refused(self):
-        from PIL import Image
         from conveyancing_skill.ocr import ocr_document
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'scan.png'
-            Image.new('RGB', (40, 20), 'white').save(path)
+            path.write_bytes(b'fixture')
             with patch('conveyancing_skill.ocr.subprocess.run', side_effect=FileNotFoundError):
                 with self.assertRaises(LegalReviewRequired):
                     ocr_document(str(path))
 
-    @unittest.skipUnless(importlib.util.find_spec('PIL'), 'optional Pillow unavailable')
     def test_unreadable_image_is_refused(self):
         from conveyancing_skill.ocr import ocr_document
         with tempfile.TemporaryDirectory() as tmp:
@@ -121,30 +133,31 @@ class OCRImageContainmentTests(unittest.TestCase):
             with self.assertRaisesRegex(LegalReviewRequired, 'timed out at page 2'):
                 _validate_image(Path('scan.png'), 2)
 
-    @unittest.skipUnless(importlib.util.find_spec('PIL'), 'optional Pillow unavailable')
+    @unittest.skipUnless(LEPT, 'Leptonica unavailable')
     def test_multiframe_tiff_and_large_image_refused(self):
-        from PIL import Image
         from conveyancing_skill.ocr import _validate_image
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             tiff = root / 'multiple.tiff'
-            first = Image.new('L', (20, 20))
-            first.save(tiff, save_all=True, append_images=[first])
+            tiff.write_bytes(b'II*\0\x08\0\0\0\x01\0' + bytes(12) + b'\x1a\0\0\0')
             with self.assertRaisesRegex(LegalReviewRequired, 'Multi-frame'):
                 _validate_image(tiff, 1)
             # A large one-bit image needs little disk space but exceeds the pixel cap.
             large = root / 'large.png'
-            Image.new('1', (8001, 5000)).save(large)
+            def chunk(tag, body):
+                return len(body).to_bytes(4, 'big') + tag + body + zlib.crc32(tag+body).to_bytes(4, 'big')
+            header = (8001).to_bytes(4, 'big') + (5000).to_bytes(4, 'big') + bytes([1, 0, 0, 0, 0])
+            large.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', header)
+                              + chunk(b'IDAT', zlib.compress(bytes(1002*5000))) + chunk(b'IEND', b''))
             with self.assertRaisesRegex(LegalReviewRequired, '40 megapixels'):
                 _validate_image(large, 1)
 
-    @unittest.skipUnless(importlib.util.find_spec('PIL'), 'optional Pillow unavailable')
+    @unittest.skipUnless(LEPT and shutil.which('pdftoppm') and importlib.util.find_spec('pypdf'), 'OCR runtime unavailable')
     def test_supported_formats_still_validate(self):
-        from PIL import Image
         from conveyancing_skill.ocr import _validate_image
         with tempfile.TemporaryDirectory() as tmp:
             for extension in ('png', 'jpg', 'tiff'):
                 with self.subTest(format=extension):
                     path = Path(tmp) / f'scan.{extension}'
-                    Image.new('RGB', (80, 40), 'white').save(path)
+                    scan(path)
                     _validate_image(path, 1)

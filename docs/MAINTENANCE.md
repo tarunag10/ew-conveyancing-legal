@@ -50,7 +50,7 @@ python3.12 -m venv .audit-venv
 .audit-venv/bin/python -m pip install --upgrade pip -r requirements/audit.txt
 python3.12 -m venv .target-venv
 .target-venv/bin/python -m pip install --upgrade pip 'setuptools>=84.1.0'
-.target-venv/bin/python -m pip install -e '.[documents,dev,ocr,structured-pdf]' reportlab
+.target-venv/bin/python -m pip install -e '.[documents,dev,ocr,structured-pdf]'
 .audit-venv/bin/python tools/audit_environment.py --target-python .target-venv/bin/python
 ```
 

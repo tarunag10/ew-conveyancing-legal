@@ -1,16 +1,18 @@
 """Regression checks for containment only (not a claim of a patched Pillow)."""
-import importlib.util
 import subprocess
 import sys
 import unittest
 
 
 class DocumentWorkerSecurityTests(unittest.TestCase):
-    @unittest.skipUnless(importlib.util.find_spec("PIL"), "optional Pillow unavailable")
-    def test_math_import_is_denied_but_other_pillow_imports_work(self):
+    def test_math_import_is_denied_without_optional_provider(self):
         result = subprocess.run([sys.executable, '-c', """
 from conveyancing_skill._document_worker_security import deny_image_math
-import importlib
+import importlib.util, sys, types
+if importlib.util.find_spec('PIL') is None:
+    module = types.ModuleType('PIL')
+    module.__path__ = []
+    sys.modules['PIL'] = module
 deny_image_math()
 for name in ('PIL.ImageMath', 'PIL._imagingmath'):
     try:
@@ -20,13 +22,6 @@ for name in ('PIL.ImageMath', 'PIL._imagingmath'):
             raise
     else:
         raise AssertionError(name + ' loaded')
-try:
-    from PIL import Image
-except ImportError:
-    import importlib.util
-    assert importlib.util.find_spec('PIL') is None
-else:
-    assert Image.new('L', (2, 2)).size == (2, 2)
 """], capture_output=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr.decode())
 

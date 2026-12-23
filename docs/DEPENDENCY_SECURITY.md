@@ -1,14 +1,17 @@
-# Dependency security review: CVE-2026-137940
+# Removing Pillow from document processing
 
-**Status on 23 December 2026: BLOCKED for release, unpatched public dependency.**
-The changes accompanying this note are containment and audit-coverage changes,
-not a fix for the vulnerable dependency. Do not use the affected optional
-document-processing environments for untrusted live matter files until a
-verified remediation is available and the full audit is clean. Synthetic
-fixtures only for interim testing. Never waive the audit or rename a locally
-patched build to an unreleased version to obtain a green check.
+The original audit on [PR 60](https://github.com/tarunag10/ew-conveyancing-legal/actions/runs/51437985649) flagged CVE-2026-137940 on Python 3.12 and additional advisories on 3.10. The [upstream advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) describes an application crash in particular ImageMath integer operations. We found no calls to those operations in the extraction paths. A package finding does not establish a breach.
 
-## Evidence and dependency paths
+## Replacement and verification
+
+- OCR uses the local Leptonica library for format, dimension and decode checks in a time-limited worker. Install Tesseract, Poppler and Leptonica using your operating system package manager. The worker must locate leptonica or lept. Missing libraries stop OCR. The input and hash come from the same private snapshot. Multi-frame TIFF and animated PNG need separate pages. Use standard single-image JPEG, PNG or classic TIFF. BigTIFF is unsupported.
+- Structured PDF extraction uses pdfminer.six directly and local geometry heuristics. The old Python module path remains for callers. Review table and word order against originals after migration. Test fixtures use pypdf, PDFium and Poppler.
+- Create a fresh environment. Installing over the previous one may retain obsolete packages. Follow [maintenance](MAINTENANCE.md) for the isolated target and scanner commands. The target rejects Pillow, pdfplumber and ReportLab and requires both PDF providers for the full checks. No CVE exclusions are used.
+- Keep all three Python audit jobs, wheel checks and regression tests required. The Python inventory does not audit native system tools. Maintain those separately with the OS vendor. Continue to treat uploaded files as untrusted and run extraction with limited permissions. Worker resource limits are not a sandbox.
+
+## Historical investigation before replacement
+
+### Original dependency paths
 
 - [Failed audit job](https://github.com/tarunag10/ew-conveyancing-legal/actions/runs/51319315365/job/158538176742):
   Python 3.12 resolved pdfplumber 0.11.11, Pillow 13.0.0, pdfminer.six
@@ -39,7 +42,7 @@ patched build to an unreleased version to obtain a green check.
   on a fail-closed scan. The extra audit checks must become required checks;
   ensure there is no merge override. See the toolchain follow-up below.
 
-## Remediation decision
+### Earlier containment decision
 
 1. Prefer a published upstream fixed release. Confirm the affected/fixed
    range against GitHub, OSV, PyPI and the actual installed wheel on every
@@ -71,7 +74,7 @@ patched build to an unreleased version to obtain a green check.
    frame-count, corrupt-file and resource-limit tests and still would not
    remove the structured-PDF dependency. No speculative provider rewrite.
 
-## Exit criteria
+### Original exit criteria
 
 A released or otherwise formally approved remediation, reproducible dependency
 resolution, unchanged audit with no vulnerability findings for all supported
@@ -81,7 +84,7 @@ upstream regression tests, and native OS package review. Keep the full
 audit/release blocked until these conditions are met. PR #59 is logically
 independent but must not bypass the repository security gate.
 
-## Follow-up: audit toolchain and additional findings
+### Follow-up: audit toolchain and additional findings
 
 [PR #60 CI run 51400873818](https://github.com/tarunag10/ew-conveyancing-legal/actions/runs/51400873818)
 confirmed that the 3.10 audit reported 90 entries (44 FileLock 4.1.0,

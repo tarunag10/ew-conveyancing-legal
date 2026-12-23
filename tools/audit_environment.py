@@ -18,7 +18,7 @@ from packaging.version import Version
 
 PROJECT = "ew-conveyancing-legal-skill"
 BASE_PACKAGES = {"pip", "setuptools", PROJECT, "lxml", "python-docx", "pypdf"}
-FULL_PACKAGES = BASE_PACKAGES | {"pillow", "pdfplumber", "reportlab"}
+FULL_PACKAGES = BASE_PACKAGES | {"pdfminer-six", "pypdfium2"}
 
 # Introspect the target using its own interpreter (not the auditor's metadata).
 PROBE = """
@@ -61,7 +61,9 @@ def inspect_target(target_python: str, profile: str) -> tuple[list[str], dict[st
     missing = expected - packages
     if missing:
         raise ValueError("Target lacks required profile packages: " + ", ".join(sorted(missing)))
-    if profile == "core" and packages & {"pillow", "pdfplumber", "reportlab"}:
+    if packages & {"pillow", "pdfplumber", "reportlab"}:
+        raise ValueError("Unexpected Pillow dependency path in target")
+    if profile == "core" and packages & {"pdfminer-six", "pypdfium2"}:
         raise ValueError("Core profile unexpectedly includes optional image/PDF providers")
     if "pip-audit" in packages or "filelock" in packages:
         raise ValueError("Target unexpectedly includes the isolated audit toolchain")
