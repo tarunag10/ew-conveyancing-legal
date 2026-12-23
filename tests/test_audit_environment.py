@@ -19,7 +19,7 @@ class TargetProbeTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.prefix = Path(self.temp.name)
+        self.prefix = Path(self.temp.name).resolve()
         self.site = self.prefix / "site-packages"
         self.site.mkdir()
         self.target = {

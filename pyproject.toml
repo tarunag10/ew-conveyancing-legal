@@ -35,6 +35,7 @@ structured-pdf = [
   "Pillow>=12.3.0; python_version < '3.11'",
 ]
 dev = [
+  "packaging>=23",
   "build>=1.2",
   "mypy>=1.10",
   "setuptools>=84.1.0",
