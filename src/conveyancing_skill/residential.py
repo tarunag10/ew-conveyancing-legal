@@ -7,6 +7,10 @@ from .residential_core import required, compare, SOURCES
 from .residential_routes import ROUTES, evaluate
 
 
+CROSS_SOURCES = {
+    'RP01': ['core_title'], 'RP02': ['core_title'], 'RP04': ['core_offer'],
+    'RP05': ['core_contract'], 'RP24': ['core_contract'],
+}
 SCOPE = ('role', 'tenure', 'registration', 'financed')
 FIELDS = {*SCOPE, 'id', 'routes', 'observations'}
 SOURCE_TYPES = {
@@ -194,9 +198,7 @@ def project(m):
                              required=list(fields), missing=[k for k in fields if k not in facts]))
         if concerns:
             findings.append(dict(id='RES-' + code, stage=spec['stage'], title=spec['name'] + '. ' + ' '.join(concerns),
-                                 action=spec['action'], evidence_keys=list(fields) + {
-                                     'RP01': ['core_title'], 'RP02': ['core_title'], 'RP04': ['core_offer'],
-                                     'RP05': ['core_contract'], 'RP24': ['core_contract']}.get(code, [])))
+                                 action=spec['action'], evidence_keys=list(fields) + CROSS_SOURCES.get(code, [])))
     for item in findings:
         item['evidence_refs'] = [f"{o['document_id']} r{o['revision']} {o['locator']} ({o['status']})"
                                  for o in evidence if o['key'] in item['evidence_keys']]

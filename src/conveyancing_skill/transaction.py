@@ -42,9 +42,11 @@ def scope(m, row):
     keys = SCOPE.get(row['stage'], ())
     inputs = {key: m.get(key) for key in keys}
     if 'residential' in m:
-        from .residential import ROUTES, SOURCES
+        from .residential import CROSS_SOURCES, ROUTES, SOURCES
         stage = row['stage']
-        relevant = {key for spec in ROUTES.values() if spec['stage'] == stage for key in spec['required']}
+        active = {code for batch in m['residential'] for code in batch['routes'] if ROUTES[code]['stage'] == stage}
+        relevant = {key for code in active for key in ROUTES[code]['required']}
+        relevant.update(key for code in active for key in CROSS_SOURCES.get(code, ()))
         relevant.update('core_' + key for key, spec in SOURCES.items() if spec[0] == stage)
         inputs['residential'] = [(b['id'], k, v) for b in m['residential']
                                  for k, v in sorted(b['observations'].items()) if k in relevant]
