@@ -95,6 +95,23 @@ def validate_matter(m: dict) -> list[str]:
     for key in ('fact_observations', 'dates', 'financials', 'registration', 'specialist', 'lender', 'review', 'post_completion'):
         if key in m and not isinstance(m[key], dict):
             errors.append(f'{key} must be an object')
+    if not errors:
+        from .revisions import validation_errors
+        errors.extend(validation_errors(m))
+        financials = m.get('financials', {})
+        if 'ledger' in financials:
+            from .reconciliation import reconcile_lines
+            try:
+                reconcile_lines(financials)
+            except MatterError as exc:
+                errors.append(str(exc))
+        if 'source_document_ids' in financials:
+            ids = financials['source_document_ids']
+            known = {doc['document_id'] for doc in m.get('documents', [])}
+            if (not isinstance(ids, list) or not ids
+                    or any(not isinstance(key, str) or key not in known for key in ids)
+                    or len(set(ids)) != len(ids)):
+                errors.append('Financial source IDs must be unique registered documents')
     for k in SENSITIVE_KEYS:
         if k in m: errors.append(f'Unexpected sensitive root field: {k}')
     return errors

@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from difflib import unified_diff
 from hashlib import sha256
 from pathlib import Path
+from io import BytesIO
 from typing import Iterable
 import re
 
@@ -35,24 +36,36 @@ class Page:
     number: int
     text: str
 
-def read_pages(path: str|Path) -> list[Page]:
-    f=Path(path)
-    if not f.is_file() or f.stat().st_size>25*1024*1024:
+def _snapshot(f: Path) -> bytes:
+    limit = 25 * 1024 * 1024
+    if not f.is_file():
         raise MatterError('Document missing or exceeds 25MB manual inspection limit')
-    ext=f.suffix.lower()
+    with f.open('rb') as source:
+        data = source.read(limit + 1)
+    if len(data) > limit:
+        raise MatterError('Document missing or exceeds 25MB manual inspection limit')
+    return data
+
+
+def read_pages(path: str|Path) -> list[Page]:
+    f = Path(path)
+    return _pages(_snapshot(f), f.suffix.lower())
+
+
+def _pages(data: bytes, ext: str) -> list[Page]:
     if ext in ('.txt','.md','.csv'):
-        return [Page(1,f.read_text(encoding='utf-8-sig'))]
+        return [Page(1,data.decode('utf-8-sig'))]
     if ext=='.pdf':
         try: from pypdf import PdfReader
         except ImportError as e: raise MatterError('Install optional pypdf to inspect PDF; do not assume scans were read') from e
-        pdf=PdfReader(str(f),strict=False)
+        pdf=PdfReader(BytesIO(data),strict=False)
         if pdf.is_encrypted:raise MatterError('Encrypted PDF: request authorised readable copy')
         if len(pdf.pages)>250: raise MatterError('PDF exceeds 250-page processing limit; divide and review')
         return [Page(i+1,(p.extract_text() or '')) for i,p in enumerate(pdf.pages)]
     if ext=='.docx':
         try:from docx import Document
         except ImportError as e:raise MatterError('Install optional python-docx to inspect Word; do not assume document was read') from e
-        document=Document(str(f))
+        document=Document(BytesIO(data))
         lines=[p.text for p in document.paragraphs if p.text.strip()]
         for table in document.tables:
             for row in table.rows:
@@ -96,24 +109,33 @@ def lender_condition_candidates(pages: Iterable[Page], document_id:str) -> list[
     return results
 
 def scan_document(path:str|Path, document_id:str, document_type:str='other') -> tuple[dict,list[dict]]:
-    f=Path(path)
-    pages=read_pages(f)
+    rec, candidates, _ = _scan(Path(path), document_id, document_type)
+    return rec, candidates
+
+
+def _scan(f: Path, document_id: str, document_type: str):
+    # All facts, candidate conditions and the digest must identify the same bytes.
+    data = _snapshot(f)
+    pages = _pages(data, f.suffix.lower())
     candidates=detect_candidates(pages, document_id)
     blank=[p.number for p in pages if not p.text.strip()]
-    sha=sha256(f.read_bytes()).hexdigest()
+    sha=sha256(data).hexdigest()
     record={'document_id':document_id,'document_type':document_type,'file_name':f.name,
             'local_path':str(f.resolve()),'sha256':sha,'pages_or_sections':len(pages),
             'received_at':timestamp(),'review_state':'unreviewed',
             'extraction_warning':('No readable text on '+str(len(blank))+' page(s); review scanned originals' if blank else 'Text extracted only; execution, signatures, plans, colours and authenticity unverified')}
-    return record,candidates
+    record.update(logical_document_id=document_id, revision=1)
+    for obs in candidates:
+        obs.update(document_revision=1, document_sha256=sha)
+    return record, candidates, pages
 
 def ingest_into(matter:dict,path:str|Path,document_id:str,document_type:str='other')->dict:
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{1,60}',document_id):
         raise MatterError('Invalid document ID')
     if any(d.get('document_id')==document_id for d in matter.get('documents',[])):
         raise MatterError('Document ID already exists; use a new version ID')
-    rec,candidates=scan_document(path,document_id,document_type)
-    conditions=lender_condition_candidates(read_pages(path),document_id) if document_type in ('lender_offer','lender_instructions','facility_agreement','mortgage_offer') else []
+    rec,candidates,pages=_scan(Path(path),document_id,document_type)
+    conditions=lender_condition_candidates(pages,document_id) if document_type in ('lender_offer','lender_instructions','facility_agreement','mortgage_offer') else []
     if any(d.get('sha256')==rec['sha256'] for d in matter.get('documents',[])):
         raise MatterError('File already in register under another ID; do not duplicate silently')
     matter.setdefault('documents',[]).append(rec)
@@ -129,12 +151,20 @@ def normalize(field:str,value) -> str:
     if field in ('loan_amount','purchase_price'):return s.replace(',','').replace('£','').removesuffix('.00')
     return s
 
+def current_observations(matter: dict, field: str) -> list[dict]:
+    retired = {d['document_id'] for d in matter.get('documents', []) if d.get('review_state') == 'superseded'}
+    items = matter.get('fact_observations', {}).get(field, [])
+    if not isinstance(items, list):
+        return []
+    return [o for o in items if isinstance(o, dict) and not o.get('superseded_by')
+            and isinstance(o.get('document_id'), str) and o['document_id'] not in retired]
+
+
 def contradictions(matter:dict)->list[dict]:
     result=[]
-    for field,items in matter.get('fact_observations',{}).items():
-        if not isinstance(items,list):continue
+    for field in matter.get('fact_observations', {}):
         vals={}
-        for o in items:
+        for o in current_observations(matter, field):
             if not isinstance(o,dict) or not o.get('value'):continue
             n=normalize(field,o['value'])
             vals.setdefault(n,[]).append({'value':o['value'],'document_id':o.get('document_id'),'locator':o.get('locator'),'verification':o.get('verification','unverified')})

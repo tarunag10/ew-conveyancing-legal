@@ -1,0 +1,116 @@
+{
+  "roles": [
+    "buyer",
+    "lender"
+  ],
+  "lender": {
+    "id": "L1",
+    "facility_id": "F1"
+  },
+  "requirements": [
+    {
+      "id": "COND7",
+      "status": "verified",
+      "source_document_id": "D4",
+      "source_locator": "clause 7",
+      "lender_id": "L1",
+      "facility_id": "F1",
+      "evidence_refs": [
+        "D5"
+      ],
+      "title_numbers": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "reviewed_by": "Fictional reviewer",
+      "reviewed_at": "2026-12-15"
+    },
+    {
+      "id": "PRICE",
+      "status": "verified",
+      "source_document_id": "D1",
+      "source_locator": "clause 1",
+      "evidence_refs": [
+        "D1"
+      ],
+      "reviewed_by": "Fictional reviewer",
+      "reviewed_at": "2026-12-15"
+    }
+  ],
+  "financials": {
+    "purchase_price": "400000.00",
+    "deposit_paid": "40000.00",
+    "seller_balance_stated": "360000.00",
+    "lender_net_advance": "300000.00",
+    "client_funds_confirmed": "60000.00",
+    "costs_and_disbursements": "0.00",
+    "tax_and_filing": "0.00",
+    "source_document_ids": [
+      "D1",
+      "D4"
+    ],
+    "ledger": {
+      "currency": "GBP",
+      "expected": [
+        {
+          "id": "advance",
+          "party_id": "L1",
+          "facility_id": "F1",
+          "category": "lender_net_advance",
+          "pence": 30000000
+        },
+        {
+          "id": "cash",
+          "party_id": "BUYER",
+          "facility_id": "F1",
+          "category": "client_funds_confirmed",
+          "pence": 6000000
+        },
+        {
+          "id": "sale-A",
+          "party_id": "SELLER-A",
+          "facility_id": "F1",
+          "category": "seller_balance_stated",
+          "pence": 21000000
+        },
+        {
+          "id": "sale-B",
+          "party_id": "SELLER-B",
+          "facility_id": "F1",
+          "category": "seller_balance_stated",
+          "pence": 15000000
+        }
+      ],
+      "actual": [
+        {
+          "id": "advance",
+          "party_id": "L1",
+          "facility_id": "F1",
+          "category": "lender_net_advance",
+          "pence": 30000000
+        },
+        {
+          "id": "cash",
+          "party_id": "BUYER",
+          "facility_id": "F1",
+          "category": "client_funds_confirmed",
+          "pence": 6000000
+        },
+        {
+          "id": "sale-A",
+          "party_id": "SELLER-A",
+          "facility_id": "F1",
+          "category": "seller_balance_stated",
+          "pence": 21000000
+        },
+        {
+          "id": "sale-B",
+          "party_id": "SELLER-B",
+          "facility_id": "F1",
+          "category": "seller_balance_stated",
+          "pence": 15000000
+        }
+      ]
+    }
+  }
+}

@@ -17,7 +17,9 @@
     "review"
   ],
   "properties": {
-    "building_society_executions": {"$ref": "matter.schema.json#/properties/building_society_executions"},
+    "building_society_executions": {
+      "$ref": "matter.schema.json#/properties/building_society_executions"
+    },
     "schema_version": {
       "const": "1.0.0"
     },
@@ -127,8 +129,22 @@
     },
     "financials": {
       "type": "object",
-      "description": "GBP decimal strings only; no live bank verification",
-      "additionalProperties": true
+      "description": "GBP aggregates and optional integer-pence reconciliation. No bank verification.",
+      "additionalProperties": true,
+      "properties": {
+        "source_document_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "ledger": {
+          "$ref": "#/$defs/ledger"
+        }
+      }
     },
     "registration": {
       "type": "object",
@@ -301,6 +317,14 @@
         },
         "live_instructions_checked": {
           "type": "boolean"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facility_id": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": true
@@ -357,6 +381,12 @@
         ],
         "additionalProperties": true
       }
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/revisionEvent"
+      }
     }
   },
   "$defs": {
@@ -384,6 +414,39 @@
         },
         "local_path": {
           "type": "string"
+        },
+        "logical_document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supersedes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "superseded_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lender_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facility_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
         }
       },
       "additionalProperties": true
@@ -405,6 +468,18 @@
         },
         "verification": {
           "type": "string"
+        },
+        "document_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "document_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "superseded_by": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": true
@@ -432,7 +507,8 @@
             "not_applicable",
             "rejected",
             "disputed",
-            "pending"
+            "pending",
+            "accepted_by_lender"
           ]
         },
         "blocking": {
@@ -473,17 +549,26 @@
         },
         "title_numbers": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1},
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
         },
         "covered_title_numbers": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1},
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
         },
         "decision_title_numbers": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1},
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
         },
         "superseded": {
@@ -494,8 +579,23 @@
         },
         "conditional_requirements": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1},
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
+        },
+        "facility_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_facility_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_ref": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": true
@@ -541,6 +641,133 @@
         }
       },
       "additionalProperties": true
+    },
+    "ledgerLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "party_id",
+        "facility_id",
+        "category",
+        "pence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+        },
+        "party_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+        },
+        "facility_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+        },
+        "category": {
+          "enum": [
+            "lender_net_advance",
+            "client_funds_confirmed",
+            "seller_balance_stated",
+            "costs_and_disbursements",
+            "tax_and_filing"
+          ]
+        },
+        "pence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "expected",
+        "actual"
+      ],
+      "properties": {
+        "currency": {
+          "const": "GBP"
+        },
+        "expected": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ledgerLine"
+          },
+          "minItems": 1
+        },
+        "actual": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ledgerLine"
+          }
+        }
+      }
+    },
+    "revisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "old_id",
+        "new_id",
+        "old_sha256",
+        "new_sha256",
+        "revision",
+        "prior_review_state",
+        "prior_requirements",
+        "affected_requirements"
+      ],
+      "properties": {
+        "at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "old_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "new_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "old_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "new_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "prior_review_state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prior_requirements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirement"
+          }
+        },
+        "affected_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
     }
   },
   "additionalProperties": true

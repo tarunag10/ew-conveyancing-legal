@@ -160,3 +160,17 @@ Keep the JSON matter, its audit log, lock and any recovery journal together. The
 Choose a new filename for each report, draft, dashboard and handoff. On supported private filesystems the workbench stages the complete export privately and creates the final name with a hard link. An existing destination or a filesystem without hard links will prevent publication. Use JSON to preserve literal values when a CSV cell would start with a spreadsheet formula character.
 
 For a building society, supply a manual patch with a building_society_executions array containing records shaped like examples/building-society-execution.json. As with other array updates, include the complete list to retain earlier entries. Use YYYY-MM-DD for known dates and omit unknown dates. Review the original evidence for each entry, including authority and delivery. Check the application and execution dates separately. A reversed chronology prompts review. DS1 and DS3 findings link to PG31. The general deed guidance is PG8.
+
+## Replacing evidence and reconciling payments
+
+Follow the [fictional purchase replay](../examples/matters/DEMO-014/README.md) from the repository root. The new fields in the [workbench schema](../schemas/workbench-matter.schema.json) are optional for existing records.
+
+Use `add-document` with a fresh ID, the same document type and `--supersedes OLD_ID` for a confirmed replacement. Keep parallel offers separate. The command hashes and parses one byte snapshot. It retains the old observation and previous decisions in the local matter, which must remain private. It does not archive the original file. Preserve each original separately. A replacement requires distinct content and a recorded SHA-256 for both versions.
+
+Review `evidence_revisions`, the open requirements and the candidates on the new offer. Reassess the current source, locator, evidence and any dependent conditions. Use the same requirement ID when submitting a revised entry, remove the superseded flag only after reassessment and record the new review. Written decisions require a current approval reference, matching lender, requirement and exact title set, matching facility when specified, and a review date on or after the decision. These are checks on recorded claims. The software cannot authenticate an approval or establish its meaning.
+
+For funding, record `financials.source_document_ids` explicitly. Unlinked legacy amounts cannot be traced to a replaced offer. When a source is retired the main state becomes `stale_evidence` and `arithmetic_state` preserves the calculation. Recheck each figure and supply the refreshed sources with the full financial section. Simply changing the references cannot establish the accuracy of the new amounts.
+
+Supply a GBP ledger with a non-empty expected array and an actual array, which can be empty. Use stable line IDs, pseudonymous party and facility IDs and positive integer pence. Split shared payments by funding pool. Advances and confirmed client funds are incoming. Seller balances net of deposit, costs and tax are outgoing. Each facility must balance separately. Never enter bank credentials or account numbers. An arithmetic match never authorises release.
+
+The update command replaces each supplied section in full. Preserve the ledger, source links and reopened requirements when editing. The CLI refuses duplicate JSON keys, missing conditional dependencies and cycles. Review the audit after a change and regenerate any exported reports, which are static snapshots.
