@@ -48,6 +48,8 @@ Use an existing private workbench matter. Copy each current document's physical 
 }
 ```
 
+The browser filters the English TEN001, TEN002, TEN011, TEN012, NOT021 and NOT022 routes and the Welsh TEN026 through TEN035 and NOT025 routes by matter jurisdiction. The drafting engine also blocks mismatches. Other entries still require a separate applicability check.
+
 Supported CLI value types are text, ISO date, boolean and integer pence. Evidence quality is primary or corroborated. Omitted, disputed, stale or invalid answers suppress the entire draft. A supplied review label cannot authenticate the reviewer or establish accuracy. Inspect the original and disclosure permissions separately. The browser uses text fields. The optional documents extra creates review.docx and evidence-log.json together in a fresh directory under an owner-only private parent. The Word copy includes the title and prepared body. The separate log contains internal information. Keep both private, especially where the body is an intake or review sheet. No approval, filing or sending occurs.
 
 ## Regression evidence

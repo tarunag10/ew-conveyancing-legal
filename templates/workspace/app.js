@@ -125,11 +125,11 @@ function review(root){
   const form=el('form'),out=el('div'),day=input(form,'Diary date','date')
   root.append(form,out)
   submit(form,'Run review',async()=>{
-    const as_of=day.value,report=await api(path()+'/review',{as_of})
+    const as_of=day.value,reference=matter.reference,report=await api(path()+'/review',{as_of})
     out.replaceChildren(el('h2',report.issue_count+' findings'))
     out.append(button('Download private HTML',async()=>{
       const result=await api(path()+'/export',{as_of}),link=el('a')
-      link.href=URL.createObjectURL(new Blob([result.html],{type:'text/html'}));link.download=matter.reference+'-review.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+      link.href=URL.createObjectURL(new Blob([result.html],{type:'text/html'}));link.download=reference+'-review.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
     }))
     for(const stage of report.stages){
       const d=el('details');d.append(el('summary',stage.title+' · '+stage.status))
@@ -170,7 +170,7 @@ async function drafting(root){
   }
   q.oninput=()=>{
     list.replaceChildren()
-    for(const row of Object.values(library).filter(r=>(r.id+' '+r.title+' '+r.family).toLowerCase().includes(q.value.toLowerCase()))){
+    for(const row of Object.values(library).filter(r=>(!r.jurisdiction||r.jurisdiction===matter.jurisdiction)&&(r.id+' '+r.title+' '+r.family).toLowerCase().includes(q.value.toLowerCase()))){
       const btn=button(row.title,()=>select(row,btn),'item');btn.append(el('small',row.id+' · '+row.kind.replaceAll('_',' ')));list.append(btn)
     }
     if(!list.children.length)list.append(el('p','No matches.'))

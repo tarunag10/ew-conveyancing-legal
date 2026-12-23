@@ -25,6 +25,7 @@ class LibraryTests(unittest.TestCase):
                 groups[spec['family'], spec['batch']] += 1
                 self.assertEqual(entries[key]['route'], spec['kind'])
                 answers = {name: dict(self.answer, value='Test ' + name) for name in spec['inputs']}
+                self.m['jurisdiction'] = spec['jurisdiction'] or 'England'
                 result = prepare(self.m, key, answers)
                 self.assertFalse(result['approved'])
                 self.assertEqual(result['body'], spec['text'].format(**{k: v['value'] for k,v in answers.items()}))
@@ -37,6 +38,17 @@ class LibraryTests(unittest.TestCase):
                 del self.doc['superseded_by']
         self.assertEqual(len(groups), 90)
         self.assertEqual(set(groups.values()), {5})
+
+    def test_wrong_land_blocks_complete_answers(self):
+        for land, codes in [('England', ['NOT025', 'TEN029', 'TEN032', 'TEN035']),
+                            ('Wales', ['TEN001', 'TEN011', 'NOT021', 'NOT022'])]:
+            self.m['jurisdiction'] = land
+            for code in codes:
+                with self.subTest(code=code):
+                    report = prepare(self.m, code, dict.fromkeys(library()[code]['inputs'], self.answer))
+                    self.assertEqual(list(report['missing']), ['jurisdiction'])
+                    self.assertIsNone(report['body'])
+                    self.assertIsNone(report['output_digest'])
 
     def test_exact_values_and_hostile_format(self):
         answers = {k: self.answer.copy() for k in library()['BUY012']['inputs']}

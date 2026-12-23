@@ -7,7 +7,12 @@ from string import Formatter
 from .engine import load
 from .matter_store import MatterError, digest
 
-EDITION = 'g2-1'
+EDITION = 'g2-2'
+# Product routing for the occupation and notice worksheets in the register.
+LAND = {
+    **dict.fromkeys(('TEN001', 'TEN002', 'TEN011', 'TEN012', 'NOT021', 'NOT022'), 'England'),
+    **dict.fromkeys([f'TEN{i:03}' for i in range(26, 36)] + ['NOT025'], 'Wales'),
+}
 KINDS = ('letter', 'review', 'notice_intake', 'deed_intake')
 FIELDS = {'value', 'type', 'document_id', 'revision', 'sha256', 'locator', 'quality', 'recorded_by', 'verification'}
 
@@ -48,7 +53,7 @@ def library():
             texts.add(row['text'])
             entry = entries[code]
             result[code] = dict(row, id=code, edition=EDITION, title=entry['title'], family=entry['owner'],
-                                inputs=keys, master=entry['candidate_master'], text_digest=digest(row),
+                                inputs=keys, jurisdiction=LAND.get(code), master=entry['candidate_master'], text_digest=digest(row),
                                 batch=1 + (int(code[-3:]) - 1) // 5, review='pending',
                                 exclusion='Instrument requires separate drafting or the current authorised form.'
                                 if row['kind'].endswith('_intake') else None)
@@ -75,6 +80,8 @@ def prepare(matter, code, answers):
     check(spec and isinstance(answers, dict) and set(answers) <= set(spec['inputs']), 'Unknown precedent or field')
     docs = {d['document_id']: d for d in matter['documents']}
     gaps, values, refs = {}, {}, {}
+    if spec['jurisdiction'] and matter['jurisdiction'] != spec['jurisdiction']:
+        gaps['jurisdiction'] = f"Select a route for this matter. {code} is restricted to {spec['jurisdiction']}."
     for key in spec['inputs']:
         row = answers.get(key)
         if not isinstance(row, dict) or set(row) != FIELDS:
