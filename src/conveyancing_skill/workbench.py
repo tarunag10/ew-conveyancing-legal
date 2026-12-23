@@ -119,6 +119,15 @@ def build_parser():
         q.add_argument('input')
     for key in ('review','enquiries','deadlines','accounting','security-map','form-preflight'):
         q=sub.add_parser(key);q.add_argument('matter');q.add_argument('--output')
+    q = sub.add_parser('record-residential', help='Append one private, revision-bound residential batch')
+    q.add_argument('matter')
+    q.add_argument('--input', required=True)
+    q = sub.add_parser('residential', help='Inspect the residential register or prepare a working draft')
+    q.add_argument('matter')
+    group = q.add_mutually_exclusive_group()
+    group.add_argument('--intake', action='store_true')
+    group.add_argument('--draft', choices=('BUY', 'SEL', 'CMP', 'REG', 'REPLY', 'REFERRAL'))
+    q.add_argument('--output')
     for name in ('transaction', 'record-transaction'):
         q = sub.add_parser(name)
         q.add_argument('matter')
@@ -189,7 +198,22 @@ def main(argv=None):
                 if result['matter_errors'] or not result['audit'].get('valid'):result['status']='FAIL'
         else:
             m=read_matter(args.matter);lr=lender_data()
-            if action == 'transaction':
+            if action == 'record-residential':
+                from .residential import append
+                expected = digest(m)
+                batch = read_json(args.input)
+                result = {'added': append(m, batch)}
+                if result['added']:
+                    result['save'] = write_matter(args.matter, m, 'residential_recorded',
+                                                  {'event_id': batch['id']}, expected_revision=expected)
+            elif action == 'residential':
+                from .residential import intake, project, render
+                report = intake(m) if args.intake else project(m)
+                if args.draft:
+                    result = save_output(render(report, args.draft), args.output, 'markdown')
+                else:
+                    result = save_output(report, args.output)
+            elif action == 'transaction':
                 from .transaction import transaction, offline
                 report = transaction(m, args.profile, args.as_of, lr)
                 result = save_output(offline(report) if args.format == 'html' else report, args.output, args.format)

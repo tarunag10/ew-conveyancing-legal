@@ -1,0 +1,323 @@
+{
+  "buyer": {
+    "core_title": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "sellers": [
+        "S1"
+      ],
+      "restrictions": [
+        "R1"
+      ],
+      "charges": [
+        "CH1"
+      ],
+      "tenure": "freehold",
+      "registration": "registered"
+    },
+    "core_contract": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "sellers": [
+        "S1"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "price_pence": 40000000,
+      "restrictions": [
+        "R1"
+      ],
+      "possession": "vacant",
+      "contract_id": "C1",
+      "completion_date": "2027-01-15"
+    },
+    "core_authority": {
+      "sellers": [
+        "S1"
+      ],
+      "authorised_signers": [
+        "S1"
+      ],
+      "capacity": "evidenced"
+    },
+    "core_instructions": {
+      "sellers": [
+        "S1"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "price_pence": 40000000,
+      "possession": "vacant",
+      "completion_date": "2027-01-15"
+    },
+    "core_replies": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "sellers": [
+        "S1"
+      ],
+      "occupiers": [
+        "S1"
+      ],
+      "possession": "vacant",
+      "restrictions": [
+        "R1"
+      ],
+      "unanswered": []
+    },
+    "core_searches": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "open_results": [],
+      "currency": "current"
+    },
+    "core_offer": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "price_pence": 40000000,
+      "occupiers": [
+        "S1"
+      ],
+      "lender": "L1",
+      "facility": "FAC1",
+      "currency": "current"
+    }
+  },
+  "seller": {
+    "core_title": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "sellers": [
+        "S1"
+      ],
+      "restrictions": [
+        "R1"
+      ],
+      "charges": [
+        "CH1"
+      ],
+      "tenure": "freehold",
+      "registration": "registered"
+    },
+    "core_contract": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "sellers": [
+        "S1"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "price_pence": 40000000,
+      "restrictions": [
+        "R1"
+      ],
+      "possession": "vacant",
+      "contract_id": "C1",
+      "completion_date": "2027-01-15"
+    },
+    "core_authority": {
+      "sellers": [
+        "S1"
+      ],
+      "authorised_signers": [
+        "S1"
+      ],
+      "capacity": "evidenced"
+    },
+    "core_instructions": {
+      "sellers": [
+        "S1"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "price_pence": 40000000,
+      "possession": "vacant",
+      "completion_date": "2027-01-15"
+    },
+    "core_disclosure": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "sellers": [
+        "S1"
+      ],
+      "occupiers": [
+        "S1"
+      ],
+      "possession": "vacant",
+      "restrictions": [
+        "R1"
+      ],
+      "unanswered": [],
+      "seller_confirmation": "recorded"
+    },
+    "core_signing": {
+      "contract_id": "C1",
+      "authorised_signers": [
+        "S1"
+      ],
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "execution": "reviewed"
+    },
+    "core_vacancy": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "occupiers": [
+        "S1"
+      ],
+      "possession": "vacant",
+      "remaining_occupiers": []
+    },
+    "core_redemption": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "sellers": [
+        "S1"
+      ],
+      "charges": [
+        "CH1"
+      ],
+      "statement_until": "2027-01-15",
+      "release_routes": [
+        "CH1"
+      ]
+    }
+  },
+  "lender": {
+    "core_title": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "sellers": [
+        "S1"
+      ],
+      "restrictions": [
+        "R1"
+      ],
+      "charges": [
+        "CH1"
+      ],
+      "tenure": "freehold",
+      "registration": "registered"
+    },
+    "core_contract": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "sellers": [
+        "S1"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "price_pence": 40000000,
+      "restrictions": [
+        "R1"
+      ],
+      "possession": "vacant",
+      "contract_id": "C1",
+      "completion_date": "2027-01-15"
+    },
+    "core_mandate": {
+      "lender": "L1",
+      "facility": "FAC1",
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "representation": "separate"
+    },
+    "core_offer": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "price_pence": 40000000,
+      "occupiers": [
+        "S1"
+      ],
+      "lender": "L1",
+      "facility": "FAC1",
+      "currency": "current"
+    },
+    "core_security": {
+      "estates": [
+        "FICT-A",
+        "FICT-B"
+      ],
+      "plan": "PLAN-1",
+      "buyers": [
+        "B1",
+        "B2"
+      ],
+      "lender": "L1",
+      "facility": "FAC1",
+      "restrictions": [
+        "R1"
+      ],
+      "occupiers": [
+        "S1"
+      ]
+    }
+  }
+}

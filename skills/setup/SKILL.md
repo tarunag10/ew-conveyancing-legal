@@ -8,3 +8,4 @@ description: Configure an England and Wales conveyancing legal skill for supervi
 3. For tasks using only ChatGPT plugin skills, knowledge is packaged as files. The live Python validation/monitor tools require separately running the repository in a permitted runtime; do not represent them as remotely available MCP tools.
 4. Point to `SKILL.md`, `docs/CONVEYANCING_SETUP.md`, the relevant `knowledge/practice/` file and `docs/VALIDATION_AND_LIMITATIONS.md`. Verify test outputs locally before case use.
 5. No client matter is uploaded into a public repository or shared with another service without lawful approval.
+6. For residential files, use the [residential workbench guide](../../docs/RESIDENTIAL_WORKBENCH.md). Select the represented side, tenure, registration, financing and relevant RP01–RP25 comparisons. Keep separate lender and seller records private. Preserve the original file if instructions change.

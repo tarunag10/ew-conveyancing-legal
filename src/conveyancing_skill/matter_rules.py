@@ -767,6 +767,12 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
             refs = [r['document_id'] + ' ' + r['locator'] for r in row['references']]
             issues.append(issue('ENQUIRY-' + row['id'], 'Open enquiry for ' + row['issue_id'], 'high',
                                 refs, row['next_action']))
+    if 'residential' in m:
+        from .residential import project as residential_review
+        for finding in residential_review(m)['findings']:
+            item = issue(finding['id'], finding['title'], 'high', finding['evidence_refs'], finding['action'])
+            item['stage'] = finding['stage']
+            issues.append(item)
     tasks=[{'issue_id':x['id'],'action':x['suggested_action'],'status':'outstanding','owner':x['owner'],'deadline':None} for x in issues]
     by_id = {task['issue_id']: task for task in tasks}
     for row in dd['deadlines']:
