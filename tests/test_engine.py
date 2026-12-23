@@ -202,7 +202,7 @@ class TaxDeadlineTests(unittest.TestCase):
         self.assertEqual('2026-11-17',statutory_deadline('mr01','2026-10-27')['due_date'])
 
     def test_os_priority_requires_explicit_public_holidays(self):
-        with self.assertRaises(LegalReviewRequired):statutory_deadline('os1','2026-10-27')
+        self.assertEqual('calendar_missing', statutory_deadline('os1','2026-10-27')['reason'])
         r=statutory_deadline('os2','2026-10-27',holidays=['2026-12-25','2026-12-28'])
         self.assertEqual('working',r['day_type'])
         self.assertIn('Provisional',r['warning'])

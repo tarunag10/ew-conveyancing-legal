@@ -298,7 +298,8 @@ class RulesTests(TestCase):
     self.assertIsNone(deadlines(self.m)['deadlines'][0]['due_date'])
  def test_priority_with_holidays(self):
     self.m['dates']={'priority_search_receipt':'2026-11-20','bank_holidays':[]}
-    self.assertIsNotNone(deadlines(self.m)['deadlines'][0]['due_date'])
+    self.assertIsNone(deadlines(self.m)['deadlines'][0]['due_date'])
+    self.assertEqual(deadlines(self.m)['deadlines'][0]['reason'], 'calendar_coverage_unknown')
  def test_lender_working_notice_requires_holidays(self):
     self.m['dates']={'target_completion':'2026-11-27'}
     l={'notice':{'minimum':5,'unit':'working_days'}}
@@ -306,7 +307,9 @@ class RulesTests(TestCase):
  def test_lender_notice_with_holidays(self):
     self.m['dates']={'target_completion':'2026-11-27','bank_holidays':[]}
     l={'notice':{'minimum':5,'unit':'working_days'}}
-    self.assertEqual(deadlines(self.m,l)['deadlines'][0]['due_date'],'2026-11-20')
+    row=deadlines(self.m,l)['deadlines'][0]
+    self.assertIsNone(row['due_date'])
+    self.assertEqual(row['illustrative_date'],'2026-11-20')
  def test_invalid_date_refused(self):
     self.m['dates']={'tax_effective_date':'20/11/2026'}
     with self.assertRaises(MatterError):deadlines(self.m)

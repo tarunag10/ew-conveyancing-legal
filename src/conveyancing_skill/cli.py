@@ -102,7 +102,7 @@ def main(argv=None):
     p=sub.add_parser('completion');p.add_argument('file')
     p=sub.add_parser('sdlt-assess');p.add_argument('file')
     p=sub.add_parser('tax-estimate');p.add_argument('--jurisdiction',choices=['england','wales'],required=True);p.add_argument('--price',required=True);p.add_argument('--as-of',required=True);p.add_argument('--additional',action='store_true');p.add_argument('--acknowledge-simple',action='store_true');p.add_argument('--complexity',action='append',default=[])
-    p=sub.add_parser('deadline');p.add_argument('type');p.add_argument('event_date');p.add_argument('--holidays')
+    p=sub.add_parser('deadline');p.add_argument('type');p.add_argument('event_date');p.add_argument('--holidays',help='Labelled England and Wales calendar JSON. Unlabelled lists are illustrative only.')
     p=sub.add_parser('extract');p.add_argument('file');p.add_argument('--output');p.add_argument('--ocr',action='store_true',help='Run optional local OCR instead of text extraction')
     p=sub.add_parser('lender-checklist');p.add_argument('file')
     p=sub.add_parser('compare-documents');p.add_argument('files',nargs='+')
@@ -133,7 +133,8 @@ def main(argv=None):
             result=estimate_assessed_sdlt(json.loads(Path(args.file).read_text(encoding='utf8')))
         elif args.command=='tax-estimate':result=tax_estimate(args.jurisdiction,args.price,args.as_of,args.additional,acknowledge_simple=args.acknowledge_simple,complexity_flags=args.complexity)
         elif args.command=='deadline':
-            holidays=json.loads(Path(args.holidays).read_text(encoding='utf-8')) if args.holidays else None
+            from .workbench import read_json
+            holidays=read_json(args.holidays) if args.holidays else None
             result=statutory_deadline(args.type,args.event_date,holidays)
         elif args.command=='extract':
             if args.ocr:

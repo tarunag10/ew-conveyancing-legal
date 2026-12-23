@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
@@ -63,15 +63,13 @@ def add_business_days(start: date, count: int, bank_holidays: set[date]) -> date
     The holiday set MUST come from an independently checked source, not this function.
     This function implements arithmetic only and does not interpret contract wording.
     """
-    if count < 1:
+    from .deadline_rules import count_days
+    if type(count) is not int or count < 1:
         raise ValueError('business day count must be positive')
-    current = start
-    accepted = 0
-    while accepted < count:
-        current += timedelta(days=1)
-        if current.weekday() < 5 and current not in bank_holidays:
-            accepted += 1
-    return current
+    result, _ = count_days(start, count, working=True, holidays=bank_holidays)
+    if result is None:
+        raise ValueError('business day range exhausted')
+    return result
 
 
 def file_digest(path: Path) -> str:
@@ -347,7 +345,11 @@ def validate(record: Any, source_root: Path | None = None) -> dict[str, Any]:
         if not isinstance(raw_holidays,list) or any(_iso(x) is None for x in raw_holidays):
             issue('holiday_list','Bank holidays must be ISO date list, including explicit empty list if none',p)
             continue
-        expected=add_business_days(start,n,{_iso(x) for x in raw_holidays})
+        try:
+            expected=add_business_days(start,n,{_iso(x) for x in raw_holidays})
+        except ValueError:
+            issue('deadline_fields','Business day calculation outside supported range',p)
+            continue
         if expected != got:
             issue('deadline_mismatch',f'Expected {expected.isoformat()}, got {got.isoformat()}',p+'.calculated_date')
         if not _present(cl.get('contract_locator')):

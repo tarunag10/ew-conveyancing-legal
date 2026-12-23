@@ -5,7 +5,7 @@ The CLI does not perform legal sign-off, bank verification or source refresh.
 from __future__ import annotations
 import json
 import re
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
@@ -203,25 +203,11 @@ def tax_estimate(jurisdiction: str, price, as_of: str, additional=False, *, ackn
 
 
 def statutory_deadline(event: str, on: str, holidays=None):
-    start=date.fromisoformat(on)
-    e=event.lower()
-    if e in ('sdlt','hmrc-sdlt'): days=14;typ='calendar'
-    elif e in ('ltt','wra-ltt'): days=30;typ='calendar'
-    elif e in ('mr01','company-charge'): days=21;typ='calendar'
-    elif e in ('priority','os1','os2'):days=30;typ='working'
-    else: raise LegalReviewRequired('Unknown deadline rule; contractual deadlines must be independently supplied and construed')
-    if typ=='calendar':
-        due=start+timedelta(days=days)
-        comment='Unadjusted legal period; effective/creation date and service must be confirmed. Payment banking cutoff may precede this date.'
-    else:
-        if holidays is None:
-            raise LegalReviewRequired('Priority calculation needs explicit public-holiday calendar and actual application RECEIPT date; no inferred holidays')
-        hs={date.fromisoformat(x) for x in holidays};due=start;n=0
-        while n<days:
-            due+=timedelta(days=1)
-            if due.weekday()<5 and due not in hs: n+=1
-        comment='Provisional expiry by HMLR PG12 section 5.2: midnight end of 30th working day after receipt. Deliver the protected application by noon on the expiry date to ensure day-list entry in time; it must ultimately complete by registration. Check the actual search certificate, day-list rules, holidays and any extension for interruption of services.'
-    return {'type':e,'event_date':str(start),'due_date':str(due),'period_days':days,'day_type':typ,'warning':comment,'legal_status':'PROVISIONAL CALCULATION; confirm current rule and triggering event','delivery_by_noon_date':str(due) if typ=='working' else None}
+    from .deadline_rules import statutory
+    try:
+        return statutory(event, on, holidays)
+    except ValueError as exc:
+        raise LegalReviewRequired(str(exc)) from exc
 
 
 def completion(statement:dict):
