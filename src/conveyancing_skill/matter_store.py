@@ -70,22 +70,31 @@ def validate_matter(m: dict) -> list[str]:
     if not isinstance(m, dict): return ['Matter must be a JSON object']
     try: safe_id(m.get('matter_id'))
     except MatterError as exc: errors.append(str(exc))
-    if m.get('jurisdiction') not in ALLOWED_JURISDICTIONS: errors.append('Unsupported jurisdiction')
-    for key in ('documents','requirements','lender_condition_candidates','securities','events','execution'):
-        if not isinstance(m.get(key,[]), list): errors.append(f'{key} must be an array')
-    if not isinstance(m.get('fact_observations', {}),dict): errors.append('fact_observations must be an object')
-    docs=m.get('documents', [])
-    if isinstance(docs,list):
-        docids=[x.get('document_id') for x in docs if isinstance(x,dict)]
-        if len(docids)!=len(set(docids)): errors.append('Duplicate document IDs')
-    req=m.get('requirements', [])
-    if isinstance(req,list):
-        ids=[x.get('id') for x in req if isinstance(x,dict)]
-        if len(ids)!=len(set(ids)): errors.append('Duplicate requirement IDs')
-    secs=m.get('securities',[])
-    if isinstance(secs,list):
-        ids=[x.get('id') for x in secs if isinstance(x,dict)]
-        if len(ids)!=len(set(ids)): errors.append('Duplicate security IDs')
+    if 'building_society_executions' in m:
+        from .engine import validate_observations
+        try:
+            validate_observations({'building_society_executions': m['building_society_executions']})
+        except ValueError as exc:
+            errors.append(str(exc))
+    if not isinstance(m.get('jurisdiction'), str) or m['jurisdiction'] not in ALLOWED_JURISDICTIONS: errors.append('Unsupported jurisdiction')
+    collections = {'documents': ('document_id', 'document'), 'requirements': ('id', 'requirement'),
+                   'securities': ('id', 'security')}
+    for key in (*collections, 'lender_condition_candidates', 'events', 'execution'):
+        rows = m.get(key, [])
+        if not isinstance(rows, list):
+            errors.append(f'{key} must be an array')
+        elif any(not isinstance(row, dict) for row in rows):
+            errors.append(f'{key} entries must be objects')
+        elif key in collections:
+            field, label = collections[key]
+            ids = [row.get(field) for row in rows]
+            if any(not isinstance(v, str) or not v.strip() for v in ids):
+                errors.append(f'Invalid {label} ID')
+            elif len(ids) != len(set(ids)):
+                errors.append(f'Duplicate {label} IDs')
+    for key in ('fact_observations', 'dates', 'financials', 'registration', 'specialist', 'lender', 'review', 'post_completion'):
+        if key in m and not isinstance(m[key], dict):
+            errors.append(f'{key} must be an object')
     for k in SENSITIVE_KEYS:
         if k in m: errors.append(f'Unexpected sensitive root field: {k}')
     return errors
@@ -95,6 +104,9 @@ def read_matter(path: str|Path) -> dict:
     with _matter_lock(file):
         _recover_pending(file)
         m=json.loads(file.read_text(encoding='utf-8'))
+        history = _audit_events(audit_path(file))
+        if not history or history[-1]['new_matter_hash'] != digest(m):
+            raise MatterError('Missing or mismatched matter audit. Preserve the files and review before use.')
     issues=validate_matter(m)
     if issues: raise MatterError('; '.join(issues))
     return m
@@ -145,7 +157,13 @@ def _sync_directory(path: Path):
     finally:
         os.close(fd)
 
-def _atomic_text(file: Path, data: str) -> None:
+def publish_text(file: Path, data: str) -> None:
+    # Publish a complete private export without replacing any existing entry.
+    file.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    _atomic_text(file, data, exclusive=True)
+
+
+def _atomic_text(file: Path, data: str, *, exclusive=False) -> None:
     fd,name=tempfile.mkstemp(prefix='.matter-', suffix='.tmp', dir=file.parent)
     temp=Path(name)
     try:
@@ -153,7 +171,10 @@ def _atomic_text(file: Path, data: str) -> None:
             stream.write(data)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temp,file)
+        if exclusive:
+            os.link(temp, file)
+        else:
+            os.replace(temp, file)
         _sync_directory(file.parent)
     finally:
         temp.unlink(missing_ok=True)

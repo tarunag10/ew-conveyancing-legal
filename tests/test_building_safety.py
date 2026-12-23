@@ -108,7 +108,7 @@ class SupplementTests(unittest.TestCase):
     def test_additive_merge_and_conflict(self):
         registry=[('knowledge/forms/catalogue.json','forms.json','code'),('knowledge/legislation/source-index.json','sources.json','id'),('knowledge/legislation/rules.json','rules.json','id'),('knowledge/workflows/profiles.json','profiles.json','id')]
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d);shutil.copytree(ROOT/'knowledge/building-safety',root/'knowledge/building-safety')
+            root=Path(d).resolve();shutil.copytree(ROOT/'knowledge/building-safety',root/'knowledge/building-safety')
             with patch.object(engine,'ROOT',root):
                 for rel,file,key in registry:
                     base=root/rel;base.parent.mkdir(parents=True,exist_ok=True)
