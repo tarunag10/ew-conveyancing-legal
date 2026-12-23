@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip 'setuptools>=84.1.0'
       - run: python -m pip install -e '.[documents,ocr,dev,structured-pdf]' reportlab
       - run: python tools/check_release_docs.py
       - run: python -m unittest discover -s tests -v
@@ -36,6 +37,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - run: python -m pip install --upgrade pip 'setuptools>=84.1.0'
       - run: python -m pip install -e '.[documents,dev]'
       - run: ruff check src tools tests
       - run: mypy tools/check_release_docs.py tools/package_release.py
@@ -48,8 +50,40 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[documents,dev,structured-pdf]'
-      - run: python -m pip_audit --skip-editable
+      - name: Set up isolated audit and target environments
+        run: |
+          python -m venv .audit-venv
+          .audit-venv/bin/python -m pip install --upgrade pip -r requirements/audit.txt
+          python -m venv .target-venv
+          .target-venv/bin/python -m pip install --upgrade pip 'setuptools>=84.1.0'
+          .target-venv/bin/python -m pip install -e '.[documents,ocr,dev,structured-pdf]' reportlab
+      - run: .audit-venv/bin/python tools/audit_environment.py --target-python .target-venv/bin/python
+
+  audit-compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install the separate audited toolchain
+        run: |
+          python -m venv .audit-venv
+          .audit-venv/bin/python -m pip install --upgrade pip -r requirements/audit.txt
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install exact target dependency profile
+        run: |
+          python -m venv .target-venv
+          .target-venv/bin/python -m pip install --upgrade pip 'setuptools>=84.1.0'
+          .target-venv/bin/python -m pip install -e '.[documents,ocr,dev,structured-pdf]' reportlab
+      - run: .audit-venv/bin/python tools/audit_environment.py --target-python .target-venv/bin/python
 
   wheel:
     runs-on: ubuntu-latest
@@ -59,7 +93,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - run: python -m pip install build
+      - run: python -m pip install --upgrade pip 'setuptools>=84.1.0' build
       - run: python -m build --wheel --outdir dist
       - run: python -m venv wheelcheck
       - run: wheelcheck/bin/pip install dist/*.whl

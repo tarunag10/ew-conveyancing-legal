@@ -1,10 +1,39 @@
 """Opt-in local OCR for document review, with bounded input and no network."""
 from __future__ import annotations
 import hashlib
+import os
+import sys
 import subprocess
 import tempfile
 from pathlib import Path
 from .engine import LegalReviewRequired
+from ._ocr_image_worker import UNAVAILABLE, MULTIFRAME, OVERSIZE
+
+
+IMAGE_VALIDATION_TIMEOUT = 30
+
+
+def _validate_image(image: Path, page: int) -> None:
+    """Contain Pillow decoding in a fresh process; never send provider errors to clients."""
+    env = os.environ.copy()
+    package_root = str(Path(__file__).resolve().parent.parent)
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (package_root, env.get("PYTHONPATH"))))
+    try:
+        result = subprocess.run(
+            [sys.executable, "-m", "conveyancing_skill._ocr_image_worker", str(image)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            timeout=IMAGE_VALIDATION_TIMEOUT, check=False, env=env,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise LegalReviewRequired(f"OCR image validation unavailable or timed out at page {page}") from exc
+    if result.returncode == UNAVAILABLE:
+        raise LegalReviewRequired("OCR requires Pillow")
+    if result.returncode == MULTIFRAME:
+        raise LegalReviewRequired("Multi-frame images must be split into separate files")
+    if result.returncode == OVERSIZE:
+        raise LegalReviewRequired("OCR image exceeds 40 megapixels")
+    if result.returncode:
+        raise LegalReviewRequired(f"Unreadable OCR image or validation worker failed at page {page}")
 
 
 def ocr_document(path: str) -> dict:
@@ -46,18 +75,9 @@ def ocr_document(path: str) -> dict:
                 images.append((n,prefix.with_suffix('.png')))
         else:
             images=[(1,source)]
-        try:
-            from PIL import Image
-        except ImportError as exc: raise LegalReviewRequired('OCR requires Pillow') from exc
         elements=[]
         for n,image in images:
-            try:
-                with Image.open(image) as im:
-                    if getattr(im,'n_frames',1)>1: raise LegalReviewRequired('Multi-frame images must be split into separate files')
-                    if im.width*im.height>40_000_000: raise LegalReviewRequired('OCR image exceeds 40 megapixels')
-                    im.verify()
-            except LegalReviewRequired: raise
-            except Exception as exc: raise LegalReviewRequired(f'Unreadable OCR image at page {n}') from exc
+            _validate_image(image, n)
             text=run(['tesseract',str(image),'stdout'])
             elements.append({'location':f'page {n}','text':text,'status':'unverified_ocr'})
     return {'file_name':source.name,'document_id':hashlib.sha256(source.read_bytes()).hexdigest()[:16],

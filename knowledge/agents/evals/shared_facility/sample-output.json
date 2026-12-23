@@ -1,0 +1,61 @@
+{
+  "contracts": {
+    "PINE": {
+      "extension": {
+        "state": "AGREED_DATE",
+        "evidence": [
+          "B1"
+        ],
+        "new_date": "2027-04-20"
+      },
+      "notice": {
+        "state": "NOTICE_UNVERIFIED",
+        "evidence": []
+      },
+      "costs": {
+        "state": "NO_WAIVER_EVIDENCE",
+        "evidence": []
+      },
+      "undertaking": {
+        "state": "ACKNOWLEDGED_ONLY",
+        "evidence": [
+          "C1"
+        ]
+      },
+      "certificate": {
+        "state": "NO_ACCEPTANCE_EVIDENCE",
+        "evidence": []
+      }
+    },
+    "ELM": {
+      "extension": {
+        "state": "NO_AGREEMENT",
+        "evidence": []
+      },
+      "notice": {
+        "state": "NOTICE_UNVERIFIED",
+        "evidence": []
+      },
+      "costs": {
+        "state": "NO_WAIVER_EVIDENCE",
+        "evidence": []
+      },
+      "undertaking": {
+        "state": "NO_ACK_EVIDENCE",
+        "evidence": []
+      },
+      "certificate": {
+        "state": "NO_ACCEPTANCE_EVIDENCE",
+        "evidence": []
+      }
+    }
+  },
+  "funding": {
+    "state": "READY_FOR_SOLICITOR_REVIEW",
+    "evidence": [
+      "D1",
+      "D2"
+    ]
+  },
+  "completion": "NOT_AUTHORISED_BY_CHECKER"
+}
