@@ -1,5 +1,23 @@
 # EW Conveyancing Legal | Implementation plan
 
+## Standalone product expansion and builder entry point
+
+**Start with [the builder instructions](implementation/start.md), then [the ordered queue](implementation/queue.md).** Run `python docs/implementation/check_plan.py --ticket A1` from the repository root. Check [recorded progress](IMPLEMENTATION_PROGRESS.md) before deciding what remains. The checker verifies planning structure only. It does not certify a product, document or legal rule.
+
+The 14 product phases expand the A–D delivery commitments and preserve technical tickets 01–16. Use the queue for dependencies and the earlier sections for regression detail. The four intended channels share one engine. A licensed practitioner should ultimately be able to work offline without an AI plugin. The development target is a complete, supervised transaction from instructions through registration and closure, with independent routes for England and Wales.
+
+| Open when working on | Specification | Scope |
+|---|---|---|
+| Sequence and handoff | [Builder](implementation/start.md) and [queue](implementation/queue.md) | 38 tickets with dependencies, start paths, tests and exit checks |
+| Software | [Standalone architecture](implementation/platform.md) | API, data contract, 25 screens, desktop, storage, roles and firm deployment |
+| Transactions | [Workflows](implementation/workflows.md) | 15 stages, residential, commercial, leasing, occupation, specialist and event routes |
+| Forms | [Forms centre](implementation/forms.md) | Reconcile 100 catalogue codes and 17 work packages, with source and edition controls |
+| Documents | [Drafting](implementation/drafting.md) and [precedents](implementation/precedents.md) | 450 named use cases in 13 categories, clause logic and five starter bundles |
+| Examples | [Fictional matters](implementation/matters.md) | 150 scenario briefs across 11 families, each to become clean, adverse and revised packets |
+| Assurance | [Tests and evaluations](implementation/evaluation.md) | Worked examples, negative controls, independent grading, Lean checks and release evidence |
+
+These figures are proposed scope. The 450 entries include overlapping variants, letters, worksheets and reports. The 150 briefs are instructions to produce complete matters. Do not count them as implemented or reviewed assets. Use synthetic data and existing rights restrictions. This update changes planning documentation and its offline checker only.
+
 ## Delivery plan for 23 December 2026
 
 **Current decision:** continue synthetic testing. Start with **A1** below. Keep untrusted live documents out of optional OCR and structured PDF processing while dependency checks are failing. A pilot decision applies only to the tested configuration, jurisdiction and workflow.
@@ -185,7 +203,7 @@ Report raw numerators and denominators per slice, blocker recall, unnecessary bl
 
 ### 13 • Reconcile first
 
-Run python3 formal-bridge/leanconvey_bridge.py inventory. Review knowledge/forms/PRIORITY_FORMS.md, knowledge/practice/OS1_OS2_SEARCH_FROM_DATE.md and knowledge/practice/SEARCHES_AND_RESULTS.md against formal-bridge/knowledge-baseline.json. Record whether each affects a predicate, wording only or an unresolved rule. Separate search-from and priority receipt in fixtures. Update mappings and snapshots only after reasoned review. For each of the 63 rules classify as deterministic candidate, contextual human judgment, missing authority or out of scope. Do not optimise for a percentage proved.
+Run python3 formal-bridge/leanconvey_bridge.py inventory. Review knowledge/forms/PRIORITY_FORMS.md, knowledge/practice/OS1_OS2_SEARCH_FROM_DATE.md and knowledge/practice/SEARCHES_AND_RESULTS.md against formal-bridge/knowledge-baseline.json. Record whether each affects a predicate, wording only or an unresolved rule. Separate search-from and priority receipt in fixtures. Update mappings and snapshots only after reasoned review. For each rule in the current combined index (67 at the December review) classify as deterministic candidate, contextual human judgment, missing authority or out of scope. Do not optimise for a percentage proved.
 
 ### 14 • Extend proofs in small units
 
@@ -226,4 +244,4 @@ For formal work also execute every step in [.github/workflows/lean-verification.
 
 ## Copy into the next model
 
-> Work in tarunag10/ew-conveyancing-legal. Read AGENTS.md, SKILL.md and docs/IMPLEMENTATION_PLAN.md. Start with the first unfinished delivery item, initially A1, and use the related technical tickets. Inspect all callers and existing tests. Reproduce the problem with a synthetic failing test, implement the smallest shared fix, then run targeted and completion checks. Preserve public interfaces, prior records, source provenance, jurisdiction boundaries and human decisions. Do not change legal rules without evidence, weaken safeguards, use real client data, call paid providers, publish or sync. Update the ticket with evidence and remaining gaps. Return the diff summary, test counts, skipped checks, rollback and next ticket. Stop at a reviewable change before moving to the next ticket.
+> Work in tarunag10/ew-conveyancing-legal. Read AGENTS.md, SKILL.md and docs/IMPLEMENTATION_PLAN.md. Read docs/implementation/start.md and use docs/implementation/queue.md with the progress log. Run python docs/implementation/check_plan.py and begin with the first eligible unfinished slice, initially A1. Inspect all callers and existing tests. Reproduce the problem with a synthetic failing test, implement the smallest shared fix, then run targeted and completion checks. Preserve public interfaces, prior records, source provenance, jurisdiction boundaries and human decisions. Do not change legal rules without evidence, weaken safeguards, use real client data, call paid providers, publish or sync. Update the ticket with evidence and remaining gaps. Return the diff summary, test counts, skipped checks, rollback and next ticket. Stop at a reviewable change before moving to the next ticket.
