@@ -165,3 +165,30 @@ class ResidentialWorkbench(unittest.TestCase):
         self.assertIn('cashback', render(report, 'REFERRAL'))
         self.assertNotIn('DOC-', render(report, 'REFERRAL'))
         self.assertEqual(len(report['findings'][1]['evidence_refs']), 5)
+
+    def test_cross_stage_corrections_invalidate_only_active_dependencies(self):
+        for code, role, stage in [('RP24', 'buyer', 'precompletion'), ('RP05', 'seller', 'exchange'),
+                                  ('RP01', 'buyer', 'precompletion')]:
+            with self.subTest(code=code):
+                m = build(self.root, role, code, 'clean')
+                profile = 'registered-freehold-' + ('purchase' if role == 'buyer' else 'sale')
+                batch = m['residential'][0]
+                ref = batch['observations']['core_title']
+                record(m, profile, [dict(id='decision', kind='review', stage=stage, reviewer='Demo',
+                                         date='2026-12-23', note='Prior review', decision='reviewed',
+                                         references=[dict(document_id=ref['document_id'], locator='line 2')])])
+                contract = deepcopy(batch['observations']['core_contract'])
+                contract['value']['completion_date'] = '2027-01-16'
+                append(m, dict(batch, id='correction', observations={'core_contract': contract}))
+                tx = transaction(m, profile, '2026-12-23')
+                decision = next(s['decision'] for s in tx['stages'] if s['id'] == stage)
+                self.assertEqual(decision['stale'], code != 'RP01')
+
+    def test_enquiry_candidates_include_residential_concerns_once(self):
+        m = build(self.root, 'seller', 'RP02', 'adverse')
+        report = review(m)
+        rows = [r for r in report['enquiries']['candidates'] if r['issue_id'] == 'RES-RP02']
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]['sources'])
+        self.assertEqual(report['enquiries']['items'], [])
+        self.assertNotIn(rows[0]['question'], json.dumps(draft(m, report, 'enquiry-follow-ups')))
