@@ -1,5 +1,74 @@
 # EW Conveyancing Legal | Implementation plan
 
+## Delivery plan for 23 December 2026
+
+**Current decision:** continue synthetic testing. Start with **A1** below. Keep untrusted live documents out of optional OCR and structured PDF processing while dependency checks are failing. A pilot decision applies only to the tested configuration, jurisdiction and workflow.
+
+The original 16 tickets below remain the technical backlog. This section sets their order, adds work from the December review and supersedes earlier status and sequencing notes. Proposed owners are roles. Dates for delivery depend on access to authorised templates, compatible packages and practitioner review.
+
+### Evidence at handover
+
+| Evidence | Result | Consequence |
+|---|---|---|
+| [Public source 5570947](https://github.com/tarunag10/ew-conveyancing-legal/tree/5570947171a54f1976bdb4ccf5661af4afb58e16) | 39 profiles, 15 stages, 100 form entries, 84 source records, 67 rules and 117 lender entries | Inventory only. Track tested and professionally reviewed coverage separately. |
+| [Shared facility PR 59](https://github.com/tarunag10/ew-conveyancing-legal/pull/59) and [document processing PR 60](https://github.com/tarunag10/ew-conveyancing-legal/pull/60) | Open at review, heads 8161d3d8 and e2bdbe7d | Assess each independently and repeat the combined run on any new head. |
+| Local combined prototype including unpublished fixes | macOS Python 3.12 ran 552 tests, 547 passed and five official Word tests skipped. Baseline main ran 506 with two errors and 28 skips. | Reproduce on a clean checkout before crediting fixes to main. This planning change contains no runtime changes. |
+| [Dependency audit](https://github.com/tarunag10/ew-conveyancing-legal/actions/runs/51403082831) | 43 advisory entries on Python 3.10, one each on 3.11 and 3.12 | Recheck the exact installed distributions. An isolated worker alone cannot clear the release gate. |
+| Agent and formal checks | The non-answering mock failed all 264 trials as expected. Eleven bridge tests passed, one skipped. Seven rule candidates await review, 56 rules remain unmapped and four are newly unmapped. | No live accuracy score or new proof certification. |
+| Distribution comparison | Public source 0.6.10 and separately installed plugin 0.6.12 differed by ten Python modules in the combined comparison. | Compare features and file hashes for each channel. Version ordering alone cannot establish parity. |
+
+### Phase A. Reproduce and secure the release candidate
+
+**Owners:** release engineer, application maintainer and supervising conveyancer. Run A1 first. A2 through A5 can then proceed independently. Related tickets 01–05, 10 and 15.
+
+| ID | Work | Acceptance evidence |
+|---|---|---|
+| A1 | Freeze the base and both PR heads. Recover the local fixes separately from each PR. Compare old local edits when available. Build an inventory by channel covering source, wheel, release archive and installed plugin. | List commit IDs, intended differences, supported Python versions, missing modules and exact test commands. Run main, each PR and the combined candidate in isolation. Keep historical checkouts intact. |
+| A2 | Resolve [Pillow GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9). Check candidate 13.1.0 or later for actual availability, interpreter compatibility and current advisories. Decide separately whether to retain Python 3.10 for the optional providers. | Clean scanner and target audits, complete dependency inventory and successful extraction and refusal tests on each supported combination. If a combination cannot pass, keep it blocked. Document any support change in metadata, CI and release notes before shipping. |
+| A3 | Review the local integrity changes in matter_store, workbench and matter_outputs. Require audit validation under lock, private publication without overwriting and safe CSV text. Check all other export paths. | Missing or altered history blocks reports. Audit exits nonzero. Existing files and symlinks remain untouched. Concurrent writers cannot both commit a revision. Recover interrupted saves and restore a backup in a new private directory. |
+| A4 | Run macOS and Linux enquiry tests and the five Word cases using approved originals in private CI. Validate lender directory structure and reconcile manifest differences. | Exercise the 23 previously skipped enquiry cases on macOS. Retain alias-refusal tests. Record form edition, hash, rendering comparison and failed-publication retry. A missing directory or unknown template cannot produce a successful validation. |
+| A5 | Review building society execution and discharge findings in both CLIs. Check [PG8](https://www.gov.uk/government/publications/execution-of-deeds/practice-guide-8-execution-of-deeds) and [PG31](https://www.gov.uk/government/publications/discharge-of-charges-pg31/practice-guide-31-discharges-of-charges). Revisit overdue SDLT joint purchaser, Schedule 4ZA, Schedule 9A, residence, refund and rate snapshot items. | Test 31 December 2026 and 1 January 2027, invalid dates, an earlier application, DS1, DS3 and a general deed. Preserve execution and application dates and evidence locators. Record current authority, commencement, reviewer and unresolved questions for each tax change. |
+
+**Exit:** release engineering records pass, fail or unsupported for every route. Synthetic development may continue while a route is blocked. No release may rely on a missing, skipped or waived critical check.
+
+### Phase B. Connect evidence, deadlines and transaction decisions
+
+**Owners:** matter engine and workflow maintainers. Depends on the revision model in A3. Related tickets 01–04 and 06–09.
+
+1. **B1. Evidence and approvals.** Store document ID, revision digest, page or clause, affected title, parties, condition, reviewer, decision and time. On amendment, reopen dependent decisions and downstream drafts only. Preserve old decisions and require review of ambiguous legacy links. Test a replacement offer, corrected title and withdrawn reply.
+2. **B2. Multi-title lending.** Extend the synthetic two-contract test into a workbench fixture. Track independent contract dates, title security, lender instructions, notices, waivers, undertakings and facility-wide approvals. Reject duplicate evidence IDs and mismatched title sets. A request cannot change a deadline. Permission to review funding cannot release funds.
+3. **B3. Deadlines.** Consolidate search priority, mortgage expiry, contractual completion, notice, tax and registration dates. Store triggering evidence, applicable rule, jurisdiction, calendar version, counting convention and owner. Test amended dates, missing triggers, holidays and conflicting sources. Compare CLI, dashboard and report dates. Escalate uncertainty without inventing a deadline.
+4. **B4. Lender and enquiry reconciliation.** Match the exact entity, product, representation and offer revision. Separate standing instructions from matter-specific decisions. Link each reply to the outstanding question and identify omissions or contradictions. An incomplete reply stays open. A superseded waiver cannot discharge a revised condition.
+5. **B5. Completion accounting.** Reconcile purchase figures, lender advance, deposits, apportionments, tax, fees, redemption and shortfall using decimal amounts. Compare independently sourced statements. Test one penny differences, duplicate payments, retained funds and changed redemption dates. Unresolved differences remain visible and block readiness.
+6. **B6. Transaction dashboard.** Generate a shared view of all applicable stages, outstanding actions, owners, due dates, sources and decisions. Keep the same issue IDs in JSON, HTML, CSV and drafts. Show supporting evidence and the reason for each blocker. Test keyboard use, print, text labels and recipient-specific redaction.
+
+**Exit exercise:** replay one fictional financed purchase from intake to registration with two titles, a missing filed deed, revised offer and corrected register. Check each stage before and after the change. Require zero cross-title clearances, zero approvals surviving a material change to their evidence, and no duplicate tasks on replay.
+
+### Phase C. Demonstrate coverage and legal reliability
+
+**Owners:** legal research lead, evaluation maintainer and formal verification maintainer. Depends on the B6 replay for end-to-end scoring. Related tickets 07 and 10–14.
+
+- **C1. Jurisdiction and change control.** Record one normal and one material exception per profile, with each stage exercised. Include Welsh LTT, English SDLT and uncertain or mixed extent. A changed source must identify affected rules, forms, tests and open tasks. Require a recorded practitioner decision before updating a baseline.
+- **C2. Independent evaluations.** Preserve the 44-case reference suite and hold out new positive and adverse examples. Compare single and supervised runs on identical inputs. Record model version, cost, latency, unsupported citations, missed blockers and unnecessary refusals. Require zero false clearances on critical fixtures and successful positive controls. Keep paid runs separate from offline CI and obtain independent practitioner grading.
+- **C3. Formal assurance.** Triage the four new unmapped rules first. For each proposed invariant record assumptions, exclusions, legal owner and counterexample. Build Lean, check axioms, exercise the real binary and compare against the Python oracle. Any unexplained disagreement blocks that assurance claim.
+
+**Exit:** publish an internal coverage matrix by profile, jurisdiction, platform and evidence type. Report numerators, denominators and exclusions. Mark unsupported combinations explicitly.
+
+### Phase D. Approve a limited pilot and integrations
+
+**Owners:** supervising conveyancer, information security lead and integration maintainer. Depends on A, B and C for the pilot scope. Related tickets 15–16.
+
+- **D1. Storage and recovery.** Define role-based access, encryption and key custody, retention, legal holds, backups, recovery objectives and incident handling. Exercise access denial, revocation, restoration and audit reconciliation with synthetic records. Keep private records outside source control.
+- **D2. Distribution.** Install the exact candidate into clean environments. Verify hashes, licence exclusions, reference data and representative specialist commands. Run the same fixture on each advertised host. Keep the last tested package and a compatible data recovery path.
+- **D3. LEAP feasibility.** Confirm authorised API access and permitted fields. Start with a read-only sandbox or an offline mapping preview. Test duplicate import, stale revision, missing permissions, redaction and reconciliation. Defer write-back, messaging, filing and funds actions to a separate approval.
+- **D4. Pilot.** Obtain named approval for a defined matter type and platform. Compare against the existing practitioner process. Record time to locate evidence, corrections, missed risks, unnecessary enquiries and recovery outcomes. Stop on data loss, unauthorised disclosure, cross-matter evidence or false clearance. Preserve the audit, restore the last verified package and reconcile records before resuming.
+
+### Delivery record
+
+For every work item record the owner, dependencies, branch, commit, fixture, expected and actual outcome, skipped checks, reviewer, residual risk and rollback. Use **proposed**, **in progress**, **blocked**, **verified on candidate** and **accepted**. A successful test run establishes only the behaviour exercised. Keep legal approval and release approval separate.
+
+## Earlier technical backlog and evidence
+
 Audit baseline [01b4af3](https://github.com/tarunag10/ew-conveyancing-legal/tree/01b4af31880e4b78d265480f6eee7277cd2c27b8) · 13 December 2026 · source 0.6.10
 
 ## Product outcome
@@ -18,7 +87,7 @@ The checkout contains 516 tracked files. This is a risk-based code and test revi
 
 ## How to execute
 
-Give the builder one numbered ticket per change. Start with 01, reproduce before editing, inspect all callers and adjacent tests, reuse existing functions, then run the narrow tests and the completion checks below. Keep prior inputs readable. Where meaning is uncertain, load legacy records as requiring review and preserve originals. Use fictional data only. Record commit, commands, passed/failed/skipped counts, example output, remaining exclusions and rollback for each ticket. Revert code separately from matter data. Never rewrite audit history. Do not weaken tests, refresh baselines to hide drift, invent authority or mark professional review complete. If another branch has already implemented a ticket, demonstrate its acceptance tests and move on.
+Give the builder one numbered ticket per change. Follow the phase order above, reproduce before editing, inspect all callers and adjacent tests, reuse existing functions, then run the narrow tests and the completion checks below. Keep prior inputs readable. Where meaning is uncertain, load legacy records as requiring review and preserve originals. Use fictional data only. Record commit, commands, passed/failed/skipped counts, example output, remaining exclusions and rollback for each ticket. Revert code separately from matter data. Never rewrite audit history. Do not weaken tests, refresh baselines to hide drift, invent authority or mark professional review complete. If another branch has already implemented a ticket, demonstrate its acceptance tests and move on.
 
 ## P0 • Prevent misleading outputs
 
@@ -157,4 +226,4 @@ For formal work also execute every step in [.github/workflows/lean-verification.
 
 ## Copy into the next model
 
-> Work in tarunag10/ew-conveyancing-legal. Read AGENTS.md, SKILL.md and docs/IMPLEMENTATION_PLAN.md. Start with the first unfinished ticket, initially 01. Inspect all callers and existing tests. Reproduce the problem with a synthetic failing test, implement the smallest shared fix, then run targeted and completion checks. Preserve public interfaces, prior records, source provenance, jurisdiction boundaries and human decisions. Do not change legal rules without evidence, weaken safeguards, use real client data, call paid providers, publish or sync. Update the ticket with evidence and remaining gaps. Return the diff summary, test counts, skipped checks, rollback and next ticket. Stop at a reviewable change before moving to the next ticket.
+> Work in tarunag10/ew-conveyancing-legal. Read AGENTS.md, SKILL.md and docs/IMPLEMENTATION_PLAN.md. Start with the first unfinished delivery item, initially A1, and use the related technical tickets. Inspect all callers and existing tests. Reproduce the problem with a synthetic failing test, implement the smallest shared fix, then run targeted and completion checks. Preserve public interfaces, prior records, source provenance, jurisdiction boundaries and human decisions. Do not change legal rules without evidence, weaken safeguards, use real client data, call paid providers, publish or sync. Update the ticket with evidence and remaining gaps. Return the diff summary, test counts, skipped checks, rollback and next ticket. Stop at a reviewable change before moving to the next ticket.
