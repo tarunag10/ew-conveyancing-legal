@@ -216,3 +216,8 @@ class MatterEvalTests(unittest.TestCase):
         self.assertEqual(len(result['failures']), 750)
         with self.assertRaises(FileExistsError):
             run(*args, model='test', settings={}, max_calls=750)
+
+    def test_public_snapshot_does_not_change_silently(self):
+        snapshots = {'synthetic-2026-12-23-v1': 'cb4820ca953972a6249c4ea518fc62f6f116d93433a1ed48abeb2cb87d11f002'}
+        self.assertEqual(ev.digest([self.rows, ev.protocol(self.rows)]), snapshots[ev.VERSION],
+                         'Review changes to evidence, scope and the protocol before versioning a new baseline.')
