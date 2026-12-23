@@ -13,14 +13,14 @@ The 14 product phases expand the A–D delivery commitments and preserve technic
 | Transactions | [Workflows](implementation/workflows.md) | 15 stages, residential, commercial, leasing, occupation, specialist and event routes |
 | Forms | [Forms centre](implementation/forms.md) | Reconcile 100 catalogue codes and 17 work packages, with source and edition controls |
 | Documents | [Drafting](implementation/drafting.md) and [precedents](implementation/precedents.md) | 450 named use cases in 13 categories, clause logic and five starter bundles |
-| Examples | [Fictional matters](implementation/matters.md) | 150 scenario briefs across 11 families, each to become clean, adverse and revised packets |
+| Examples | [Fictional matters](implementation/matters.md) | 150 scenarios across 11 families with a [750-trial public benchmark](MATTER_EVALUATIONS.md) |
 | Assurance | [Tests and evaluations](implementation/evaluation.md) | Worked examples, negative controls, independent grading, Lean checks and release evidence |
 
-These figures are proposed scope. The 450 entries include overlapping variants, letters, worksheets and reports. The 150 briefs are instructions to produce complete matters. Do not count them as implemented or reviewed assets. Use synthetic data and existing rights restrictions. This update changes planning documentation and its offline checker only.
+The 450 proposed outputs include overlapping variants, letters, worksheets and reports. The 150 public scenarios currently use short, fictional evidence extracts. Full matter histories and independent legal review remain outstanding. Complete E1 and E2 before starting the standalone application (W1).
 
 ## Delivery plan for 23 December 2026
 
-**Current decision:** continue synthetic testing. Start with **A1** below. Keep untrusted live documents out of optional OCR and structured PDF processing while dependency checks are failing. A pilot decision applies only to the tested configuration, jurisdiction and workflow.
+Continue synthetic testing. The review snapshot below predates the merges of PRs 59, 60, 62 and 63. See [current progress](IMPLEMENTATION_PROGRESS.md) and [dependency migration](DEPENDENCY_SECURITY.md) before reproducing old issues. A pilot decision applies only to the tested configuration, jurisdiction and workflow.
 
 The original 16 tickets below remain the technical backlog. This section sets their order, adds work from the December review and supersedes earlier status and sequencing notes. Proposed owners are roles. Dates for delivery depend on access to authorised templates, compatible packages and practitioner review.
 
@@ -42,7 +42,7 @@ The original 16 tickets below remain the technical backlog. This section sets th
 | ID | Work | Acceptance evidence |
 |---|---|---|
 | A1 | Freeze the base and both PR heads. Recover the local fixes separately from each PR. Compare old local edits when available. Build an inventory by channel covering source, wheel, release archive and installed plugin. | List commit IDs, intended differences, supported Python versions, missing modules and exact test commands. Run main, each PR and the combined candidate in isolation. Keep historical checkouts intact. |
-| A2 | Resolve [Pillow GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9). Check candidate 13.1.0 or later for actual availability, interpreter compatibility and current advisories. Decide separately whether to retain Python 3.10 for the optional providers. | Clean scanner and target audits, complete dependency inventory and successful extraction and refusal tests on each supported combination. If a combination cannot pass, keep it blocked. Document any support change in metadata, CI and release notes before shipping. |
+| A2 | Preserve the removal of [Pillow GHSA-rr9w-vmjp-9cg9](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) from supported environments. Audit the native OCR tools separately and test all supported Python versions. | Clean scanner and target audits, complete dependency inventory and successful extraction and refusal tests on each supported combination. If a combination cannot pass, keep it blocked. Document any support change in metadata, CI and release notes before shipping. |
 | A3 | Review the local integrity changes in matter_store, workbench and matter_outputs. Require audit validation under lock, private publication without overwriting and safe CSV text. Check all other export paths. | Missing or altered history blocks reports. Audit exits nonzero. Existing files and symlinks remain untouched. Concurrent writers cannot both commit a revision. Recover interrupted saves and restore a backup in a new private directory. |
 | A4 | Run macOS and Linux enquiry tests and the five Word cases using approved originals in private CI. Validate lender directory structure and reconcile manifest differences. | Exercise the 23 previously skipped enquiry cases on macOS. Retain alias-refusal tests. Record form edition, hash, rendering comparison and failed-publication retry. A missing directory or unknown template cannot produce a successful validation. |
 | A5 | Review building society execution and discharge findings in both CLIs. Check [PG8](https://www.gov.uk/government/publications/execution-of-deeds/practice-guide-8-execution-of-deeds) and [PG31](https://www.gov.uk/government/publications/discharge-of-charges-pg31/practice-guide-31-discharges-of-charges). Revisit overdue SDLT joint purchaser, Schedule 4ZA, Schedule 9A, residence, refund and rate snapshot items. | Test 31 December 2026 and 1 January 2027, invalid dates, an earlier application, DS1, DS3 and a general deed. Preserve execution and application dates and evidence locators. Record current authority, commencement, reviewer and unresolved questions for each tax change. |
@@ -229,7 +229,9 @@ Create a local matter summary using existing outputs. Show scope and missing doc
 
 ## Completion checks for every builder
 
-Use a clean checkout and Python 3.12 with project extras for documents, structured PDF, OCR and development plus reportlab for PDF fixtures. Use a canonical writable temporary directory. Follow the existing CI matrix. Run from the repository root.
+Run `python tools/matter_evals.py check` and preserve both the positive and negative controls.
+
+Use a clean checkout and Python 3.12 with project extras for documents, structured PDF, OCR and development. Install Tesseract, Leptonica and Poppler for OCR. Avoid ReportLab because it reinstalls Pillow. Use a canonical writable temporary directory. Follow the existing CI matrix. Run from the repository root.
 
 ```sh
 python tools/check_release_docs.py

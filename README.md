@@ -17,6 +17,8 @@ For the shortest supported install route in each host, see [Install the public s
 
 See the [capability and validation matrix](docs/CAPABILITIES.md) for implementation status, evidence and limits, and [source-watch coverage](docs/SOURCE_WATCH_COVERAGE.md) for monitoring gaps.
 
+Run `python tools/matter_evals.py check` to verify the [150-matter evaluation framework](docs/MATTER_EVALUATIONS.md). This checks the grader offline without calling a model.
+
 See the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for release blockers, work in progress and pilot acceptance criteria.
 
 ## What is included

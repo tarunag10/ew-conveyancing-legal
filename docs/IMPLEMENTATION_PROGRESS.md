@@ -20,3 +20,11 @@ Commit `e6f1d55` builds on `32ecce6` (combined robustness review branch). Keep t
 | E1 | [DEMO-014](../examples/matters/DEMO-014/README.md) with replacement, audit, funding and offline report checks | Finish the staged and shared-facility fixtures, blinded runner and oracle validation. |
 
 Local Python 3.12 with structured PDF checks enabled and cached dependencies on PYTHONPATH. The main suite (`python3.12 -m unittest discover -s tests -v`) ran 593 tests, 588 passed and five official Word checks skipped without HMLR_WORD_SOURCE_DIR. The formal bridge (`python3.12 -m unittest discover -s formal-bridge/tests -v`) ran 12 tests, 11 passed and one skipped without Lake. All 41 new tests passed. The documented CLI replay produced the local dashboard. The plan checker, release documentation checker, CLI, workbench and agent validators and bridge inventory exited successfully. These checks do not establish legal correctness. Ruff, mypy, live dependency audits and Lean proofs were not run in this checkpoint.
+
+## 23 December 2026 | Dependency replacement and public evaluation runner
+
+PRs #60, #62, #59 and #63 merged. The replacement extraction stack passed Python 3.10, 3.11 and 3.12 target audits and the separate scanner checks. Rebuild older environments before use. See [dependency migration](DEPENDENCY_SECURITY.md).
+
+The [evaluation runner](MATTER_EVALUATIONS.md) implements the public text portion of E1 and E2 before W1. It covers all 150 IDs, 450 authored extracts, 750 trials, 15 stage labels, 11 families, 447 expected holds and 303 limited-review controls. The scorer is tested with reference answers, deliberate mutations and mock failures. Human and model performance remain unmeasured. AU06 and LN01 include real checker tests. DEMO-014 covers selected steps 2–8. Complete the missing deed and final-register checks, specialist profiles and mixed-format fixtures before closing E1/E2.
+
+On Python 3.12 with REQUIRE_STRUCTURED_PDF=1 and Pillow, pdfplumber and ReportLab absent, the main suite ran 615 tests with 610 passing and five skipped for missing official Word originals. The formal bridge ran 12 with 11 passing and one skipped for missing Lake. All 18 evaluation test methods passed. The legacy 44-case mock benchmark ran 264 trials and rejected the blanket-blocking mock. No provider was contacted.
