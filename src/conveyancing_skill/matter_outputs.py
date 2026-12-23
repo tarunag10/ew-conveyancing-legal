@@ -10,6 +10,7 @@ import json
 from io import StringIO
 
 from .matter_store import MatterError, publish_text
+from .matter_intelligence import current_observations
 
 DRAFTS = {
  'lender-report': {
@@ -198,7 +199,7 @@ Kind regards,
 
 
 def _observed(m:dict,field:str)->str:
-    vals=m.get('fact_observations',{}).get(field,[])
+    vals = current_observations(m, field)
     if len(vals)==1:
         x=vals[0]
         return str(x.get('value','[UNCONFIRMED]'))+' [UNVERIFIED: '+str(x.get('document_id','?'))+']'
@@ -221,6 +222,30 @@ def draft(matter:dict,report:dict,kind:str)->dict:
             'warnings':['Review legal scope, actual parties, names, references, dates and all evidence before use.',
                         'No email, certification, undertaking or filing is sent by this command.']}
 
+def _revision_lines(report):
+    for row in report.get('evidence_revisions', {}).get('replacements', []):
+        changed = ', '.join(row['affected_requirements']) or 'none'
+        yield (f"{row['old_id']} → {row['new_id']} (revision {row['revision']}). "
+               f"Requirements reopened at replacement: {changed}.")
+
+
+def _finance_lines(report):
+    result = report['financial_reconciliation']
+    yield f"State: {result['state']}"
+    if result.get('stale_source_ids'):
+        yield "Recheck superseded sources: " + ', '.join(result['stale_source_ids'])
+    ledger = result.get('ledger')
+    if not ledger:
+        yield 'No line-level comparison supplied.'
+        return
+    for key in ('expected', 'actual'):
+        group = ledger[key]
+        yield (f"{key.title()} in pence: incoming {group['incoming_pence']:,}, "
+               f"outgoing {group['outgoing_pence']:,}, shortfall {group['shortfall_pence']:,}.")
+    for diff in ledger['discrepancies']:
+        yield diff['kind'] + ' — ' + ', '.join(f'{k}: {v}' for k, v in diff.items() if k != 'kind')
+
+
 def markdown_report(report:dict)->str:
     lines=[f"# Matter {report['matter_id']}: preflight review",'',
            '> DRAFT, UNSUPERVISED: not a title certificate, lender consent or completion authority.', '',
@@ -234,7 +259,10 @@ def markdown_report(report:dict)->str:
     lines.extend(['## Deadlines',''])
     for d in report['deadlines']['deadlines']:
         lines.append(f"- {d['title']}: **{d['due_date'] or 'Unresolved'}**. {d['notes']}")
-    lines.extend(['','## Financial reconciliation','',f"State: {report['financial_reconciliation']['state']}", '',
+    revisions = list(_revision_lines(report))
+    if revisions:
+        lines.extend(['', '## Evidence revisions', '', *('- ' + line for line in revisions)])
+    lines.extend(['','## Financial reconciliation','', *('- ' + line for line in _finance_lines(report)), '',
                   '## Approval','', 'No legal sign-off, lender instruction acceptance, funds release or registration is inferred.',''])
     return '\n'.join(lines)
 
@@ -259,6 +287,12 @@ def html_dashboard(report:dict)->str:
     for x in report['issues']:
         refs=escape('; '.join(x.get('evidence_refs') or []))
         rows.append('<tr><th scope="row">'+escape(x['id'])+'</th><td>'+escape(x['severity'])+'</td><td>'+escape(x['title'])+'</td><td>'+refs+'</td><td>'+escape(x['suggested_action'])+'</td></tr>')
+    detail = ''
+    for heading, entries in [('Evidence revisions', _revision_lines(report)),
+                             ('Financial reconciliation', _finance_lines(report))]:
+        items = ''.join('<li>' + escape(line) + '</li>' for line in entries)
+        if items:
+            detail += '<section><h2>' + heading + '</h2><ul>' + items + '</ul></section>'
     dates=[]
     for x in report['deadlines']['deadlines']:
         dates.append('<li>'+escape(x['title'])+': <strong>'+escape(x['due_date'] or 'UNRESOLVED')+'</strong>. '+escape(x['notes'])+'</li>')
@@ -272,4 +306,4 @@ def html_dashboard(report:dict)->str:
       '<section aria-labelledby="findings"><h2 id="findings">Review findings</h2><table><caption>Evidence-linked outstanding checks</caption>'
       '<thead><tr><th scope="col">Issue</th><th scope="col">Risk</th><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">Next action</th></tr></thead><tbody>'
       +''.join(rows)+'</tbody></table></section><section aria-labelledby="dates"><h2 id="dates">Indicative deadlines</h2><ul>'
-      +''.join(dates)+'</ul></section><p>Generated '+escape(datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))+'. Review official live sources and all originals.</p></main></body></html>')
+      +''.join(dates)+'</ul></section>'+detail+'<p>Generated '+escape(datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'))+'. Review official live sources and all originals.</p></main></body></html>')

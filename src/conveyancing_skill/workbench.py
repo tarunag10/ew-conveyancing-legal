@@ -17,7 +17,19 @@ from .matter_lifecycle import security_map, requisitions, post_completion, form_
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise MatterError('Duplicate JSON key: ' + key)
+            result[key] = value
+        return result
+
+    def reject_constant(value):
+        raise MatterError('Invalid JSON number: ' + value)
+
+    return json.loads(Path(path).read_text(encoding='utf-8'),
+                      object_pairs_hook=unique, parse_constant=reject_constant)
 
 def lender_data():
     module=Path(__file__).resolve()
@@ -48,6 +60,8 @@ def save_output(value,output:str|None,kind='json'):
     return value
 
 def merge_manual(m:dict,updates:dict)->dict:
+    if not isinstance(updates, dict):
+        raise MatterError('Patch must be an object')
     allowed={'roles','requirements','securities','building_society_executions','dates','financials','registration','execution','specialist','lender','post_completion'}
     notallowed=set(updates)-allowed
     if notallowed:raise MatterError('Disallowed fields in manual patch: '+', '.join(sorted(notallowed)))
@@ -55,18 +69,28 @@ def merge_manual(m:dict,updates:dict)->dict:
         if k=='roles' and not isinstance(v,list):raise MatterError('roles must be a list')
         if k in ('requirements','securities','execution') and not isinstance(v,list):raise MatterError(k+' must be an array')
         if k in ('dates','financials','registration','specialist','lender','post_completion') and not isinstance(v,dict):raise MatterError(k+' must be an object')
+        if k == 'financials':
+            for field in ('ledger', 'source_document_ids'):
+                if field in m.get(k, {}) and field not in v:
+                    raise MatterError('Financial update must retain ' + field)
+        if k == 'requirements':
+            stale = {row['id'] for row in m.get(k, []) if row.get('superseded')}
+            if stale.difference(row.get('id') for row in v if isinstance(row, dict)):
+                raise MatterError('Reassess superseded requirements before removing them')
         m[k]=v
     m.setdefault('events',[]).append({'at':timestamp(),'event':'manual_data_patch','fields':sorted(updates),'status':'unverified_input_requires_solicitor_review'})
     return m
 
 def obs_add(m:dict,field:str,value:str,document_id:str,locator:str)->dict:
-    if not any(x.get('document_id')==document_id for x in m['documents']):
-        raise MatterError('Observation must cite an existing document ID')
+    doc = next((d for d in m['documents'] if d['document_id'] == document_id), None)
+    if doc is None or doc.get('review_state') == 'superseded':
+        raise MatterError('Observation must cite a current document ID')
     if not field or len(field)>80 or not all(x.isalnum() or x=='_' for x in field):raise MatterError('Invalid field')
     if not value or len(value)>400:raise MatterError('Observation value must be supplied (max 400 characters)')
-    if not locator:raise MatterError('Observation requires page, clause or section locator')
+    if not locator.strip():raise MatterError('Observation requires page, clause or section locator')
     m.setdefault('fact_observations',{}).setdefault(field,[]).append({'field':field,'value':value,
-      'document_id':document_id,'locator':locator,'verification':'manually_recorded_not_independently_verified','recorded_at':timestamp()})
+      'document_id':document_id,'locator':locator,
+      **({'document_revision':doc.get('revision', 1), 'document_sha256':doc['sha256']} if doc.get('sha256') else {}),'verification':'manually_recorded_not_independently_verified','recorded_at':timestamp()})
     return m
 
 def build_parser():
@@ -76,6 +100,7 @@ def build_parser():
     q.add_argument('file');q.add_argument('--matter-id',required=True);q.add_argument('--jurisdiction',required=True,choices=['England','Wales']);q.add_argument('--transaction-type',required=True)
     q=sub.add_parser('add-document',help='Read PDF/DOCX/TXT/MD and append candidate evidence')
     q.add_argument('matter');q.add_argument('document');q.add_argument('--id',required=True);q.add_argument('--type',default='other')
+    q.add_argument('--supersedes', metavar='OLD_ID', help='Replace a current document of the same type and reopen affected decisions')
     q=sub.add_parser('add-observation',help='Append source-located, unverified matter fact')
     q.add_argument('matter');q.add_argument('--field',required=True);q.add_argument('--value',required=True);q.add_argument('--document-id',required=True);q.add_argument('--locator',required=True)
     q=sub.add_parser('update-data',help='Apply a controlled manual factual patch, never lawyer approval')
@@ -102,7 +127,13 @@ def main(argv=None):
             result=write_matter(args.file,new_matter(args.matter_id,args.jurisdiction,args.transaction_type),'matter_created')
         elif action=='add-document':
             m=read_matter(args.matter);expected=digest(m);result=ingest_into(m,args.document,args.id,args.type)
-            result={'ingestion':result,'save':write_matter(args.matter,m,'source_added',{'document_id':args.id},expected_revision=expected)}
+            detail = {'document_id': args.id}
+            if args.supersedes is not None:
+                from .revisions import supersede
+                result['replacement'] = supersede(m, args.supersedes, args.id)
+                detail['supersedes'] = args.supersedes
+            action = 'source_replaced' if args.supersedes is not None else 'source_added'
+            result={'ingestion':result,'save':write_matter(args.matter,m,action,detail,expected_revision=expected)}
         elif action=='add-observation':
             m=read_matter(args.matter);expected=digest(m)
             obs_add(m,args.field,args.value,args.document_id,args.locator)

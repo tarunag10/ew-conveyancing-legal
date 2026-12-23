@@ -118,10 +118,109 @@ def lender_lookup(name:str, directory:dict)->dict:
     return {'matches':matches,'status':'located' if matches else 'unlisted_check_current_offer',
             'warning':'Match is a 2026 research snapshot, not confirmed current CoT routing, panel membership, offer conditions or lender consent.'}
 
-def evaluate_requirements(m:dict)->tuple[list[dict],dict]:
-    issues=[];statuses={};recs=m.get('requirements',[]); open_count=0
-    docs={d.get('document_id'):d for d in m.get('documents',[]) if isinstance(d,dict) and d.get('document_id')}
-    seen_ids=set()
+def _scope_id(value):
+    return isinstance(value, str) and bool(value) and value == value.strip()
+
+
+def _scope_set(values):
+    """Never collapse duplicate entries or treat an empty scope as a match."""
+    if not isinstance(values, list) or not values or not all(_scope_id(x) for x in values):
+        return None
+    unique = frozenset(values)
+    return unique if len(unique) == len(values) else None
+
+
+def _unique_records(rows, field):
+    if not isinstance(rows, list):
+        raise MatterError(f'Expected an array of records with {field}')
+    index = {}
+    for row in rows:
+        key = row.get(field) if isinstance(row, dict) else None
+        if _scope_id(key):
+            index[key] = row if key not in index else None
+    return index
+
+
+def _review_date(value):
+    try:
+        day = date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return day if day.isoformat() == value else None
+
+
+def _lender_scope(req, lender):
+    """Return lender, facility, titles. Absent legacy fields are distinct from invalid fields."""
+    keys = []
+    for field, default in (('lender_id', 'id'), ('facility_id', 'facility_id')):
+        value = req.get(field, lender.get(default))
+        if field in req or default in lender:
+            if not _scope_id(value) or (default in lender and lender[default] != value):
+                return None
+        keys.append(value)
+    titles = None
+    for field in ('title_numbers', 'covered_title_numbers'):
+        if field in req:
+            supplied = _scope_set(req[field])
+            if supplied is None or (titles is not None and supplied != titles):
+                return None
+            titles = supplied
+    return (*keys, titles)
+
+
+def _decision_matches(req, scope, document):
+    if scope is None:
+        return False
+    lender, facility, titles = scope
+    # Optional metadata on the written decision must agree with the claimed scope.
+    if ('lender_id' in document and document['lender_id'] != lender
+            or 'facility_id' in document and (not facility or document['facility_id'] != facility)
+            or 'title_numbers' in document and _scope_set(document['title_numbers']) != titles):
+        return False
+    decision = _review_date(req.get('lender_decision_date'))
+    reviewed = _review_date(req.get('reviewed_at'))
+    return bool(
+        decision and reviewed and reviewed >= decision and _scope_id(req.get('reviewed_by'))
+        and _scope_id(req.get('lender_decision_scope'))
+        and req.get('decision_requirement_id') == req['id']
+        and lender and req.get('decision_lender_id') == lender
+        and titles and _scope_set(req.get('decision_title_numbers')) == titles
+        and (('decision_facility_id' not in req and facility is None)
+             or (facility and req.get('decision_facility_id') == facility))
+    )
+
+
+def _compatible_condition(parent, child):
+    if parent is None or child is None:
+        return False
+    lender, facility, titles = parent
+    other_lender, other_facility, other_titles = child
+    return (facility == other_facility and other_lender in (None, lender)
+            and (other_titles is None or other_titles == titles))
+
+
+def evaluate_requirements(m: dict) -> tuple[list[dict], dict]:
+    """Assess each record first, then resolve conditions from proven leaves only."""
+    recs = m.get('requirements', [])
+    by_id = _unique_records(recs, 'id')
+    docs = _unique_records(m.get('documents', []), 'document_id')
+    candidates = _unique_records(m.get('lender_condition_candidates', []), 'candidate_id')
+    lender = m.get('lender', {})
+    if not isinstance(lender, dict):
+        raise MatterError('Lender must be an object')
+
+    def current(key):
+        doc = docs.get(key) if _scope_id(key) else None
+        return (doc is not None and doc.get('review_state') != 'superseded'
+                and not doc.get('superseded_by') and doc.get('superseded') is not True)
+
+    def resolves(ref):
+        # Legacy evidence references can carry a page or clause after the document ID.
+        key = ref.strip()
+        return bool(key) and current(key if key in docs else key.split(maxsplit=1)[0])
+
+    issues, statuses, scopes, dependencies = [], {}, {}, {}
+    open_rows, verified = set(), set()
     aliases={
         'verified_evidence':'verified',
         'written_acceptance':'accepted_by_lender', 'accepted_in_writing':'accepted_by_lender',
@@ -131,72 +230,86 @@ def evaluate_requirements(m:dict)->tuple[list[dict],dict]:
         'not_applicable_with_reason':'not_applicable',
     }
     accepted={'verified','accepted_by_lender','waived_by_lender','conditionally_accepted_by_lender','not_applicable'}
-    for req in recs:
-        if not isinstance(req,dict):
-            open_count+=1
-            continue
-        rid=req.get('id','?');raw=req.get('status','outstanding')
-        duplicate=rid in seen_ids
-        seen_ids.add(rid)
-        key=raw.strip().lower().replace(' ','_') if isinstance(raw,str) else 'invalid'
-        st=aliases.get(key,key)
-        statuses[st]=statuses.get(st,0)+1
-        evidence=req.get('evidence_refs',[])
-        start=len(issues)
-        if duplicate:
-            issues.append(issue('LENDER-DUPLICATE-'+str(rid),'Duplicate lender requirement ID prevents reliable status tracking','critical',evidence,'Assign a unique requirement ID and re-check dependent decisions.'))
-        if st not in accepted and req.get('blocking',True):
-            issues.append(issue('LENDER-'+rid,'Lender requirement not completed: '+req.get('description',rid),'high',evidence,'Obtain evidence, report adverse matters and any necessary written lender decision.'))
-        evidence_resolved=(isinstance(evidence,list) and bool(evidence) and all(
-            isinstance(ref,str) and bool(ref.strip()) and
-            (ref.strip() in docs or ref.strip().split(maxsplit=1)[0] in docs) for ref in evidence))
-        if st=='verified' and (not evidence_resolved or not req.get('reviewed_by') or not req.get('reviewed_at')):
-            issues.append(issue('LENDER-EVIDENCE-'+rid,'Claimed verified lender condition lacks documented solicitor review/evidence','high',evidence,'Record documentary evidence and qualified reviewer details; re-check original offer.'))
-        if st in ('accepted_by_lender','waived_by_lender','conditionally_accepted_by_lender'):
-            decision_ref=req.get('lender_written_approval_ref')
-            scope=req.get('lender_decision_scope')
-            decision_doc=docs.get(decision_ref) if isinstance(decision_ref,str) else None
-            try:
-                decision_text=req.get('lender_decision_date','')
-                reviewed_text=req.get('reviewed_at','')
-                decision_date=date.fromisoformat(decision_text)
-                reviewed_at=date.fromisoformat(reviewed_text)
-                dates_valid=(decision_date.isoformat()==decision_text and reviewed_at.isoformat()==reviewed_text
-                    and reviewed_at>=decision_date)
-            except (TypeError,ValueError):
-                dates_valid=False
-            valid_decision=(decision_doc is not None and decision_doc.get('review_state')!='superseded'
-                and isinstance(scope,str) and bool(scope.strip())
-                and isinstance(req.get('reviewed_by'),str) and bool(req.get('reviewed_by').strip()) and dates_valid)
-            lender_id=req.get('lender_id') or m.get('lender',{}).get('id')
-            title_numbers=req.get('title_numbers') or req.get('covered_title_numbers')
-            decision_titles=req.get('decision_title_numbers')
-            valid_decision=valid_decision and req.get('decision_requirement_id')==rid
-            valid_decision=valid_decision and isinstance(lender_id,str) and bool(lender_id.strip())
-            valid_decision=valid_decision and req.get('decision_lender_id')==lender_id
-            valid_decision=valid_decision and isinstance(title_numbers,list) and bool(title_numbers)
-            valid_decision=valid_decision and isinstance(decision_titles,list) and set(decision_titles)==set(title_numbers)
-            if not valid_decision:
-                code='LENDER-WAIVER-' if st=='waived_by_lender' else 'LENDER-ACCEPTANCE-'
-                issues.append(issue(code+str(rid),'Lender decision lacks a registered written record, exact scope, valid dates or reviewer','critical' if st=='waived_by_lender' else 'high',evidence,'Link the actual lender decision document, identify its lender and exact condition/title scope, and record a valid review.'))
-            if st=='conditionally_accepted_by_lender':
-                dependencies=req.get('conditional_requirements',[])
-                by_id={x.get('id'):x for x in recs if isinstance(x,dict)}
-                if not isinstance(dependencies,list) or not dependencies or any(
-                    dep not in by_id or by_id[dep].get('status')!='verified' for dep in dependencies):
-                    issues.append(issue('LENDER-CONDITIONAL-'+str(rid),'Conditional lender acceptance still has unresolved conditions','high',evidence,'Record each condition as a separate requirement and verify it against evidence before treating the lender decision as satisfied.'))
-        if st=='not_applicable' and (not isinstance(req.get('applicability_rationale'),str) or not req.get('applicability_rationale').strip()):
-            issues.append(issue('LENDER-NA-'+rid,'Non-applicable condition has no reason','medium',evidence,'Record reviewed rationale and person approving non-applicability.'))
-        source_id=req.get('source_document_id')
-        if (req.get('blocking',True) or st in accepted) and (
-            not isinstance(source_id,str) or source_id not in docs or docs[source_id].get('review_state')=='superseded' or
-            not isinstance(req.get('source_locator'),str) or not req.get('source_locator').strip()):
-            issues.append(issue('LENDER-SOURCE-'+rid,'Lender condition missing exact source locator','medium',evidence,'Link to actual offer, lender instructions, clause or page.'))
+    for index, req in enumerate(recs):
+        if not isinstance(req, dict) or not _scope_id(req.get('id')):
+            raise MatterError('Each lender requirement needs a nonblank ID')
+        rid = req['id']
+        raw = req.get('status', 'outstanding')
+        key = raw.strip().lower().replace(' ', '_') if isinstance(raw, str) else 'invalid'
+        st = aliases.get(key, key)
+        statuses[st] = statuses.get(st, 0) + 1
+        refs = req.get('evidence_refs', [])
+        evidence = refs if isinstance(refs, list) and all(isinstance(x, str) for x in refs) else []
+        start = len(issues)
+        if by_id[rid] is None:
+            issues.append(issue('LENDER-DUPLICATE-'+rid, 'Duplicate lender requirement ID prevents reliable status tracking',
+                                'critical', evidence, 'Assign a unique requirement ID and re-check dependent decisions.'))
+        if type(req.get('blocking', True)) is not bool or type(req.get('superseded', False)) is not bool:
+            raise MatterError('Requirement flags must be boolean')
+        blocking = req.get('blocking', True)
+        if st not in accepted and blocking:
+            issues.append(issue('LENDER-'+rid, f"Lender requirement not completed: {req.get('description', rid)}",
+                                'high', evidence, 'Obtain evidence and any necessary written lender decision.'))
+        scope = scopes[rid] = _lender_scope(req, lender)
+        if st == 'verified' and not (scope and evidence and all(map(resolves, evidence))
+                                     and _scope_id(req.get('reviewed_by')) and _review_date(req.get('reviewed_at'))):
+            issues.append(issue('LENDER-EVIDENCE-'+rid, 'Verified condition lacks current evidence, scope or review',
+                                'high', evidence, 'Check the current documents, scope, review date and reviewer.'))
+        if st in ('accepted_by_lender', 'waived_by_lender', 'conditionally_accepted_by_lender'):
+            approval = req.get('lender_written_approval_ref')
+            if not (current(approval) and _decision_matches(req, scope, docs[approval])
+                    and refs == evidence and all(map(resolves, evidence))):
+                waiver = st == 'waived_by_lender'
+                code = 'LENDER-WAIVER-' if waiver else 'LENDER-ACCEPTANCE-'
+                issues.append(issue(code+rid, 'Lender decision lacks a current written record, exact scope, valid dates or reviewer',
+                                    'critical' if waiver else 'high', evidence,
+                                    'Check written authority, lender, facility, condition, title set and review.'))
+        if st == 'not_applicable' and not _scope_id(req.get('applicability_rationale')):
+            issues.append(issue('LENDER-NA-'+rid, 'Non-applicable condition has no reason', 'medium', evidence,
+                                'Record reviewed rationale and person approving non-applicability.'))
+        source_id = req.get('source_document_id')
+        candidate_ref = req.get('candidate_ref')
+        if candidate_ref is not None and not _scope_id(candidate_ref):
+            raise MatterError('Invalid lender candidate reference')
+        candidate = candidates.get(candidate_ref)
+        if (blocking or st in accepted) and (
+                not current(source_id) or not _scope_id(req.get('source_locator')) or
+                (candidate_ref is not None and (candidate is None or candidate.get('source_document_id') != source_id))):
+            issues.append(issue('LENDER-SOURCE-'+rid, 'Lender condition missing current source or exact locator',
+                                'medium', evidence, 'Link the current offer, candidate, clause or page.'))
         if req.get('superseded') is True:
-            issues.append(issue('LENDER-SUPERSEDED-'+str(rid),'Requirement decision refers to a superseded offer or instruction','critical',evidence,'Reassess the requirement against the current lender offer and instructions.'))
-        if (st not in accepted and req.get('blocking',True)) or len(issues)>start:
-            open_count+=1
-    return issues,{'total':len(recs),'status_counts':statuses,'open':open_count}
+            issues.append(issue('LENDER-SUPERSEDED-'+rid, 'Requirement decision refers to a superseded offer or instruction',
+                                'critical', evidence, 'Reassess against the current offer and instructions.'))
+        if len(issues) > start:
+            open_rows.add(index)
+        elif st == 'verified':
+            verified.add(rid)
+        if st == 'conditionally_accepted_by_lender' or req.get('conditional_requirements', []) != []:
+            dependencies[index] = _scope_set(req.get('conditional_requirements'))
+
+    # Propagate only from unambiguous verified leaves. Cycles and absent links never resolve.
+    waiting, parents = {}, {}
+    for index, deps in dependencies.items():
+        rid = recs[index]['id']
+        if deps and all(dep in verified and _compatible_condition(scopes[rid], scopes[dep]) for dep in deps):
+            waiting[index] = len(deps)
+            for dep in deps:
+                parents.setdefault(dep, []).append(index)
+    ready = list(verified - {recs[i]['id'] for i in dependencies})
+    while ready:
+        for index in parents.get(ready.pop(), ()):
+            waiting[index] -= 1
+            rid = recs[index]['id']
+            if waiting[index] == 0 and rid in verified:
+                ready.append(rid)
+    for index in dependencies:
+        if waiting.get(index) != 0:
+            open_rows.add(index)
+            rid = recs[index]['id']
+            issues.append(issue('LENDER-CONDITIONAL-'+rid, 'Lender condition has unresolved or mismatched dependencies',
+                                'high', [], 'Verify each distinct condition against current evidence and matching scope.'))
+    return issues, {'total': len(recs), 'status_counts': statuses, 'open': len(open_rows)}
+
 
 def security_preflight(m:dict)->list[dict]:
     out=[]
@@ -226,6 +339,24 @@ def money(value,label:str)->Decimal:
     return n.quantize(Decimal('0.01'))
 
 def accounting(m:dict)->dict:
+    from .reconciliation import reconcile_lines
+    financials = m.get('financials', {})
+    ledger = reconcile_lines(financials)
+    result = _aggregate_accounting(m)
+    if ledger is not None:
+        result['ledger'] = ledger
+        if ledger['discrepancies'] and result['state'] != 'insufficient_data':
+            result['state'] = 'discrepancy_or_funding_gap'
+    active = {d['document_id'] for d in m.get('documents', []) if d.get('review_state') != 'superseded'}
+    stale = [key for key in financials.get('source_document_ids', []) if key not in active]
+    if stale:
+        result['stale_source_ids'] = stale
+        result['arithmetic_state'] = result['state']
+        result['state'] = 'stale_evidence'
+    return result
+
+
+def _aggregate_accounting(m:dict)->dict:
     f=m.get('financials',{})
     required=['purchase_price','deposit_paid','seller_balance_stated','lender_net_advance','client_funds_confirmed','costs_and_disbursements','tax_and_filing']
     missing=[k for k in required if f.get(k) is None]
@@ -624,7 +755,9 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
             issues.append(issue('LENDER-LIVE','Live offer/handbook/special conditions not confirmed','high',[],'Check live lender instructions and version before drawdown/certification.'))
     reqissues,reqsummary=evaluate_requirements(m);issues.extend(reqissues)
     linked={x.get('candidate_ref') for x in m.get('requirements',[]) if isinstance(x,dict)}
-    untriaged=[x for x in m.get('lender_condition_candidates',[]) if x.get('candidate_id') not in linked]
+    retired = {d['document_id'] for d in m.get('documents', []) if d.get('review_state') == 'superseded'}
+    untriaged=[x for x in m.get('lender_condition_candidates',[]) if x.get('candidate_id') not in linked
+               and x.get('source_document_id') not in retired]
     if untriaged:
         issues.append(issue('LENDER-CANDIDATES','Potential mortgage-offer conditions require triage against the full originals','high',
             [x.get('source_document_id','?')+' '+x.get('source_locator','?') for x in untriaged[:15]],
@@ -641,11 +774,16 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
     issues.extend(execution_preflight(m))
     issues.extend(specialist_preflight(m))
     financial=accounting(m)
-    if financial['state']=='discrepancy_or_funding_gap':
+    if financial.get('stale_source_ids'):
+        issues.append(issue('FUNDS-STALE', 'Financial inputs cite superseded evidence', 'critical',
+                            financial['stale_source_ids'], 'Recheck the figures and cite the current documents.'))
+    arithmetic = financial.get('arithmetic_state', financial['state'])
+    if arithmetic=='discrepancy_or_funding_gap' or financial.get('ledger', {}).get('discrepancies'):
         issues.append(issue('FUNDS-RECON','Completion figures not reconciled','critical',[],'Resolve seller statement and funding shortfall with authorised staff; independent bank detail checks required.'))
-    elif financial['state']=='insufficient_data':
+    if arithmetic=='insufficient_data':
         issues.append(issue('FUNDS-MISSING','Completion money evidence incomplete','high',[],'Obtain verified completion statement and financial inputs; no funds release.'))
-    docs=m.get('documents',[])
+    from .revisions import summary
+    docs=[d for d in m.get('documents', []) if d.get('review_state') != 'superseded']
     revisions={}
     for d in docs:
         if d.get('document_type') and d.get('sha256'):
@@ -666,7 +804,7 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
             'review_type':'supervised_preflight_not_legal_opinion','issue_count':len(issues),
             'risk_level':max((x['severity'] for x in issues),key=lambda x:RISK[x],default='info'),
             'issues':issues,'requirements':reqsummary,'lender':lender_result,'securities_count':len(m.get('securities',[])),
-            'financial_reconciliation':financial,'deadlines':dd,'actions':tasks,
+            'evidence_revisions':summary(m),'financial_reconciliation':financial,'deadlines':dd,'actions':tasks,
             'ready_to_certify':False,'ready_to_exchange':False,'ready_to_release_funds':False,'ready_to_file':False,
             'authority_sources':AUTHORITIES,
             'limitations':['AI cannot certify title, confirm true lender consent, verify client account funds or file forms.',
