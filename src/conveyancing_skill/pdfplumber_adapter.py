@@ -1,4 +1,4 @@
-"""Opt-in local born-digital PDF evidence extraction; never invokes OCR."""
+"""Structured extraction via pdfminer.six. The legacy module path remains importable."""
 from __future__ import annotations
 
 import hashlib
@@ -13,6 +13,7 @@ from math import isfinite
 from pathlib import Path
 
 from .engine import LegalReviewRequired
+from . import _pdf_geometry
 from .structured_document import Box, Element, Page, StructuredDocument
 
 MAX_FILE_BYTES = 40_000_000
@@ -87,19 +88,18 @@ class _Budget:
         page.elements.append(element)
 
 
-def _table_geometry(table):
+def _table_geometry(cells):
     """Check grid size before extracting cell text; preserve None for merged/absent cells."""
-    if len(table.cells) > MAX_TABLE_CELLS:
+    if len(cells) > MAX_TABLE_CELLS:
         raise LegalReviewRequired('PDF table exceeds safe cell limit; inspect original')
-    # A sparse grid can expand into rows * columns, even with few physical cells.
-    columns = {cell[0] for cell in table.cells}
-    rows = {cell[1] for cell in table.cells}
-    if len(columns) * len(rows) > MAX_TABLE_CELLS:
+    columns = sorted({cell[0] for cell in cells})
+    rows = sorted({cell[1] for cell in cells})
+    if not rows or not columns or len(rows) * len(columns) > MAX_TABLE_CELLS:
         raise LegalReviewRequired('PDF table exceeds safe cell limit; inspect original')
-    boxes = [[_box(cell) for cell in row.cells] for row in table.rows]
-    if not boxes or not boxes[0] or any(len(row) != len(boxes[0]) for row in boxes):
+    positions = {(c[0], c[1]): _box(c) for c in cells}
+    if len(positions) != len(cells):
         raise LegalReviewRequired('Malformed PDF table geometry; inspect original')
-    return boxes
+    return [[positions.get((x, y)) for x in columns] for y in rows]
 
 
 def _validate_table(rows, boxes, table_box):
@@ -136,29 +136,24 @@ def _validate_table(rows, boxes, table_box):
         previous_top = row_top
 
 
-def _table_candidate(source, table, words, boxes, borderless, remaining):
-    from pdfplumber.utils import extract_text
-
-    table_box = _box(table.bbox)
-    # Extract one cell at a time instead of materialising all table text first.
-    # Match pdfplumber's midpoint assignment; count corrected borderless cells.
+def _table_candidate(cells, words, boxes, borderless, remaining):
+    from bisect import bisect_left
+    table_box = _box((min(c[0] for c in cells), min(c[1] for c in cells),
+                      max(c[2] for c in cells), max(c[3] for c in cells)))
+    # Only consider words on the current row, preserving their geometric order.
+    ordered = sorted(words, key=lambda w: (w.bbox.top + w.bbox.bottom) / 2)
+    midpoints = [(w.bbox.top + w.bbox.bottom) / 2 for w in ordered]
     rows = []
-    for cells in boxes:
+    for group in boxes:
         row = []
-        for cell in cells:
+        for cell in group:
             if cell is None:
                 row.append(None)
                 continue
-            if borderless and cell is cells[-1]:
-                overlaps = [w for w in words if cell.x0 <= w['x0'] <= cell.x1
-                            and cell.top <= (w['top'] + w['bottom']) / 2 < cell.bottom]
-                if overlaps:
-                    cell.x1 = max(cell.x1, max(w['x1'] for w in overlaps))
-                    table_box.x1 = max(table_box.x1, cell.x1)
-            chars = [char for char in source.chars
-                     if cell.x0 <= (char['x0'] + char['x1']) / 2 < cell.x1
-                     and cell.top <= (char['top'] + char['bottom']) / 2 < cell.bottom]
-            text = extract_text(chars) if chars else ''
+            start = bisect_left(midpoints, cell.top)
+            stop = bisect_left(midpoints, cell.bottom)
+            matches = [w for w in ordered[start:stop] if cell.x0 <= (w.bbox.x0 + w.bbox.x1) / 2 < cell.x1]
+            text = ' '.join(w.text for w in sorted(matches, key=lambda w: (w.bbox.top, w.bbox.x0)))
             remaining -= len(text)
             if remaining < 0:
                 raise LegalReviewRequired('Extracted text exceeds safe size; split document for review')
@@ -169,18 +164,63 @@ def _table_candidate(source, table, words, boxes, borderless, remaining):
                    detection='borderless_candidate' if borderless else 'ruled_candidate')
 
 
+def _bounds(items, height):
+    return _box((min(c.x0 for c in items), height - max(c.y1 for c in items),
+                 max(c.x1 for c in items), height - min(c.y0 for c in items)))
+
+
+def _layout_elements(layout, page, budget):
+    from pdfminer.layout import LTChar, LTContainer, LTCurve, LTImage, LTTextLine
+    words, headings, edges = [], [], []
+    images = False
+    pending = [layout]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, LTTextLine):
+            run = []
+            for glyph in item:
+                if isinstance(glyph, LTChar) and not glyph.get_text().isspace():
+                    run.append(glyph)
+                elif run:
+                    words.append(Element('text', ''.join(c.get_text() for c in run), _bounds(run, page.height)))
+                    run = []
+            if run:
+                words.append(Element('text', ''.join(c.get_text() for c in run), _bounds(run, page.height)))
+            text = item.get_text().strip()
+            if 3 <= len(text) <= 100 and text.isupper():
+                headings.append(Element('heading', text, _bounds([item], page.height), detection='uppercase_heuristic'))
+        elif isinstance(item, LTImage):
+            images = True
+        elif isinstance(item, LTCurve):
+            for (x, y), (u, v) in zip(item.pts, item.pts[1:]):
+                if (x == u or y == v) and max(abs(x-u), abs(y-v)) >= 3:
+                    edge = _box((min(x, u), page.height - max(y, v), max(x, u), page.height - min(y, v)))
+                    edges.append((edge.x0, edge.top, edge.x1, edge.bottom))
+                    if len(edges) > MAX_TABLE_EDGES:
+                        raise LegalReviewRequired('PDF page exceeds safe table edge limit; inspect original')
+        elif isinstance(item, LTContainer):
+            pending.extend(item)
+    for entries in (words, headings):
+        entries.sort(key=lambda e: (e.bbox.top, e.bbox.x0))
+        for entry in entries:
+            budget.add(page, entry)
+    return words, edges, images
+
+
 def _extract_snapshot(data, file_name, max_chars, borderless_tables):
     """Worker entry point. Explicit limits apply before layout and table expansion."""
     try:
-        import pdfplumber
+        import pdfminer
         from pdfminer.pdfpage import PDFPage
-        from pdfminer.pdfinterp import PDFPageInterpreter
-        from pdfplumber.page import PDFPageAggregatorWithMarkedContent, Page as ProviderPage
-        from pdfplumber.table import TableFinder
+        from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
+        from pdfminer.converter import PDFPageAggregator
+        from pdfminer.layout import LAParams
+        from pdfminer.pdfparser import PDFParser
+        from pdfminer.pdfdocument import PDFDocument, PDFEncryptionError, PDFPasswordIncorrect
     except ImportError as exc:
         raise LegalReviewRequired('Install the optional structured-pdf extra') from exc
 
-    class BoundedAggregator(PDFPageAggregatorWithMarkedContent):
+    class BoundedAggregator(PDFPageAggregator):
         glyphs = 0
         visible_chars = 0
         graphics = 0
@@ -213,77 +253,58 @@ def _extract_snapshot(data, file_name, max_chars, borderless_tables):
             self.charge_graphics()
             return super().begin_figure(*args, **kwargs)
 
-    class BoundedTableFinder(TableFinder):
-        def get_edges(self):
-            edges = super().get_edges()
-            if len(edges) > MAX_TABLE_EDGES:
-                raise LegalReviewRequired('PDF table exceeds safe edge limit; inspect original')
-            return edges
-
     pages = []
     budget = _Budget(max_chars)
     with io.BytesIO(data) as stream:
-        pdf = pdfplumber.open(stream)
         try:
-            if pdf.doc.encryption is not None:
-                raise LegalReviewRequired('Encrypted PDF: obtain authorised decrypted copy')
-            # Do not trust the PDF's declared /Count, or access pdf.pages (eager).
-            page_objects = []
-            for obj in PDFPage.create_pages(pdf.doc):
-                if len(page_objects) == MAX_PAGES:
-                    raise LegalReviewRequired(f'PDF exceeds safe page limit ({MAX_PAGES}); split document for review')
-                page_objects.append(obj)
-            if not page_objects:
-                raise LegalReviewRequired('PDF has no readable pages; inspect original')
-            doctop = 0
-            for number, obj in enumerate(page_objects, 1):
-                source = ProviderPage(pdf, obj, page_number=number, initial_doctop=doctop)
-                try:
-                    page = Page(number, float(source.width), float(source.height), rotation=source.rotation or 0)
-                    if not all(isfinite(v) and v > 0 for v in (page.width, page.height)):
-                        raise LegalReviewRequired('Invalid PDF page dimensions; inspect original')
-                    doctop += source.height
-                    page.warnings.append('Text is in approximate geometric order, not verified reading order; inspect columns, headings, tables, plans, forms and annotations against the original.')
-                    device = BoundedAggregator(pdf.rsrcmgr, pageno=number, laparams=pdf.laparams)
-                    PDFPageInterpreter(pdf.rsrcmgr, device).process_page(obj)
-                    source._layout = device.get_result()
-                    words = source.extract_words(use_text_flow=False)
-                    for word in words:
-                        budget.add(page, Element('text', word['text'], _box((word['x0'], word['top'], word['x1'], word['bottom']))))
-                    for line in source.extract_text_lines():
-                        text = line['text'].strip()
-                        if 3 <= len(text) <= 100 and any(c.isalpha() for c in text) and text.isupper():
-                            budget.add(page, Element('heading', text, _box((line['x0'], line['top'], line['x1'], line['bottom'])), detection='uppercase_heuristic'))
-                    if len(source.edges) > MAX_TABLE_EDGES:
-                        raise LegalReviewRequired('PDF page exceeds safe table edge limit; inspect original')
-                    page_cells = 0
-                    for borderless in ([False, True] if borderless_tables else [False]):
-                        if borderless:
-                            page.warnings.append('Borderless table detection enabled: candidates may omit, split, duplicate or invent rows and columns; review against the original.')
-                        settings = {'vertical_strategy': 'text', 'horizontal_strategy': 'text'} if borderless else None
-                        for table in BoundedTableFinder(source, settings).tables:
-                            boxes = _table_geometry(table)
-                            page_cells += sum(len(row) for row in boxes)
-                            if page_cells > MAX_PAGE_TABLE_CELLS or sum(len(row) for row in boxes) + 1 > budget.slots:
-                                raise LegalReviewRequired('PDF page exceeds safe table cell limit; inspect original')
-                            budget.add(page, _table_candidate(source, table, words, boxes, borderless, budget.remaining))
-                    if not words:
-                        page.ocr_may_be_required = True
-                        page.warnings.append('No extractable text; inspect visually and consider separately authorised OCR. Do not assume a blank page.')
-                    if source.images:
-                        page.ocr_may_be_required = True
-                        page.warnings.append('Images present: page may contain additional scanned evidence even where text is extractable. Inspect visually; separately authorise OCR.')
-                    if source.cropbox != source.mediabox:
-                        page.warnings.append('Crop box differs from media box; content outside the visible crop may be included. Verify coordinates and text against the original.')
-                    if source.rotation:
-                        page.warnings.append('Page is rotated; verify coordinates and text orientation against the original.')
-                    pages.append(page)
-                finally:
-                    source.close()
-        finally:
-            # PDF.close() accesses pdf.pages and would eagerly enumerate even on refusal.
-            pdf.flush_cache()
-    return StructuredDocument(file_name, hashlib.sha256(data).hexdigest(), 'pdfplumber', pdfplumber.__version__, pages,
+            pdf = PDFDocument(PDFParser(stream), caching=False)
+        except (PDFEncryptionError, PDFPasswordIncorrect) as exc:
+            raise LegalReviewRequired('Encrypted PDF: obtain authorised decrypted copy') from exc
+        if pdf.encryption is not None:
+            raise LegalReviewRequired('Encrypted PDF: obtain authorised decrypted copy')
+        page_objects = []
+        for obj in PDFPage.create_pages(pdf):
+            if len(page_objects) == MAX_PAGES:
+                raise LegalReviewRequired(f'PDF exceeds safe page limit ({MAX_PAGES}); split document for review')
+            page_objects.append(obj)
+        if not page_objects:
+            raise LegalReviewRequired('PDF has no readable pages; inspect original')
+        resources = PDFResourceManager(caching=False)
+        params = LAParams(boxes_flow=None, detect_vertical=True, all_texts=True)
+        for number, obj in enumerate(page_objects, 1):
+            device = BoundedAggregator(resources, pageno=number, laparams=params)
+            PDFPageInterpreter(resources, device).process_page(obj)
+            layout = device.get_result()
+            page = Page(number, float(layout.width), float(layout.height), rotation=obj.rotate)
+            if not all(isfinite(v) and v > 0 for v in (page.width, page.height)):
+                raise LegalReviewRequired('Invalid PDF page dimensions; inspect original')
+            page.warnings.append('Text is in approximate geometric order, not verified reading order; inspect columns, headings, tables, plans, forms and annotations against the original.')
+            words, edges, images = _layout_elements(layout, page, budget)
+            page_cells = 0
+            sources = [(False, _pdf_geometry.ruled(edges, MAX_TABLE_CELLS))]
+            if borderless_tables:
+                page.warnings.append('Borderless table detection enabled: candidates may omit, split, duplicate or invent rows and columns; review against the original.')
+                sources.append((True, _pdf_geometry.borderless(words, MAX_TABLE_EDGES, MAX_TABLE_CELLS)))
+            for borderless, candidates in sources:
+                for cells in candidates:
+                    boxes = _table_geometry(cells)
+                    count = sum(len(row) for row in boxes)
+                    page_cells += count
+                    if page_cells > MAX_PAGE_TABLE_CELLS or count + 1 > budget.slots:
+                        raise LegalReviewRequired('PDF page exceeds safe table cell limit; inspect original')
+                    budget.add(page, _table_candidate(cells, words, boxes, borderless, budget.remaining))
+            if not words:
+                page.ocr_may_be_required = True
+                page.warnings.append('No extractable text; inspect visually and consider separately authorised OCR. Do not assume a blank page.')
+            if images:
+                page.ocr_may_be_required = True
+                page.warnings.append('Images present: page may contain additional scanned evidence even where text is extractable. Inspect visually; separately authorise OCR.')
+            if obj.cropbox != obj.mediabox:
+                page.warnings.append('Crop box differs from media box; content outside the visible crop may be included. Verify coordinates and text against the original.')
+            if obj.rotate:
+                page.warnings.append('Page is rotated; verify coordinates and text orientation against the original.')
+            pages.append(page)
+    return StructuredDocument(file_name, hashlib.sha256(data).hexdigest(), 'pdfminer.six', pdfminer.__version__, pages,
         ['Table and heading entries overlap word entries; tables are candidates, not verified facts. No OCR was performed.'])
 
 
@@ -305,7 +326,7 @@ def parse_pdf(path: str, *, max_chars: int = MAX_CHARS, borderless_tables: bool 
     p = Path(path)
     data = _snapshot(p)
     try:
-        if importlib.util.find_spec('pdfplumber') is None:
+        if importlib.util.find_spec('pdfminer') is None:
             raise LegalReviewRequired('Install the optional structured-pdf extra')
     except (ImportError, ValueError) as exc:
         raise LegalReviewRequired('Install the optional structured-pdf extra') from exc

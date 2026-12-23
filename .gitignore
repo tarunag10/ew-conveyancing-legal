@@ -13,3 +13,5 @@ output/
 *.egg-info/
 build/
 dist/
+.audit-venv/
+.target-venv/

@@ -26,7 +26,7 @@ PYTHONPATH=src python tools/check_release_docs.py
 PYTHONPATH=src python -m conveyancing_skill.cli validate
 # expect: PASS, 0.6.10, the same counts
 
-python -m pip install -e '.[documents,ocr,structured-pdf,dev]' reportlab
+python -m pip install -e '.[documents,ocr,structured-pdf,dev]'
 REQUIRE_STRUCTURED_PDF=1 PYTHONPATH=src python -m unittest discover -s tests
 # expect: Ran 497 tests ... OK (skipped=7)
 # skipped tests need local Tesseract tools or HMLR_WORD_SOURCE_DIR
@@ -166,7 +166,7 @@ cd "$vc/repo"
 
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[documents,ocr,structured-pdf,dev]' reportlab
+python -m pip install -e '.[documents,ocr,structured-pdf,dev]'
 
 PYTHONPATH=src python tools/check_release_docs.py
 # expect: PASS, 0.6.10

@@ -2,8 +2,7 @@
 import hashlib
 import os
 import sys
-from unittest.mock import patch, PropertyMock
-from types import SimpleNamespace
+from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,17 +15,60 @@ from conveyancing_skill.pdfplumber_adapter import (
 from conveyancing_skill.structured_document import Box
 
 try:
-    from reportlab.pdfgen import canvas
-    from reportlab.lib.utils import ImageReader
-    from PIL import Image, ImageDraw
     from pypdf import PdfReader, PdfWriter
-    import pdfplumber
+    from pypdf.generic import NameObject, DictionaryObject, DecodedStreamObject
+    import pdfminer
+    import pypdfium2
 except ImportError:
     if os.environ.get("REQUIRE_STRUCTURED_PDF") == "1":
         raise
-    pdfplumber = None
+    pdfminer = None
 
-@unittest.skipUnless(pdfplumber, 'requires pdfplumber, pypdf, reportlab and Pillow')
+
+class FixturePDF:
+    """Build a synthetic page from basic PDF operators with the existing pypdf extra."""
+
+    def __init__(self, path, pagesize=(612, 792)):
+        self.path = Path(path)
+        self.size = pagesize
+        self.writer = PdfWriter()
+        self.ops = []
+
+    def drawString(self, x, y, text):
+        self.ops.append(f'BT /F1 12 Tf {x} {y} Td ({text}) Tj ET')
+
+    def line(self, x, y, x1, y1):
+        self.ops.append(f'{x} {y} m {x1} {y1} l S')
+
+    def grid(self, xs, ys):
+        for x in xs:
+            self.line(x, ys[0], x, ys[-1])
+        for y in ys:
+            self.line(xs[0], y, xs[-1], y)
+
+    def image(self):
+        self.ops.append('q 300 0 0 75 30 300 cm BI /W 2 /H 2 /CS /G /BPC 8 ID \x00\xff\xff\x00 EI Q')
+
+    def showPage(self):
+        page = self.writer.add_blank_page(*self.size)
+        font = DictionaryObject({NameObject(k): NameObject(v) for k, v in
+                                 [('/Type', '/Font'), ('/Subtype', '/Type1'), ('/BaseFont', '/Helvetica')]})
+        page[NameObject('/Resources')] = DictionaryObject({
+            NameObject('/Font'): DictionaryObject({NameObject('/F1'): font})
+        })
+        stream = DecodedStreamObject()
+        stream.set_data(('\n'.join(self.ops) + '\n').encode('latin1'))
+        page[NameObject('/Contents')] = self.writer._add_object(stream)
+        self.ops.clear()
+
+    def save(self):
+        if self.ops:
+            self.showPage()
+        with self.path.open('wb') as out:
+            self.writer.write(out)
+
+
+@unittest.skipUnless(pdfminer, 'requires pdfminer.six, pypdf and the PDFium test renderer')
 class StructuredDocumentTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -37,7 +79,7 @@ class StructuredDocumentTests(unittest.TestCase):
         return self.root / name
 
     def test_multicolumn_order_is_approximate_not_certified(self):
-        path = self.path('contract.pdf'); c = canvas.Canvas(str(path), pagesize=(500, 600))
+        path = self.path('contract.pdf'); c = FixturePDF(str(path), pagesize=(500, 600))
         c.drawString(30, 570, 'CONTRACT PACK')
         for x, y, text in [(30, 520, 'LEFT FIRST'), (30, 490, 'LEFT SECOND'), (280, 520, 'RIGHT FIRST'), (280, 490, 'RIGHT SECOND')]:
             c.drawString(x, y, text)
@@ -53,7 +95,7 @@ class StructuredDocumentTests(unittest.TestCase):
         self.assertTrue(extract_document(str(path))['elements'])
 
     def test_ruled_and_borderless_table_candidates(self):
-        path = self.path('lease.pdf'); c = canvas.Canvas(str(path), pagesize=(500, 600))
+        path = self.path('lease.pdf'); c = FixturePDF(str(path), pagesize=(500, 600))
         c.drawString(30, 570, 'LEASE SCHEDULE')
         for y, cells in [(520, ('LEASE', 'TERM', 'RENT')), (490, ('ALPHA', '99 YEARS', 'GBP 100')), (460, ('BETA', '125 YEARS', 'GBP 200'))]:
             for x, text in zip((40, 200, 350), cells): c.drawString(x, y, text)
@@ -76,13 +118,55 @@ class StructuredDocumentTests(unittest.TestCase):
         with self.assertRaisesRegex(LegalReviewRequired, 'text exceeds'):
             parse_pdf(str(path), borderless_tables=True, max_chars=total - 1)
         self.assertEqual(parse_pdf(str(path), borderless_tables=True, max_chars=total).pages[0], page)
-        ruled = self.path('title.pdf'); c = canvas.Canvas(str(ruled), pagesize=(400, 400))
+        ruled = self.path('title.pdf'); c = FixturePDF(str(ruled), pagesize=(400, 400))
         c.grid([30, 190, 370], [300, 270, 240]); c.drawString(35, 280, 'AB123456'); c.drawString(195, 280, 'Freehold'); c.save()
         table = next(e for e in parse_pdf(str(ruled)).pages[0].elements if e.detection == 'ruled_candidate')
         self.assertEqual(table.rows[0], ['AB123456', 'Freehold'])
 
+    def test_separate_ruled_tables_and_merged_header(self):
+        path = self.path('two-schedules.pdf')
+        c = FixturePDF(path, pagesize=(400, 600))
+        c.grid([20, 380], [570, 540, 510])
+        c.line(200, 540, 200, 510)
+        c.drawString(30, 550, 'SCHEDULE')
+        c.drawString(30, 520, 'Title A')
+        c.drawString(210, 520, 'Price')
+        c.grid([20, 200, 380], [400, 370])
+        c.drawString(30, 380, 'Title B')
+        c.save()
+        doc = parse_pdf(str(path))
+        self.assertEqual(doc.provider, 'pdfminer.six')
+        self.assertTrue(doc.provider_version)
+        tables = [e for e in doc.pages[0].elements if e.detection == 'ruled_candidate']
+        self.assertEqual(len(tables), 2)
+        tables.sort(key=lambda table: table.bbox.top)
+        self.assertEqual(tables[0].rows, [['SCHEDULE', None], ['Title A', 'Price']])
+        self.assertIsNone(tables[0].cell_boxes[0][1])
+        self.assertEqual(tables[0].cell_boxes[0][0].x1, 380)
+        self.assertEqual(tables[1].rows, [['Title B', '']])
+
+    def test_dense_grid_refused_before_cell_text_assignment(self):
+        path = self.path('grid.pdf')
+        c = FixturePDF(path)
+        c.grid(range(10, 520, 10), range(50, 560, 10))
+        c.save()
+        with patch('conveyancing_skill.pdfplumber_adapter._table_candidate',
+                   side_effect=AssertionError('unbounded grid reached text allocation')):
+            with self.assertRaisesRegex(LegalReviewRequired, 'cell limit'):
+                _extract_snapshot(path.read_bytes(), path.name, 1000, False)
+
+    def test_nonempty_password_refused(self):
+        path = self.path('protected.pdf')
+        writer = PdfWriter()
+        writer.add_blank_page(400, 400)
+        writer.encrypt('fictional')
+        with path.open('wb') as out:
+            writer.write(out)
+        with self.assertRaisesRegex(LegalReviewRequired, 'Encrypted PDF'):
+            parse_pdf(str(path))
+
     def test_rotation_coordinates_on_rendered_page(self):
-        original = self.path('offer.pdf'); c = canvas.Canvas(str(original), pagesize=(400, 600))
+        original = self.path('offer.pdf'); c = FixturePDF(str(original), pagesize=(400, 600))
         c.drawString(50, 500, 'LENDER OFFER'); c.save()
         p = PdfReader(str(original)).pages[0]; p.rotate(90); writer = PdfWriter(); writer.add_page(p)
         path = self.path('rotated.pdf')
@@ -92,13 +176,16 @@ class StructuredDocumentTests(unittest.TestCase):
         word = next(e for e in page.elements if e.kind == 'text' and 'LENDER' in e.text)
         self.assertTrue(0 <= word.bbox.x0 < word.bbox.x1 <= page.width)
         self.assertTrue(0 <= word.bbox.top < word.bbox.bottom <= page.height)
-        with pdfplumber.open(path) as pdf:
-            image = pdf.pages[0].to_image(resolution=144).original.convert('L'); box = word.bbox
-            crop = image.crop((int(box.x0*2), int(box.top*2), int(box.x1*2)+1, int(box.bottom*2)+1))
-            self.assertLess(crop.getextrema()[0], 128)
+        with pypdfium2.PdfDocument(str(path)) as rendered:
+            image = rendered[0].render(scale=2, grayscale=True)
+            box = word.bbox
+            self.assertEqual(image.n_channels, 1)
+            self.assertTrue(any(image.buffer[y * image.stride + x] < 128
+                                for y in range(int(box.top*2), int(box.bottom*2)+1)
+                                for x in range(int(box.x0*2), int(box.x1*2)+1)))
 
     def test_crop_box_is_reported(self):
-        original = self.path('uncropped.pdf'); c = canvas.Canvas(str(original), pagesize=(400, 600))
+        original = self.path('uncropped.pdf'); c = FixturePDF(str(original), pagesize=(400, 600))
         c.drawString(50, 500, 'VISIBLE CONDITION'); c.drawString(50, 50, 'OUTSIDE CROP'); c.save()
         page = PdfReader(str(original)).pages[0]; page.cropbox.lower_left = (0, 100)
         writer = PdfWriter(); writer.add_page(page); path = self.path('cropped.pdf')
@@ -109,17 +196,16 @@ class StructuredDocumentTests(unittest.TestCase):
         self.assertIn('VISIBLE', [e.text for e in result.elements])
 
     def test_partial_scan_flags_even_when_text_exists(self):
-        path = self.path('mixed.pdf'); c = canvas.Canvas(str(path), pagesize=(400, 500))
+        path = self.path('mixed.pdf'); c = FixturePDF(str(path), pagesize=(400, 500))
         c.drawString(30, 470, 'LENDER OFFER')
-        image = Image.new('RGB', (200, 50), 'white'); ImageDraw.Draw(image).text((10, 10), 'SCANNED CONDITION', fill='black')
-        c.drawImage(ImageReader(image), 30, 300, 300, 75); c.showPage()
-        c.drawImage(ImageReader(image), 30, 300, 300, 75); c.showPage(); c.drawString(10, 10, ' '); c.showPage(); c.save()
+        c.image(); c.showPage()
+        c.image(); c.showPage(); c.drawString(10, 10, ' '); c.showPage(); c.save()
         result = parse_pdf(str(path)); self.assertTrue(any(e.text == 'LENDER' for e in result.pages[0].elements))
         for page in result.pages[:2]:
             self.assertTrue(page.ocr_may_be_required); self.assertTrue(page.visual_inspection_required)
             self.assertTrue(any('Images present' in w for w in page.warnings))
         for page in result.pages[1:]: self.assertTrue(any('No extractable text' in w for w in page.warnings))
-        self.assertNotIn('SCANNED CONDITION', str(result.to_dict()))
+        self.assertFalse(result.pages[1].elements)
 
     def test_encrypted_even_with_empty_password_is_refused(self):
         path = self.path('encrypted.pdf'); writer = PdfWriter(); writer.add_blank_page(400, 400); writer.encrypt('')
@@ -129,7 +215,7 @@ class StructuredDocumentTests(unittest.TestCase):
     def test_rejections(self):
         for kwargs in ({}, {'max_chars': True}, {'borderless_tables': 'yes'}):
             with self.assertRaises(LegalReviewRequired): parse_pdf('/missing.pdf', **kwargs)
-        path = self.path('large.pdf'); c = canvas.Canvas(str(path)); c.drawString(10, 100, 'Some words'); c.save()
+        path = self.path('large.pdf'); c = FixturePDF(str(path)); c.drawString(10, 100, 'Some words'); c.save()
         with self.assertRaises(LegalReviewRequired): parse_pdf(str(path), max_chars=1)
 
 
@@ -143,7 +229,7 @@ class StructuredDocumentTests(unittest.TestCase):
         writer._pages.get_object()[NameObject('/Count')] = NumberObject(1)
         with path.open('wb') as out:
             writer.write(out)
-        with patch.object(pdfplumber.pdf.PDF, 'pages', new_callable=PropertyMock,
+        with patch('pdfminer.pdfinterp.PDFPageInterpreter.process_page',
                           side_effect=AssertionError('must not materialise pages')):
             with self.assertRaisesRegex(LegalReviewRequired, 'page limit'):
                 _extract_snapshot(path.read_bytes(), path.name, 1000, False)
@@ -161,10 +247,10 @@ class StructuredDocumentTests(unittest.TestCase):
 
     def test_dense_glyphs_refused_before_word_or_table_extraction(self):
         path = self.path('dense.pdf')
-        c = canvas.Canvas(str(path))
+        c = FixturePDF(str(path))
         c.drawString(10, 100, 'A' * (MAX_PAGE_GLYPHS + 1))
         c.save()
-        with patch.object(pdfplumber.page.Page, 'extract_words',
+        with patch('conveyancing_skill.pdfplumber_adapter._layout_elements',
                           side_effect=AssertionError('dense page reached word extraction')):
             with self.assertRaisesRegex(LegalReviewRequired, 'glyph limit'):
                 _extract_snapshot(path.read_bytes(), path.name, 2_000_000, False)
@@ -175,7 +261,7 @@ class StructuredDocumentTests(unittest.TestCase):
 
     def test_heading_and_table_text_counted_in_budget(self):
         path = self.path('budget.pdf')
-        c = canvas.Canvas(str(path), pagesize=(400, 400))
+        c = FixturePDF(str(path), pagesize=(400, 400))
         c.drawString(30, 360, 'LEASE')
         c.grid([30, 190, 370], [300, 270, 240])
         c.drawString(35, 280, 'ALPHA')
@@ -195,7 +281,7 @@ class StructuredDocumentTests(unittest.TestCase):
 
     def test_multi_page_budget_is_cumulative(self):
         path = self.path('two.pdf')
-        c = canvas.Canvas(str(path))
+        c = FixturePDF(str(path))
         for _ in range(2):
             c.drawString(30, 100, 'word')
             c.showPage()
@@ -206,11 +292,11 @@ class StructuredDocumentTests(unittest.TestCase):
 
     def test_worker_uses_captured_bytes_not_reopened_path(self):
         path = self.path('revision.pdf')
-        c = canvas.Canvas(str(path)); c.drawString(30, 100, 'Original'); c.save()
+        c = FixturePDF(str(path)); c.drawString(30, 100, 'Original'); c.save()
         captured = path.read_bytes()
         def stable_then_replaced(p):
             data = _snapshot(p)
-            c = canvas.Canvas(str(p)); c.drawString(30, 100, 'Replacement'); c.save()
+            c = FixturePDF(str(p)); c.drawString(30, 100, 'Replacement'); c.save()
             return data
         with patch('conveyancing_skill.pdfplumber_adapter._snapshot', stable_then_replaced):
             doc = parse_pdf(str(path))
@@ -221,14 +307,14 @@ class StructuredDocumentTests(unittest.TestCase):
 
     def test_worker_timeout_returns_controlled_refusal(self):
         path = self.path('small.pdf')
-        c = canvas.Canvas(str(path)); c.drawString(30, 100, 'word'); c.save()
+        c = FixturePDF(str(path)); c.drawString(30, 100, 'word'); c.save()
         with patch('conveyancing_skill.pdfplumber_adapter.WORKER_TIMEOUT_SECONDS', 0.001):
             with self.assertRaisesRegex(LegalReviewRequired, 'time limit'):
                 parse_pdf(str(path))
 
     def test_graphic_density_refused_before_table_finder(self):
         path = self.path('graphics.pdf')
-        c = canvas.Canvas(str(path))
+        c = FixturePDF(str(path))
         for i in range(2100):
             c.line(10, i % 500, 50, i % 500)
         c.save()
@@ -244,7 +330,7 @@ class StructuredSafetyTests(unittest.TestCase):
         self.path.write_bytes(b'fictional bytes')
 
     def test_missing_optional_dependency_is_controlled(self):
-        with patch.dict(sys.modules, {'pdfplumber': None}):
+        with patch.dict(sys.modules, {'pdfminer': None}):
             with self.assertRaisesRegex(LegalReviewRequired, 'optional structured-pdf extra'):
                 parse_pdf(str(self.path))
             with self.assertRaisesRegex(LegalReviewRequired, 'optional structured-pdf extra'):
@@ -303,6 +389,6 @@ class StructuredSafetyTests(unittest.TestCase):
             with self.subTest(rows=rows, cells=cells), self.assertRaisesRegex(LegalReviewRequired, 'Malformed'):
                 _validate_table(rows, cells, table)
         # Sparse geometry can cause a very large rectangular grid.
-        too_sparse = SimpleNamespace(cells=[(i, i, i+1, i+1) for i in range(50)])
+        too_sparse = [(i, i, i+1, i+1) for i in range(50)]
         with self.assertRaisesRegex(LegalReviewRequired, 'cell limit'):
             _table_geometry(too_sparse)
