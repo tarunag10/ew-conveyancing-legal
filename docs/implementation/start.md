@@ -41,7 +41,7 @@ PYTHONPATH=src python -m conveyancing_skill.agent_team validate
 | 13 | Firm deployment, distribution and integrations | D1–D3 | [Platform](platform.md) |
 | 14 | Supervised pilot and commercial readiness | D4 | [Acceptance](../IMPLEMENTATION_PLAN.md) |
 
-The earliest standalone demo follows A1, A3, B1, B2, B3, B4, B5, B6, E1, W1 and W2. It supports a fictional file without waiting for all 450 content items. Mark every unfinished operation unavailable with a reason. Never use a hardcoded favourable demonstration result. Keep a separate release checklist for every channel.
+The earliest standalone demo follows A1, A3, B1, B2, B3, B4, B5, B6, E1, E2, W1 and W2. Run the full public evaluation suite and document outstanding specialist coverage before beginning the standalone application. Mark every unfinished operation unavailable with a reason. Never use a hardcoded favourable demonstration result. Keep a separate release checklist for every channel.
 
 ### Selecting a ticket without guessing
 

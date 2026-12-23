@@ -1,5 +1,7 @@
 # Regression, evaluation and acceptance protocol
 
+See the [offline runner](../MATTER_EVALUATIONS.md) for implemented coverage and remaining limitations.
+
 ## Fixture contract for E1 and E2
 
 Use [the 150 briefs](matters.md). Each is an independent synthetic matter. Build a minimum of three runs per ID. A clean packet supports a precisely bounded reviewable result. An adverse packet introduces the named defect. A revision packet changes or withdraws the deciding evidence. Replay the adverse packet twice to check idempotence. Keep all earlier public benchmarks and expected labels versioned. Do not import private files, real identifiers or third-party form binaries.
