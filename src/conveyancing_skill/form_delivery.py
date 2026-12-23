@@ -130,7 +130,7 @@ SHEETS = {
 }
 
 
-def register():
+def register(include_text=True):
     assets = sorted(str(p.relative_to(ROOT)) for base in ('templates', 'skills') for p in (ROOT / base).rglob('*')
                     if p.is_file() and p.suffix.lower() in ('.md', '.docx', '.json'))
     text = (ROOT / 'docs/implementation/precedents.md').read_text(encoding='utf-8')
@@ -158,6 +158,12 @@ def register():
                          'No approved intake, instrument mapping or reviewed master for this use case')
     if len(rows) != 450 or set(MASTERS) - rows.keys():
         raise ValueError('Production register requires reconciliation')
+    if include_text:
+        from .precedents import library
+        for code, spec in library().items():
+            rows[code].update(route=spec['kind'], state='private_review', dependencies=spec['inputs'],
+                              text_digest=spec['text_digest'], edition=spec['edition'],
+                              gap=spec['exclusion'] or 'Professional review pending')
     return dict(entries=rows, assets=assets, drafts=sorted(DRAFTS), unique_candidate_masters=len(set(MASTERS.values())))
 
 

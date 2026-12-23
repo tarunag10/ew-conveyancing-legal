@@ -1,0 +1,652 @@
+{
+  "COM001": {
+    "kind": "letter",
+    "text": "Please confirm who will acquire {property}, how the purchase will be funded and whether {intended_use} depends on vacant possession, alterations or new rights.",
+    "check": "Identify conditions to resolve before any binding commitment."
+  },
+  "COM002": {
+    "kind": "letter",
+    "text": "For the proposed disposal of {property}, please identify the selling entity, its authority and all arrangements with {occupier} that could continue after completion.",
+    "check": "Separate confidential advice from authorised disclosures."
+  },
+  "COM003": {
+    "kind": "review",
+    "text": "Record the income attributable to {unit} under {lease_reference}. Show contracted rent, concessions, actual receipts, arrears and the next adjustment separately.",
+    "check": "Tie each figure to a dated ledger and executed instrument."
+  },
+  "COM004": {
+    "kind": "review",
+    "text": "Compare the exception affecting {asset} against {portfolio_condition}. Identify linked completions, affected funding and the effect of excluding this asset.",
+    "check": "Require a decision for each affected title."
+  },
+  "COM005": {
+    "kind": "review",
+    "text": "Set out the commercial basis for {property} at {proposed_price}. Separate inclusions, deposit, tax assumptions, exclusivity, conditions and target completion.",
+    "check": "Identify which provisions the parties intend to bind immediately."
+  },
+  "COM006": {
+    "kind": "deed_intake",
+    "text": "Reconcile the sale of {property} against {contract_plan}. Specify excluded assets, title exceptions, deposit arrangements, possession, risk transfer and completion deliveries.",
+    "check": "Obtain approved conditions, edition and execution instructions."
+  },
+  "COM007": {
+    "kind": "deed_intake",
+    "text": "Define the evidence of satisfaction for {condition}, who pursues it and the costs of any appeal. Address waiver and the consequences of reaching {longstop_date}.",
+    "check": "Review failure remedies and return of the deposit."
+  },
+  "COM008": {
+    "kind": "deed_intake",
+    "text": "Align the transfer of {property} and the leaseback to {tenant}. Map each completion step to its counterpart and settle the position if one document cannot complete.",
+    "check": "Resolve inconsistent rent, security, occupation and tax assumptions."
+  },
+  "COM009": {
+    "kind": "deed_intake",
+    "text": "Identify the tenancies at {property} by {tenancy_schedule}. Allocate arrears, deposits, advance payments and balancing charges. Specify permitted management decisions before completion.",
+    "check": "Reconcile all occupiers before settling special conditions."
+  },
+  "COM010": {
+    "kind": "review",
+    "text": "Allocate consideration between {commercial_element} and {residential_element}. Identify shared areas, valuation evidence, encumbrances and any fixtures allocated separately.",
+    "check": "Refer unsupported splits and tax assumptions for specialist review."
+  },
+  "COM011": {
+    "kind": "review",
+    "text": "Use the transaction structure for {property} and actual occupation of {unit} to select general and supplementary enquiries. Record omissions and reasons.",
+    "check": "Check the current publisher register and permitted use."
+  },
+  "COM012": {
+    "kind": "letter",
+    "text": "Please review {enquiry_reference} for {property}. Identify the person with direct knowledge, the supporting record and anything requiring further investigation.",
+    "check": "Check answer scope and authority before disclosure."
+  },
+  "COM013": {
+    "kind": "letter",
+    "text": "The information for {unit} differs from {source_reference}. Please explain the difference and supply the operative document, amendments and any informal arrangements.",
+    "check": "Check whether the answer affects another unit or contract."
+  },
+  "COM014": {
+    "kind": "review",
+    "text": "Compare the person trading at {unit} with the named tenant under {lease_reference}. Record the basis of access, sharing, subletting and any consent gaps.",
+    "check": "Do not treat an empty unit as a surrendered tenancy."
+  },
+  "COM015": {
+    "kind": "letter",
+    "text": "Please supply a dated arrears statement for {tenant} at {unit}, separating rent, insurance, service charges, interest, credits and disputed sums. Identify recovery action taken.",
+    "check": "Check allocation of receipts after completion."
+  },
+  "COM016": {
+    "kind": "review",
+    "text": "Bridge the rent roll for {unit} to receipts for {accounting_period}. Show each demand, concession, credit, payment and unresolved difference.",
+    "check": "Investigate offsetting differences across units separately."
+  },
+  "COM017": {
+    "kind": "letter",
+    "text": "Please supply all side letters and informal concessions relating to {lease_reference} at {unit}. Confirm any personal terms, withdrawal rights and events ending the concession.",
+    "check": "Check apparent expiry against continued conduct."
+  },
+  "COM018": {
+    "kind": "review",
+    "text": "For {service_contract}, record the supplier, premises served, cost, expiry, notice period and transfer mechanism. Assess the impact of interruption at {completion_date}.",
+    "check": "Identify consents and replacement arrangements."
+  },
+  "COM019": {
+    "kind": "letter",
+    "text": "Please advise on the employment implications of the proposed change in {service} at {property}, including information needed, consultation timing and allocation of historic liabilities.",
+    "check": "Limit personal data and obtain employment specialist instructions."
+  },
+  "COM020": {
+    "kind": "review",
+    "text": "Map the warranty from {warrantor} to {works_package}. Record beneficiary, exclusions, duration, claim procedure, assignment history and remaining transfers.",
+    "check": "Confirm insurer requirements and third-party consents."
+  },
+  "COM021": {
+    "kind": "letter",
+    "text": "Please provide the option records for {property} held by {taxable_entity}, the land description, relevant dates, notification evidence and any later changes affecting scope.",
+    "check": "Obtain tax review of applicability to this supply."
+  },
+  "COM022": {
+    "kind": "review",
+    "text": "Compare the activities carried on at {property} before completion with the continuation plan for {buyer}. Identify interruptions, assets retained and tax registration evidence.",
+    "check": "Refer the proposed treatment and fallback funding to tax advisers."
+  },
+  "COM023": {
+    "kind": "deed_intake",
+    "text": "For {transaction}, compare tax-inclusive and tax-exclusive pricing against {tax_advice}. Allocate invoice timing, reassessment costs, interest and cooperation obligations.",
+    "check": "Settle one pricing basis and obtain tax sign-off."
+  },
+  "COM024": {
+    "kind": "letter",
+    "text": "Please supply the fixtures analysis for {property} and expenditure records for {asset_group}. Identify previous claims, pooling evidence and agreements on earlier transfers.",
+    "check": "Refer incomplete ownership or expenditure history to the allowances adviser."
+  },
+  "COM025": {
+    "kind": "review",
+    "text": "Match {fixture_schedule} to the proposed figure of {election_amount}. Record the parties, disposal date, prior allocations and items outside the proposed election.",
+    "check": "Verify eligibility, statutory content, timing and execution independently."
+  },
+  "COM026": {
+    "kind": "letter",
+    "text": "Please supply the asbestos register for {property}, the survey scope for {area}, exclusions, action plan and records of completed monitoring or remedial work.",
+    "check": "Refer inaccessible areas and proposed disturbance to a competent surveyor."
+  },
+  "COM027": {
+    "kind": "review",
+    "text": "Map {certificate_reference} to the area in {letting_plan}. Check rating, validity evidence, alterations since assessment, proposed use and any claimed exemption.",
+    "check": "Confirm applicable requirements for this transaction and date."
+  },
+  "COM028": {
+    "kind": "letter",
+    "text": "Please assess contamination risks at {property} arising from {former_use}, including migration pathways, affected neighbours, investigation gaps and potential remediation costs.",
+    "check": "Obtain specialist advice before agreeing liability allocation."
+  },
+  "COM029": {
+    "kind": "review",
+    "text": "Compare {rating_reference} with the occupied extent of {unit}. Reconcile demands, periods of vacancy, relief assumptions and any outstanding challenge.",
+    "check": "Confirm responsibility for completion adjustments."
+  },
+  "COM030": {
+    "kind": "review",
+    "text": "Trace authority for {existing_use} at {property} through permissions, conditions, implementation evidence and later changes. Contrast the proposed activity with the documented scope.",
+    "check": "Refer gaps to planning advisers and review lease restrictions separately."
+  },
+  "COM031": {
+    "kind": "review",
+    "text": "Assess whether {title_reference} supports {intended_use}. Distinguish rights granted from rights exercised, adverse burdens, access constraints and unresolved lender requirements.",
+    "check": "Explain how each defect affects use, value or resale."
+  },
+  "COM032": {
+    "kind": "letter",
+    "text": "For {property}, the outstanding point concerns {issue}. Please tell us whether you prefer further evidence, a negotiated remedy or a revised timetable, and what conditions matter most to you.",
+    "check": "Explain costs and residual risks before seeking a final instruction."
+  },
+  "COM033": {
+    "kind": "review",
+    "text": "Compare forecast income for {asset} against receipts for {period}. Separate incentives, irrecoverable costs, void allowances, break exposure and tenant default.",
+    "check": "Distinguish verified income from valuation assumptions."
+  },
+  "COM034": {
+    "kind": "letter",
+    "text": "Please confirm your instructions concerning {issue} affecting {security_property}. Would you require revised valuation, security changes or further evidence before considering drawdown?",
+    "check": "Verify authority to disclose and exact facility scope."
+  },
+  "COM035": {
+    "kind": "letter",
+    "text": "In relation to {disclosure_reference}, please review {supporting_document} alongside the relevant contract provision. Please identify any clarification needed and confirm receipt separately.",
+    "check": "Obtain seller authority and review adequacy against each warranty."
+  },
+  "COM036": {
+    "kind": "review",
+    "text": "Map {agreement_reference} to {transferee}. Identify assignment restrictions, required notices, outstanding obligations, consent evidence and any proposed novation.",
+    "check": "Check release of the original party separately."
+  },
+  "COM037": {
+    "kind": "letter",
+    "text": "Please confirm custody of the original lease for {unit} and arrange handover of the documents listed in {handover_schedule}. Identify missing counterparts and available certified copies.",
+    "check": "Record each delivery and acknowledgement independently."
+  },
+  "COM038": {
+    "kind": "letter",
+    "text": "Please confirm what evidence you require to recognise a change in rent collection authority for {unit} under {lease_reference}. We will agree a separate verification process for payment instructions.",
+    "check": "Obtain actual completion evidence and independently verify collection authority."
+  },
+  "COM039": {
+    "kind": "notice_intake",
+    "text": "Identify the correct recipient for {unit} under {lease_reference}. Prepare the ownership change particulars, effective date, service address and separate receipt record.",
+    "check": "Verify completion, applicable notification requirements and service method before issue."
+  },
+  "COM040": {
+    "kind": "review",
+    "text": "Reconcile the deposit under {deposit_deed} for {tenant}. Show principal, interest, withdrawals, required top-ups and proposed transfer arrangements.",
+    "check": "Confirm beneficial ownership and evidence the release of previous obligations."
+  },
+  "CLS001": {
+    "kind": "deed_intake",
+    "text": "Define the whole of {building} by {plan_reference}, identifying structural elements, foundations, roof, external land and service equipment. Allocate repair, insurance and reinstatement.",
+    "check": "Check excluded infrastructure and rights reserved to others."
+  },
+  "CLS002": {
+    "kind": "deed_intake",
+    "text": "Trace {unit} on {plan_reference}. Define internal surfaces and boundaries, retained structure, shared service routes, access hours and the cost allocation for common parts.",
+    "check": "Resolve plan gaps and superior title restrictions before adapting the master."
+  },
+  "CLS003": {
+    "kind": "deed_intake",
+    "text": "Set occupation limits for {office_suite} and reconcile {access_hours} with reception, lift operation, ventilation, data cabling and after-hours charges.",
+    "check": "Check fit-out rights and reinstatement costs."
+  },
+  "CLS004": {
+    "kind": "deed_intake",
+    "text": "Align trading at {shop_unit} with {permitted_use}. Set opening arrangements, signage rights, delivery windows, display restrictions and any turnover reporting.",
+    "check": "Resolve conflicts with estate rules and planning conditions."
+  },
+  "CLS005": {
+    "kind": "deed_intake",
+    "text": "Map {industrial_process} at {premises} to floor loading, noise, discharge controls, hazardous storage and plant removal. Allocate responsibility for pre-existing damage.",
+    "check": "Obtain technical review of operational limits."
+  },
+  "CLS006": {
+    "kind": "deed_intake",
+    "text": "Identify vehicle routes to {warehouse} on {yard_plan}. Specify loading bays, swept paths, access times, obstruction controls and maintenance of shared surfaces.",
+    "check": "Check title rights against actual vehicle movements."
+  },
+  "CLS007": {
+    "kind": "deed_intake",
+    "text": "Reconcile operation of {restaurant} with {extract_route}. Address roof access, grease management, odour control, refuse collection and reinstatement of penetrations.",
+    "check": "Obtain consents for works, use and trading hours separately."
+  },
+  "CLS008": {
+    "kind": "deed_intake",
+    "text": "Identify adaptations for {clinical_use} at {premises}. Allocate specialist waste, equipment servicing, patient access, privacy measures and decommissioning.",
+    "check": "Verify regulatory and superior landlord constraints."
+  },
+  "CLS009": {
+    "kind": "deed_intake",
+    "text": "Separate {commercial_unit} from {residential_parts}. Define access, escape routes, noise controls, shared utilities and the basis for splitting expenditure.",
+    "check": "Review incompatible uses and residential access rights."
+  },
+  "CLS010": {
+    "kind": "deed_intake",
+    "text": "Compare {venue} operations with {licensed_hours}. Allocate late access, guest circulation, outdoor areas, security, ventilation and nuisance controls.",
+    "check": "Check actual licensing conditions and landlord restrictions."
+  },
+  "CLS011": {
+    "kind": "deed_intake",
+    "text": "Identify the term and payment basis for {premises} under {agreed_heads}. Preserve essential access, repair, insurance, termination and handback arrangements in the shortened draft.",
+    "check": "Review tenure protection and execution despite the short term."
+  },
+  "CLS012": {
+    "kind": "deed_intake",
+    "text": "Record the temporary purpose of occupation by {occupier} at {premises}. Identify proposed termination arrangements, payment practice, access and the trigger for ending negotiations.",
+    "check": "Assess actual conduct and occupation status before selecting this route."
+  },
+  "CLS013": {
+    "kind": "deed_intake",
+    "text": "Define the proposed use of {space} by {licensee}, including retained control, relocation, permitted hours, shared facilities and removal of belongings.",
+    "check": "Review the substance of possession and any inconsistent exclusive rights."
+  },
+  "CLS014": {
+    "kind": "deed_intake",
+    "text": "Set evidence requirements for {condition} and the process for reporting satisfaction, waiver or failure by {longstop_date}. Attach the agreed lease and works specification.",
+    "check": "Confirm authority to waive and consequences for any deposit."
+  },
+  "CLS015": {
+    "kind": "deed_intake",
+    "text": "Identify the agreed form of lease for {premises} and the proposed grant date of {grant_date}. Specify completion documents and treatment of delayed access.",
+    "check": "Check for undisclosed conditions and early occupation risks."
+  },
+  "CLS016": {
+    "kind": "letter",
+    "text": "Please confirm the proposed parties for {premises}, the version of {heads_reference} to use, agreed departures, security requirements and any outstanding commercial decisions.",
+    "check": "Record which party can approve changes."
+  },
+  "CLS017": {
+    "kind": "review",
+    "text": "For {landlord}, compare the proposed return on {premises} with incentives, repair exposure, covenant strength, security and flexibility for redevelopment.",
+    "check": "Identify terms requiring lender or superior landlord consent."
+  },
+  "CLS018": {
+    "kind": "letter",
+    "text": "Please clarify the proposed liability for {cost_item} under {heads_reference}. Could you provide estimated expenditure, the proposed cap and the treatment of exceptional works?",
+    "check": "Record negotiation authority and unresolved tenant reservations."
+  },
+  "CLS019": {
+    "kind": "review",
+    "text": "Index {survey_reference} against {premises_plan}. Link photographs to each area, date, defect and excluded item. Compare the intended repair limit with yielding-up wording.",
+    "check": "Verify that the agreed schedule is attached and incorporated consistently."
+  },
+  "CLS020": {
+    "kind": "deed_intake",
+    "text": "Define {works_package} by {drawing_revision}. Address site access, contractor requirements, approvals, damage, testing, completion records and removal at expiry.",
+    "check": "Settle the relationship between consent and rent commencement."
+  },
+  "CLS021": {
+    "kind": "deed_intake",
+    "text": "Match the proposed assignment of {lease_reference} to {assignee}. List preconditions, security, outstanding breaches, completion window and notice requirements.",
+    "check": "Obtain all required consents and review each condition independently."
+  },
+  "CLS022": {
+    "kind": "deed_intake",
+    "text": "Trace the interest under {lease_reference} to {assignor}. Reconcile the assigned extent, consideration, title guarantee, apportionments, indemnities and effective date.",
+    "check": "Confirm licence conditions, execution route and registration steps."
+  },
+  "CLS023": {
+    "kind": "deed_intake",
+    "text": "Identify the outgoing tenant under {lease_reference} and the proposed obligations concerning {assignee}. Define scope, duration, release triggers and remedies on default.",
+    "check": "Obtain specialist review of enforceability, signing capacity and advice needs."
+  },
+  "CLS024": {
+    "kind": "deed_intake",
+    "text": "Compare the proposed letting of {sublet_area} to {undertenant} with permitted terms, rent restrictions, user controls and direct covenant requirements.",
+    "check": "Verify headlease permissions and the exact draft authorised."
+  },
+  "CLS025": {
+    "kind": "deed_intake",
+    "text": "Compare {underlease_term} against {superior_term}. Identify retained time, rights available to pass on, excluded areas and remedies if the superior interest ends.",
+    "check": "Resolve conflicting covenants and consent requirements."
+  },
+  "CLS026": {
+    "kind": "deed_intake",
+    "text": "Match the alterations in {works_description} to {approved_drawings}. Cover supervision, structural protection, insurance, records, completion inspection and reinstatement.",
+    "check": "Distinguish landlord permission from external approvals."
+  },
+  "CLS027": {
+    "kind": "deed_intake",
+    "text": "Identify who is asked to promise reinstatement of {works} and to whom. Record the scope, inspection standard, timing and release evidence under {lease_reference}.",
+    "check": "No undertaking wording until authority, control and resources are confirmed."
+  },
+  "CLS028": {
+    "kind": "deed_intake",
+    "text": "Trace the change to {clause_reference} through {lease_reference}, schedules, plans, guarantees and charges. Record the intended effective date and unchanged provisions.",
+    "check": "Refer possible replacement grant, tax and registration effects."
+  },
+  "CLS029": {
+    "kind": "deed_intake",
+    "text": "Compare {additional_area} with the original grant in {lease_reference}. Reconcile expiry, rights, rent, repair, security and shared obligations across both documents.",
+    "check": "Check whether the intended structure changes the original estate."
+  },
+  "CLS030": {
+    "kind": "letter",
+    "text": "Please supply the agreed instructions and contemporaneous documents showing the intended wording of {clause_reference} in {lease_reference}. Explain when the discrepancy was discovered.",
+    "check": "Distinguish correction of an error from negotiation of a new bargain."
+  },
+  "CLS031": {
+    "kind": "deed_intake",
+    "text": "Define the interest to surrender under {lease_reference} and the handover arrangements for {premises}. Allocate arrears, deposit, fixtures, releases and claims expressly preserved.",
+    "check": "Verify third-party interests and evidence needed to close the title."
+  },
+  "CLS032": {
+    "kind": "deed_intake",
+    "text": "Set the conditions for accepting the surrender of {premises} by {target_date}. Identify inspection requirements, outstanding works, payment sequence and consequences of delay.",
+    "check": "Review early handback conduct and any continuing occupation."
+  },
+  "CLS033": {
+    "kind": "deed_intake",
+    "text": "Compare the renewal terms for {premises} with {existing_lease}. Identify disputed departures, commencement, interim payments and how continuing rights will be treated.",
+    "check": "Verify protection, competent landlord and procedural timetable independently."
+  },
+  "CLS034": {
+    "kind": "deed_intake",
+    "text": "For the proposed renewal of {lease_reference}, record the parties, warning, receipt, declaration route and earliest potential commitment under {agreement_reference}.",
+    "check": "Do not assume a previous exclusion applies to the new grant."
+  },
+  "CLS035": {
+    "kind": "review",
+    "text": "Compare {landlord_proposal} with {tenant_proposal} on rent, term, breaks, repair and security. Quantify concessions and identify unresolved issues for the valuer.",
+    "check": "Track procedural dates separately from negotiations."
+  },
+  "CLS036": {
+    "kind": "deed_intake",
+    "text": "Reconcile the proposed holding basis of {deposit_structure} with the instructions for {deposit_amount}. Identify ownership, account control, interest, deductions, replenishment and release.",
+    "check": "Exclude landlord ownership wording for a trust or stakeholder structure."
+  },
+  "CLS037": {
+    "kind": "deed_intake",
+    "text": "Map the liabilities of {tenant} under {lease_reference} to the proposed guarantee. Specify limits, exclusions, changes, duration and release events.",
+    "check": "Review advice needs and conflicts with any existing guarantee."
+  },
+  "CLS038": {
+    "kind": "deed_intake",
+    "text": "Identify the loss covered by {indemnity_scope} and the proposed exposure of {indemnifier}. Compare triggers, mitigation, exclusions, existing remedies and recovery limits.",
+    "check": "Check overlap with the guarantee and prevent duplicate recovery."
+  },
+  "CLS039": {
+    "kind": "deed_intake",
+    "text": "Compare {existing_security} with {replacement_security}. Specify effectiveness evidence, release sequence, interim cover and fallback if the replacement fails.",
+    "check": "Do not assume execution alone releases prior security."
+  },
+  "CLS040": {
+    "kind": "letter",
+    "text": "Please provide the closing account under {deposit_deed} for {premises}, identifying accrued interest, proposed deductions and evidence supporting each deduction. Confirm the proposed release process.",
+    "check": "Check recipient authority and outstanding obligations before any payment."
+  },
+  "CLS041": {
+    "kind": "deed_intake",
+    "text": "Compare the reviewed rent proposed for {review_date} with the mechanism in {lease_reference}. Record agreement evidence, adjustment period, balancing sums and the treatment of interest.",
+    "check": "Verify the determination and parties before recording any agreement."
+  },
+  "CLS042": {
+    "kind": "letter",
+    "text": "Please confirm your availability and independence to consider the rent review for {premises} at {review_date}. Please identify your proposed role, fee basis and information requirements.",
+    "check": "Check the contractual appointment mechanism before instructing."
+  },
+  "CLS043": {
+    "kind": "review",
+    "text": "Trace the proposed break on {break_date} to {break_clause}. Separate notice requirements, payment conditions, occupation, handback and other dependencies.",
+    "check": "Escalate uncertain wording or service evidence before relying on termination."
+  },
+  "CLS044": {
+    "kind": "letter",
+    "text": "For the proposed break under {lease_reference}, please provide records of payments, service, removal arrangements and any continuing occupation as at {inspection_date}.",
+    "check": "Test each condition against its own required assessment date."
+  },
+  "CLS045": {
+    "kind": "review",
+    "text": "Record who attended {premises} on {inspection_date}. Identify remaining people, goods, access devices, third-party rights, waste and areas that could not be inspected.",
+    "check": "Separate observed facts from the legal assessment of possession."
+  },
+  "CLS046": {
+    "kind": "letter",
+    "text": "Please provide the schedule relating to {premises} under {lease_reference}, identifying each alleged breach, relevant obligation, proposed remedy, cost and supporting survey evidence.",
+    "check": "Check access for inspection and the response timetable."
+  },
+  "CLS047": {
+    "kind": "letter",
+    "text": "Please clarify the works claimed at {item_reference} in {schedule_reference}. Identify the condition relied upon, evidence of loss and any overlap with proposed redevelopment.",
+    "check": "Obtain surveyor input and authority before any admission."
+  },
+  "CLS048": {
+    "kind": "deed_intake",
+    "text": "Define the claims covered by {settlement_scope} and the payment arrangements for {settlement_amount}. Specify exclusions, costs, default consequences and when releases take effect.",
+    "check": "Check tax treatment and preserve unrelated claims."
+  },
+  "CLS049": {
+    "kind": "deed_intake",
+    "text": "Set out the proposed concession for {rent_period} under {lease_reference}. Distinguish a deferral from a reduction, address transfer, expiry and consequences of breach.",
+    "check": "Review interactions with rent review, guarantees and lender requirements."
+  },
+  "CLS050": {
+    "kind": "deed_intake",
+    "text": "Reconcile {arrears_balance} against {ledger_reference}. Separate historic debt from current rent, specify instalment allocation and record the proposed response to a missed payment.",
+    "check": "Obtain instructions on enforcement rights and disputed items."
+  },
+  "CLS051": {
+    "kind": "review",
+    "text": "Compare {cap_amount} with projected costs for {charge_year}. Identify included categories, exclusions, indexation, part-year adjustments and treatment of excess expenditure.",
+    "check": "Check whether the cap applies before or after apportionment."
+  },
+  "CLS052": {
+    "kind": "review",
+    "text": "Map the obligations in {insurance_clause} to {policy_reference}. Allocate premiums, excesses, uninsured risks, reinstatement, rent suspension and termination decisions.",
+    "check": "Flag gaps between the lease and actual policy cover."
+  },
+  "CLS053": {
+    "kind": "review",
+    "text": "Review the proposed controls for {estate_area} against access and use rights under {lease_reference}. Record the notification process, exceptions and responsibility for enforcement.",
+    "check": "Identify any interference with expressly granted rights."
+  },
+  "CLS054": {
+    "kind": "review",
+    "text": "Compare {heads_reference} against {draft_revision} clause by clause. Log financial effects, changes to extent, altered breaks, security inconsistencies and missing schedules.",
+    "check": "Secure a separate decision on each departure."
+  },
+  "CLS055": {
+    "kind": "review",
+    "text": "Explain the ongoing cost of occupying {premises} under {lease_reference}. Separate fixed payments, variable exposures, repair liability, dealing restrictions and exit risks.",
+    "check": "Obtain tenant instructions on material risks and proposed safeguards."
+  },
+  "FIN001": {
+    "kind": "deed_intake",
+    "text": "Record the principal of {loan_amount} proposed for {borrower}. Define purpose, interest basis, payment dates, early repayment, default triggers and repayment source.",
+    "check": "Check regulatory classification and lender authority before drafting."
+  },
+  "FIN002": {
+    "kind": "deed_intake",
+    "text": "Break {facility_reference} into tranches for {borrower}. Reconcile limits, availability, conditions, fees, financial covenants, cancellation and repayment obligations.",
+    "check": "Resolve inconsistencies with the offer and security documents."
+  },
+  "FIN003": {
+    "kind": "deed_intake",
+    "text": "Match the property in {title_schedule} to the interests held by {chargor}. Define secured obligations, exclusions, priority, restrictions and release arrangements.",
+    "check": "Verify the approved charge form, signing route and registration requirements."
+  },
+  "FIN004": {
+    "kind": "deed_intake",
+    "text": "Map {asset_schedule} to the business of {security_provider}. Identify excluded assets, control arrangements, existing encumbrances and intended priority by class.",
+    "check": "Refer competing security and filing requirements for specialist review."
+  },
+  "FIN005": {
+    "kind": "deed_intake",
+    "text": "Identify the work covered by {appointment_reference} and the proposed rights of {beneficiary}. Address performance standard, step-in arrangements, assignment, exclusions and insurance.",
+    "check": "Compare liability limits with the underlying appointment."
+  },
+  "FIN006": {
+    "kind": "deed_intake",
+    "text": "Identify the obligations of {borrower} to be supported by {guarantor}. Specify the proposed cap, treatment of interest and costs, duration and release mechanism.",
+    "check": "Resolve independent advice and any pressure concerns before signing."
+  },
+  "FIN007": {
+    "kind": "deed_intake",
+    "text": "Document why {corporate_guarantor} proposes to support {borrower}. Reconcile guaranteed facilities, aggregate exposure, variations, reimbursement rights and release events.",
+    "check": "Review corporate benefit, financial position and conflicts separately."
+  },
+  "FIN008": {
+    "kind": "letter",
+    "text": "Please confirm whether you can advise {advice_recipient} independently on {security_document}. Identify any conflict, the documents required and arrangements for a private meeting.",
+    "check": "Obtain authority to disclose and confirm the lender's reporting requirements."
+  },
+  "FIN009": {
+    "kind": "review",
+    "text": "Record the circumstances of the meeting with {advice_recipient} about {document_revision}. Identify attendees, privacy, language support, risks discussed, questions and any unresolved concerns.",
+    "check": "Keep privileged advice separate from any authorised confirmation."
+  },
+  "FIN010": {
+    "kind": "review",
+    "text": "Check the execution copy for {guarantor} against {advised_revision}. Verify identity, capacity, signing method, witness details and evidence of delivery separately.",
+    "check": "Refer any material amendment for renewed advice."
+  },
+  "FIN011": {
+    "kind": "review",
+    "text": "Prepare the agenda for {company} concerning {facility_reference}. List circulated documents, declared interests, quorum questions, alternatives, risks and proposed signing powers.",
+    "check": "Record actual attendance, deliberations and decisions only after verification."
+  },
+  "FIN012": {
+    "kind": "letter",
+    "text": "Please confirm the shareholder approval process proposed for {company} in connection with {transaction}. Supply the constitutional provisions, voting arrangements and any required third-party consents.",
+    "check": "Establish the correct decision threshold and actual voting authority."
+  },
+  "FIN013": {
+    "kind": "review",
+    "text": "Record the interest of {director} in {counterparty}. Identify duties on each side, disclosure evidence and the effect on attendance, voting and quorum.",
+    "check": "Escalate any decision dependent on a conflicted participant."
+  },
+  "FIN014": {
+    "kind": "review",
+    "text": "Compare the expected benefit to {company} with its potential exposure under {security_document}. Assess consideration, available recourse, alternatives and the impact of default.",
+    "check": "Obtain current financial information and an independent board assessment."
+  },
+  "FIN015": {
+    "kind": "letter",
+    "text": "Please supply evidence of the authority of {signatory} to act for {company}, identifying the relevant decision, limits, documents covered and any subsequent changes.",
+    "check": "Verify authority for execution and delivery separately."
+  },
+  "FIN016": {
+    "kind": "review",
+    "text": "Trace {condition_reference} to {facility_revision}. Record the evidence required, responsible party, outstanding dependencies and the precise scope of any lender response.",
+    "check": "Separate receipt, conditional acceptance, waiver and final determination."
+  },
+  "FIN017": {
+    "kind": "review",
+    "text": "Compare {earlier_offer} and {revised_offer} for changes to amount, net proceeds, retention, expiry, security, valuation and reporting requirements.",
+    "check": "Reopen dependent calculations and referrals without discarding earlier decisions."
+  },
+  "FIN018": {
+    "kind": "letter",
+    "text": "Please confirm the procedure for requesting {proposed_advance} under {facility_reference}, including notice periods, outstanding requirements and the expected net amount after deductions.",
+    "check": "Obtain drawdown authority and clear all conditions before a formal request."
+  },
+  "FIN019": {
+    "kind": "review",
+    "text": "Reconcile the property description in {valuation_reference} against {security_schedule}. Identify omitted land, different uses, occupancy assumptions and conditions affecting value.",
+    "check": "Refer material differences before relying on the valuation."
+  },
+  "FIN020": {
+    "kind": "letter",
+    "text": "Would you consider a waiver of {condition_reference} solely for {facility_reference}? Please confirm any limits, replacement evidence, continuing obligations and expiry in writing.",
+    "check": "Keep the condition open pending a scoped written decision."
+  },
+  "FIN021": {
+    "kind": "review",
+    "text": "Compare the transaction instructions from {lender} against {offer_revision}. Record each requirement, applicable source, date checked, responsible person and unresolved conflict.",
+    "check": "Obtain clarification where general and specific instructions differ."
+  },
+  "FIN022": {
+    "kind": "letter",
+    "text": "Please confirm the certificate or report required for {facility_reference} over {security_property}, the approved version, submission channel, signatory requirements and timing.",
+    "check": "Verify the recipient independently and retain unresolved exceptions."
+  },
+  "FIN023": {
+    "kind": "letter",
+    "text": "Please consider {reported_issue} affecting {security_property}. Please confirm whether additional protection, a valuation update or amended instructions are required before proceeding.",
+    "check": "Check disclosure authority and attach only cleared material."
+  },
+  "FIN024": {
+    "kind": "letter",
+    "text": "Please confirm whether you will consent to {proposed_security} affecting {title_reference}. Identify any conditions, prescribed wording, fees and evidence required to document your decision.",
+    "check": "Verify the existing charge holder and distinguish consent from priority."
+  },
+  "FIN025": {
+    "kind": "letter",
+    "text": "Please confirm the proposed ranking of {new_charge} against {existing_charge}, including any limits, further advances and ranking arrangements required before completion.",
+    "check": "Check the final priority instrument against every affected title."
+  },
+  "FIN026": {
+    "kind": "review",
+    "text": "Reconcile the completion requirement for {acquisition_reference} with the net bridge advance under {facility_reference}. Check timing, retained interest, extension terms and exit funding.",
+    "check": "Track purchase obligations independently of lender availability."
+  },
+  "FIN027": {
+    "kind": "review",
+    "text": "Allocate the proposed drawdown for {development_phase} against {cost_report}. Separate eligible expenditure, prior advances, contingency, retention and the remaining cost to complete.",
+    "check": "Reconcile the lender limit and required borrower contribution."
+  },
+  "FIN028": {
+    "kind": "letter",
+    "text": "Please report on progress at {site} against {approved_budget}. Identify completed work, outstanding defects, variations, remaining expenditure and any conditions on your recommendation.",
+    "check": "Verify the scope and permitted reliance on the surveyor's report."
+  },
+  "FIN029": {
+    "kind": "letter",
+    "text": "Please review {supporting_evidence} against the retention condition in {facility_reference}. Confirm the amount eligible for release, any remaining conditions and the anticipated timetable.",
+    "check": "Obtain a separate decision on release and verify actual receipt."
+  },
+  "FIN030": {
+    "kind": "review",
+    "text": "Map each asset in {security_schedule} from {outgoing_facility} to its replacement security. Identify release dependencies, ranking gaps and the order of completion steps.",
+    "check": "Require a separate discharge record for every outgoing charge."
+  },
+  "FIN031": {
+    "kind": "letter",
+    "text": "Please provide a redemption statement for {facility_reference} calculated to {proposed_date}, showing daily interest, fees, notice charges, linked accounts and the period of validity.",
+    "check": "Verify payment instructions through an independently established channel."
+  },
+  "FIN032": {
+    "kind": "letter",
+    "text": "Please confirm progress with the discharge of {charge_reference} affecting {title_reference}. Supply the release evidence, submission reference and details of any outstanding requirement.",
+    "check": "Keep the entry open until the relevant register is checked."
+  },
+  "FIN033": {
+    "kind": "review",
+    "text": "Compare each title in {contract_schedule} against {charge_schedule}. Record owner, estate, instrument, rank, excluded land and evidence of the lender's intended scope.",
+    "check": "Report missing and additional titles separately."
+  },
+  "FIN034": {
+    "kind": "review",
+    "text": "Compare the cap in {guarantee_revision} with {offer_reference}. Distinguish aggregate and individual limits, costs, interest, indemnities and continuing exposure after amendments.",
+    "check": "Refer any amount outside the stated cap for specific advice."
+  },
+  "FIN035": {
+    "kind": "letter",
+    "text": "Please identify who may authorise the release of {security_reference} under {facility_reference}. Confirm the release conditions, documents required and any continuing security.",
+    "check": "Verify the decision maker and distinguish partial from full release."
+  }
+}

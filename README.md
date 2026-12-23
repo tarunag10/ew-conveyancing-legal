@@ -184,3 +184,7 @@ Use the [CPSE specialist skill](skills/commercial-property-enquiries/SKILL.md) f
 ## General supervisory evidence checklist
 
 Use the [neutral checklist](templates/GENERAL_SUPERVISORY_EVIDENCE_CHECKLIST.md) for supervised transaction and funding reviews. The linked synthetic evals assess evidence handling, not any named provider’s rules or permission to act.
+
+### Standalone preview and drafting library
+
+[Open the local workspace and run the examples](docs/PRECEDENT_WORKSPACE.md). The single-user preview uses fictional matters and shares the CLI's transaction and drafting engine. All 450 precedent IDs have a working text or an instrument intake. No entry confers legal approval.

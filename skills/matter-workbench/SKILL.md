@@ -46,3 +46,5 @@ For an end-to-end matter review, use the transaction and record-transaction comm
 For residential matters, see [RP01–RP25](../../docs/RESIDENTIAL_WORKBENCH.md). Use residential --intake to identify the required observations and record-residential to append evidence. Use separate files for each represented side. Only REPLY and REFERRAL are blank outward templates. Keep BUY, SEL, CMP and REG private.
 
 Use [scenario checks](../../docs/CASE_CHECKS.md) for leasehold, specialist, commercial and occupation matters. Distinguish standalone previews from recorded checks. Keep the correct subject and jurisdiction, review all relevant overlays and retain earlier events. See [forms and Word delivery](../../docs/FORM_DELIVERY.md) before proposing any template.
+
+For original drafting passages, review notes, deed and notice intake, see [the drafting library](../../docs/PRECEDENT_WORKSPACE.md). Confirm the exact ID and document revision. Intake text is never the instrument itself. Use the standalone development preview with fictional records only.

@@ -1,0 +1,777 @@
+{
+  "IN001": {
+    "kind": "letter",
+    "text": "Please confirm your full name for {property}, your role in {transaction} and anyone else who can give instructions. Tell us about any support you need for meetings.",
+    "check": "Check identity and authority separately."
+  },
+  "IN002": {
+    "kind": "letter",
+    "text": "Please provide the registration details of {company}, its current ownership chart and the decision authorising {transaction}. Identify who will sign and who may instruct us.",
+    "check": "Compare company records and board authority."
+  },
+  "IN003": {
+    "kind": "review",
+    "text": "Trace {settlement} through {amendments}. List trustees, appointors, beneficiaries and any power affecting the proposed disposition. Identify consent gaps for each party.",
+    "check": "Check beneficial interests against the operative terms."
+  },
+  "IN004": {
+    "kind": "letter",
+    "text": "Please supply the current agreement for {partnership} and the resolution covering {transaction}. Explain any recent changes in membership and who can bind the partners.",
+    "check": "Check property ownership and signing capacity."
+  },
+  "IN005": {
+    "kind": "letter",
+    "text": "For {transaction}, please identify your country of residence, the role of any overseas adviser and documents available in {language}. Tell us where you expect to sign.",
+    "check": "Check translation and foreign authority requirements."
+  },
+  "IN006": {
+    "kind": "letter",
+    "text": "Our proposed purchase work for {property} covers {included_work}. Please review the separate terms and costs, particularly the exclusions for {excluded_work}, and confirm your instructions.",
+    "check": "Verify retainer terms, lender role and fees."
+  },
+  "IN007": {
+    "kind": "letter",
+    "text": "For the sale of {property}, our proposed work includes {included_work}. Please flag any dispute or linked purchase requiring separate advice before agreeing the scope.",
+    "check": "Check sale exclusions and discharge arrangements."
+  },
+  "IN008": {
+    "kind": "review",
+    "text": "Define the lender mandate for {facility} by reference to {instructions}. Identify who advises the borrower and which reporting, security and registration tasks remain with us.",
+    "check": "Obtain separate retainer approval before appointment."
+  },
+  "IN009": {
+    "kind": "letter",
+    "text": "Please each review the proposed joint instructions for {property} and the information-sharing terms in {terms_reference}. Identify any point on which you need advice separately.",
+    "check": "Assess conflicts before circulating joint material."
+  },
+  "IN010": {
+    "kind": "letter",
+    "text": "The proposed review concerns {documents} and addresses {questions}. Please confirm the questions and tell us who will handle matters beyond this scope, including urgent deadlines.",
+    "check": "Agree precise exclusions and handover responsibility."
+  },
+  "IN011": {
+    "kind": "review",
+    "text": "Compare the parties connected to {matter_reference} with {potential_overlap}. Record any competing duties, information barriers under consideration and the supervisor’s reasons for proceeding or declining.",
+    "check": "Restrict access to the conflict record."
+  },
+  "IN012": {
+    "kind": "letter",
+    "text": "Please arrange independent advice on {advice_topic} before {proposed_step}. Let us know the adviser’s details and which documents we may share with them.",
+    "check": "Verify authority before disclosing information."
+  },
+  "IN013": {
+    "kind": "review",
+    "text": "Record how {decision} was explained during {meeting_reference}. Note the person’s own account of alternatives, consequences and pressure, and any arrangements for a private follow-up.",
+    "check": "Escalate uncertainty before relying on instructions."
+  },
+  "IN014": {
+    "kind": "letter",
+    "text": "Please confirm availability for {meeting_window} in {language}. Disclose any connection with the participants and confirm how you will preserve confidentiality and interpret each answer directly.",
+    "check": "Check independence and communication needs."
+  },
+  "IN015": {
+    "kind": "review",
+    "text": "Compare the act proposed by {attorney} with the powers and limits in {authority_document}. Record registration evidence, revocation enquiries and any restrictions on gifts or delegation.",
+    "check": "Check continuing authority before execution."
+  },
+  "IN016": {
+    "kind": "letter",
+    "text": "Please provide {identity_evidence} through {secure_channel}. Explain any difference between the names or addresses shown and your current details. Contact us if an alternative is needed.",
+    "check": "Use an approved verification channel."
+  },
+  "IN017": {
+    "kind": "review",
+    "text": "Map ownership of {entity} through {intermediate_entities} to individuals. Record voting rights, control arrangements and the evidence for each link. Identify unexplained discrepancies.",
+    "check": "Reconcile control independently of share percentages."
+  },
+  "IN018": {
+    "kind": "review",
+    "text": "Allocate {required_balance} across {funding_sources}. Trace each contribution from origin through intermediate transfers to its intended destination and quantify any unexplained difference.",
+    "check": "Exclude duplicated transfers and reconcile the shortfall."
+  },
+  "IN019": {
+    "kind": "review",
+    "text": "Compare the accumulation described in {wealth_history} with {supporting_records}. Explain timing, scale and asset disposals and identify gaps requiring independent corroboration.",
+    "check": "Separate overall wealth from transaction funding."
+  },
+  "IN020": {
+    "kind": "letter",
+    "text": "Please confirm the contribution towards {property} and your relationship to {recipient}. Explain any repayment, security, occupancy or ownership expectations and provide a trace of the funds securely.",
+    "check": "Verify lender disclosure and independent advice needs."
+  },
+  "IN021": {
+    "kind": "review",
+    "text": "Compare {screening_reference} with {identity_record}. Record matching and distinguishing identifiers, ownership links and unresolved similarities for confidential escalation. Preserve the search date and source.",
+    "check": "Refer internally before any outward response."
+  },
+  "IN022": {
+    "kind": "review",
+    "text": "Set out the risk factors in {risk_record}, the additional evidence in {further_checks} and remaining uncertainties. Request a documented decision on controls, monitoring and review timing.",
+    "check": "Do not infer approval from completed checks."
+  },
+  "IN023": {
+    "kind": "review",
+    "text": "Describe the discrepancy between {source_record} and {observed_activity}. Preserve the chronology and ask the designated reviewer what further steps or communication restrictions apply.",
+    "check": "Keep restricted reasoning outside client correspondence."
+  },
+  "IN024": {
+    "kind": "review",
+    "text": "Record the independent source of {callback_number} and the result of {callback_attempt}. Identify who answered, what was checked and any mismatch requiring a second verification.",
+    "check": "Do not rely on contact data in the change request."
+  },
+  "IN025": {
+    "kind": "letter",
+    "text": "We cannot act on the payment change in {request_reference} without independent checks. Please contact {known_contact} using the number supplied at the outset. Do not email account details.",
+    "check": "Confirm the contact from a trusted record."
+  },
+  "IN026": {
+    "kind": "letter",
+    "text": "Our estimate for {scope} is {fee_estimate}. Please review the tax treatment and third-party charges in {cost_schedule}. We will discuss additional work before revising this estimate.",
+    "check": "Check assumptions, VAT and exceptions."
+  },
+  "IN027": {
+    "kind": "letter",
+    "text": "Please confirm whether we may order {service} at the quoted cost of {quoted_cost}. Tell us if you need further information about cancellation terms or alternatives first.",
+    "check": "Record spending authority before ordering."
+  },
+  "IN028": {
+    "kind": "review",
+    "text": "Review the agreed scope for {client_reference} against {opening_record}. Assign owners to missing identity, conflict, funding, supervision and urgent diary checks before progressing.",
+    "check": "Record outstanding conditions and escalation dates."
+  },
+  "IN029": {
+    "kind": "letter",
+    "text": "Please confirm whether {preferred_channel} suits you for routine updates on {transaction}. Tell us about alternative formats, suitable contact times and anyone authorised to receive copies.",
+    "check": "Verify recipient authority and secure delivery."
+  },
+  "IN030": {
+    "kind": "review",
+    "text": "Identify the proposed end of the retainer for {matter_reference} and the urgent actions in {handover_schedule}. Prepare arrangements for file release, outstanding costs and return of papers.",
+    "check": "Supervisor to settle reasons and final termination wording."
+  },
+  "BUY001": {
+    "kind": "letter",
+    "text": "For your purchase of {property}, please check {document_list} and tell us about intended use, planned works and anyone who will occupy. Highlight any feature essential to your decision.",
+    "check": "Confirm instructions before selecting searches."
+  },
+  "BUY002": {
+    "kind": "letter",
+    "text": "The next proposed step for {property} is {next_stage}. It depends on {outstanding_items}. Please tell us about any commitment that could affect your timing before making firm arrangements.",
+    "check": "Separate targets from agreed contractual dates."
+  },
+  "BUY003": {
+    "kind": "letter",
+    "text": "Please confirm the version of the draft contract for {property} identified by {version_reference} and list any schedules still to follow. We will raise questions after reviewing the complete papers.",
+    "check": "Record receipt without accepting terms."
+  },
+  "BUY004": {
+    "kind": "letter",
+    "text": "Please discuss {physical_concern} at {property} with a suitable surveyor. Send us the relevant findings so we can investigate any related permissions, boundaries or repair arrangements.",
+    "check": "Check the survey scope against the concern."
+  },
+  "BUY005": {
+    "kind": "review",
+    "text": "Compare the intended contributions in {funding_record} with {ownership_instructions}. Discuss sale proceeds, death, future expenditure and disagreements with each buyer. Identify any need for separate advice.",
+    "check": "Obtain clear individual instructions before drafting."
+  },
+  "BUY006": {
+    "kind": "review",
+    "text": "Trace {title_number} from {register_edition} through each filed instrument. Record the affected land, benefiting party, outstanding evidence and proposed action for every material entry.",
+    "check": "Keep charges, restrictions and covenants separate."
+  },
+  "BUY007": {
+    "kind": "letter",
+    "text": "For {property}, please consider how {title_issue} may affect your plans. The options presently identified are {options}. Tell us which matters you want investigated before deciding whether to proceed.",
+    "check": "Verify the explanation against the operative instrument."
+  },
+  "BUY008": {
+    "kind": "letter",
+    "text": "Please compare {plan_reference} with your inspection of {property}. Mark any difference in the garden, access, parking, stores or shared areas and return an annotated copy.",
+    "check": "Check scale and revision before sending."
+  },
+  "BUY009": {
+    "kind": "letter",
+    "text": "The position of {boundary_feature} appears different on {plan_reference}. Please explain the history of the feature and provide any measured plan, agreement or correspondence bearing on its location.",
+    "check": "Check dispute history and insurance implications first."
+  },
+  "BUY010": {
+    "kind": "letter",
+    "text": "Please supply release evidence identifying the land secured by {charge_reference} on {title_number}. If registration remains pending, provide the application reference and current position.",
+    "check": "A payment annotation alone does not evidence removal."
+  },
+  "BUY011": {
+    "kind": "review",
+    "text": "Compare {covenant_wording} with {proposed_use}. Trace benefited land and variations. Identify enforcement uncertainty, practical alternatives and any need for specialist advice before approaching another party.",
+    "check": "Preserve insurance options before contact."
+  },
+  "BUY012": {
+    "kind": "letter",
+    "text": "Please supply the complete {instrument_description} referred to in {register_entry}, including every schedule and plan. Identify the operative description covering the property and explain any missing pages.",
+    "check": "Check the operative extent independently of filing labels."
+  },
+  "BUY013": {
+    "kind": "letter",
+    "text": "Please show how {access_route} connects {property} to the public road. Provide grants, marked plans and evidence of maintenance contributions, restrictions or interruptions in use.",
+    "check": "Compare the full route against all intervening titles."
+  },
+  "BUY014": {
+    "kind": "review",
+    "text": "Plot the route granted by {rights_clause} against {actual_route}. Compare permitted users, purposes, vehicle limits, gates and repair costs with the buyer’s intended use.",
+    "check": "Identify ungranted links and third-party dependencies."
+  },
+  "BUY015": {
+    "kind": "review",
+    "text": "Compare the cover in {policy_terms} with the exposure from {title_defect}. Record limits, exclusions, successors, lender requirements and non-insurance alternatives. Flag actions that could affect availability.",
+    "check": "Confirm disclosure and contact restrictions before enquiries."
+  },
+  "BUY016": {
+    "kind": "letter",
+    "text": "Please quote for {search_set} over the full area marked on {search_plan}. Identify excluded parcels, data limitations and anticipated turnaround before starting work.",
+    "check": "Confirm authority to incur costs and exact extent."
+  },
+  "BUY017": {
+    "kind": "letter",
+    "text": "The local search for {property} raises {search_entry}. Please tell us how this affects your intended use and whether you want the underlying documents investigated further.",
+    "check": "Check the entry date and current decision record."
+  },
+  "BUY018": {
+    "kind": "review",
+    "text": "Trace the connections shown in {drainage_result} against {site_plan}. Identify shared pipes, private sections and structures over apparatus. Record access rights and missing agreements.",
+    "check": "Check responsibility for maintenance and proposed works."
+  },
+  "BUY019": {
+    "kind": "review",
+    "text": "Compare the alert in {environmental_report} with {site_history}. Identify affected areas, recommended investigations, lender reporting and any practical effect on insurance or planned development.",
+    "check": "Refer technical conclusions to a qualified specialist."
+  },
+  "BUY020": {
+    "kind": "letter",
+    "text": "Please provide the maintained highway extent along {road_name} adjoining {frontage_reference}. Identify any intervening strip, outstanding adoption agreement, bond or private maintenance arrangement.",
+    "check": "Check the precise frontage rather than road name alone."
+  },
+  "BUY021": {
+    "kind": "letter",
+    "text": "For {property}, please address {enquiry_topic} with supporting documents. Identify any relevant arrangements with neighbours, outstanding obligations and changes since the property information was prepared.",
+    "check": "Tailor questions to evidence gaps and avoid repetition."
+  },
+  "BUY022": {
+    "kind": "letter",
+    "text": "Your reply to {question_reference} leaves {outstanding_point} unresolved. Please address that point specifically and supply the relevant document or explain why it cannot be produced.",
+    "check": "Keep the response linked to the original enquiry."
+  },
+  "BUY023": {
+    "kind": "review",
+    "text": "Compare {seller_reply} with {contrary_source}. Separate agreed facts from differences, identify which further document could resolve each point and record the effect of an incomplete answer.",
+    "check": "Preserve both versions and an independent determination."
+  },
+  "BUY024": {
+    "kind": "letter",
+    "text": "Please reconcile the answer concerning {subject} in {information_form} with {conflicting_record}. Confirm the current position and send a dated correction with supporting evidence where needed.",
+    "check": "Check disclosure authority before identifying the other source."
+  },
+  "BUY025": {
+    "kind": "letter",
+    "text": "Please clarify whether {item_description} is included in {agreed_price}. Confirm its location, any separate price and how removal damage would be addressed. Supply an updated list if needed.",
+    "check": "Reconcile the schedule with the contract and offer."
+  },
+  "BUY026": {
+    "kind": "review",
+    "text": "Map {offer_condition} in {offer_reference} to evidence, responsible party and timing. Distinguish unmet requirements, requested exceptions and written lender decisions for each affected title.",
+    "check": "Reassess substitutions and revised offers."
+  },
+  "BUY027": {
+    "kind": "letter",
+    "text": "Please confirm who will occupy {property} after {proposed_completion}. For each adult, tell us whether they claim an interest or have separate advice so we can check the lender’s requirements.",
+    "check": "Check the actual consent form before seeking signatures."
+  },
+  "BUY028": {
+    "kind": "review",
+    "text": "Compare the contribution in {gift_record} with {lender_disclosure}. Identify repayment expectations, any retained interest and the status of written instructions. Keep private funding checks separate.",
+    "check": "Verify donor terms and application disclosures."
+  },
+  "BUY029": {
+    "kind": "letter",
+    "text": "Please explain how you propose to meet the difference of {shortfall} against {required_deposit}. Let us know if another person will contribute or if you wish to discuss alternative terms.",
+    "check": "Reconcile cleared funds before requesting any transfer."
+  },
+  "BUY030": {
+    "kind": "letter",
+    "text": "Please ask your insurer to confirm cover for {property} from {proposed_start}. Send us the schedule and any exclusions that could affect the purchase or your mortgage.",
+    "check": "Confirm contractual risk timing and lender terms."
+  },
+  "BUY031": {
+    "kind": "letter",
+    "text": "Please confirm whether you authorise exchange on {contract_version} with completion proposed for {completion_date}. Identify any conditions on your authority and tell us immediately if your instructions change.",
+    "check": "Obtain current authority from every buyer."
+  },
+  "BUY032": {
+    "kind": "letter",
+    "text": "Please review {document_reference} against {signing_guide}. Tell us if any detail is incorrect or if you cannot follow the proposed signing arrangements. Leave dating and delivery for separate instructions.",
+    "check": "Verify each party’s capacity and execution method."
+  },
+  "BUY033": {
+    "kind": "review",
+    "text": "Reconcile the exchange attendance note {attendance_reference} with {final_contract}. Prepare confirmation of the exact time, deposit arrangements, binding completion date and immediate insurance actions.",
+    "check": "Issue only after independent confirmation of actual exchange."
+  },
+  "BUY034": {
+    "kind": "letter",
+    "text": "Before the proposed completion of {property}, please review {statement_reference} and report any difference from your records. Tell us about changes to funding or the arrangements for collecting keys.",
+    "check": "Check remaining lender conditions and payment verification."
+  },
+  "BUY035": {
+    "kind": "letter",
+    "text": "For your move to {property}, please keep {contact_route} available. Wait for express confirmation before collecting keys and report any unexpected occupiers or missing agreed items promptly.",
+    "check": "Verify the contact route and handover arrangements."
+  },
+  "SEL001": {
+    "kind": "letter",
+    "text": "Please confirm the agreed terms for the sale of {property} to {buyer}. Identify everyone with an interest in the proceeds, all occupiers and any linked transaction affecting the timing.",
+    "check": "Verify instructions from each seller."
+  },
+  "SEL002": {
+    "kind": "letter",
+    "text": "Please locate the deeds and plans for {property}, including {missing_document}. If any papers are held elsewhere, identify the custodian and provide their reference.",
+    "check": "Track originals separately from copies."
+  },
+  "SEL003": {
+    "kind": "letter",
+    "text": "Please compare {marketing_particulars} against the actual extent of {property}. Tell us about any inaccurate description of parking, access, services, alterations or items included.",
+    "check": "Identify representations requiring correction."
+  },
+  "SEL004": {
+    "kind": "letter",
+    "text": "Please check the entry for {incorrect_item} in {sale_memorandum}. The proposed correction is {replacement_detail}. Please circulate revised particulars to the authorised parties and confirm the revision date.",
+    "check": "Verify the correction against both sets of instructions."
+  },
+  "SEL005": {
+    "kind": "letter",
+    "text": "When completing {information_form} for {property}, please distinguish personal knowledge from information supplied by others. Flag uncertain answers and send us any documents that could change an earlier reply.",
+    "check": "Check the current authorised edition."
+  },
+  "SEL006": {
+    "kind": "review",
+    "text": "Reconcile the parties and price in {sale_memorandum} with the extent of {title_schedule}. Record title guarantee, deposit, possession terms, contents and any separately agreed consideration.",
+    "check": "Resolve discrepancies before issuing particulars."
+  },
+  "SEL007": {
+    "kind": "review",
+    "text": "Compare the proposed variation {special_term} against {standard_term}. Identify the event triggering it, responsibility, consequence of delay and interaction with other conditions.",
+    "check": "Obtain instructions on each departure."
+  },
+  "SEL008": {
+    "kind": "letter",
+    "text": "Please review the enclosed draft for {property} against {bundle_index}. Identify missing documents and raise numbered enquiries with the relevant clause references. Proposed dates remain subject to agreement.",
+    "check": "Verify the attachment list and disclosure authority."
+  },
+  "SEL009": {
+    "kind": "review",
+    "text": "Index {title_number} against {bundle_version}. List each register entry, linked instrument, plan revision and document date, recording missing attachments and any limits on circulation.",
+    "check": "Check all pages before release."
+  },
+  "SEL010": {
+    "kind": "review",
+    "text": "For {disclosure_topic}, distinguish the seller’s confirmed facts in {instruction_record} from qualified or conflicting evidence. Identify the proposed reply, authorised extract and outstanding clarification.",
+    "check": "Keep private advice separate from the disclosure copy."
+  },
+  "SEL011": {
+    "kind": "letter",
+    "text": "Please explain how you intend to leave {property} vacant by {proposed_date}. Identify anyone remaining, items awaiting clearance and any arrangement that may delay handover.",
+    "check": "Check actual contractual possession terms."
+  },
+  "SEL012": {
+    "kind": "letter",
+    "text": "Please confirm your proposed departure date from {property} and how you intend to return {access_items}. Tell us promptly if you expect to remain or claim any continuing right to occupy.",
+    "check": "Check consent to contact and independent advice needs."
+  },
+  "SEL013": {
+    "kind": "review",
+    "text": "For {occupied_unit}, reconcile {tenancy_record} with actual occupation, rent payments, deposit evidence, variations and pending notices. Identify material information for the proposed sale pack.",
+    "check": "Review permissible disclosure of tenant data."
+  },
+  "SEL014": {
+    "kind": "letter",
+    "text": "Please review {enquiry_reference} concerning {topic} and tell us what you know directly. Identify any contrary document or recent change and explain any part you cannot answer.",
+    "check": "Obtain a dated response without suggesting the answer."
+  },
+  "SEL015": {
+    "kind": "letter",
+    "text": "Please find the responses to {enquiry_set} with the documents listed in {attachment_index}. Please identify any remaining question by its original number and explain what evidence is still required.",
+    "check": "Check each answer against the approved disclosure record."
+  },
+  "SEL016": {
+    "kind": "letter",
+    "text": "Your earlier account of {topic} differs from {document_reference}. Please explain the difference, confirm what is accurate today and provide supporting material before we prepare a further response.",
+    "check": "Resolve uncertainty privately before external disclosure."
+  },
+  "SEL017": {
+    "kind": "letter",
+    "text": "Please review this update to {reply_reference}. The additional information is {confirmed_update}. Please confirm receipt and identify any further documents required to consider the change.",
+    "check": "Verify the exact authorised amendment and retain the prior reply."
+  },
+  "SEL018": {
+    "kind": "review",
+    "text": "Map {alterations} to the dates and scope in {approval_schedule}. Separate planning, building control, landlord and covenant permissions. Identify missing certificates and any discrepancy with the actual works.",
+    "check": "Consider insurance implications before approaching third parties."
+  },
+  "SEL019": {
+    "kind": "letter",
+    "text": "Please explain how the benefit of {guarantee_reference} for {works} can pass to a buyer. Confirm any inspection, registration, fee, notice period or exclusion affecting transfer.",
+    "check": "Verify continuing cover and provider identity."
+  },
+  "SEL020": {
+    "kind": "letter",
+    "text": "Please supply the application, approved plans, decision and condition records for {development} under {planning_reference}. Identify any later amendments and evidence that relevant conditions were addressed.",
+    "check": "Check the scope of permission against completed works."
+  },
+  "SEL021": {
+    "kind": "review",
+    "text": "Identify the secured account under {charge_reference} and the seller authority in {authority_record}. Draft separate instructions to obtain figures, reconcile liabilities and arrange release of the correct security.",
+    "check": "Verify the authorised signatory and bank route independently."
+  },
+  "SEL022": {
+    "kind": "letter",
+    "text": "On the figures in {statement_reference}, the proposed sale shows a shortfall of {shortfall}. Please tell us how you propose to cover it and whether any further borrowing or third-party funds are involved.",
+    "check": "Check all charges and updated redemption figures."
+  },
+  "SEL023": {
+    "kind": "letter",
+    "text": "Please confirm the basis of the commission in {invoice_reference} against {agency_terms}. Identify the sale price used, tax treatment, additional charges and any earlier payment credited.",
+    "check": "Verify entitlement and seller authority before deduction."
+  },
+  "SEL024": {
+    "kind": "review",
+    "text": "Trace the sale dependency on {linked_purchase} against {chain_update}. Record each party’s target date, confirmed authority, timing conflict and contingency if the linked transaction is delayed.",
+    "check": "Do not treat an agent’s target as a commitment."
+  },
+  "SEL025": {
+    "kind": "letter",
+    "text": "Please confirm whether you authorise exchange of {contract_version} at {sale_price} for completion on {completion_date}. State any linked transaction or condition that must be satisfied first.",
+    "check": "Verify each seller’s current instructions and ability to complete."
+  },
+  "SEL026": {
+    "kind": "review",
+    "text": "Compare {exchange_record} and {sale_contract}. Prepare a dated account of exchange, completion obligations, agreed handover and outstanding redemption steps, distinguishing any continuing conditions.",
+    "check": "Confirm actual exchange before issuing the letter."
+  },
+  "SEL027": {
+    "kind": "letter",
+    "text": "Please compare the seller details on {document_name} with {agreed_particulars}. Contact us before signing if anything differs or the proposed witnessing arrangements cannot be followed.",
+    "check": "Check capacity, signing route, custody and dating."
+  },
+  "SEL028": {
+    "kind": "letter",
+    "text": "Please confirm who holds the keys to {property} and whether {keyholder} may release them after express confirmation from us. Describe any alternative access arrangements or security devices.",
+    "check": "Keep advance instructions separate from actual release."
+  },
+  "SEL029": {
+    "kind": "letter",
+    "text": "Please confirm your moving arrangements for {property} on {proposed_date}. Tell us when clearance is expected, who will check the premises and where keys and meter readings will be left.",
+    "check": "Check contractual handover obligations and contingency contacts."
+  },
+  "SEL030": {
+    "kind": "letter",
+    "text": "Please review the estimated net proceeds of {proceeds_estimate} in {statement_reference}. Identify any unexpected deduction or disputed invoice. Final figures depend on the actual receipts and payments.",
+    "check": "Reconcile all costs and verify destination separately."
+  },
+  "LHD001": {
+    "kind": "review",
+    "text": "Summarise the grant in {lease_reference} alongside {variation_schedule}. Record commencement, term, rent, premises, reserved areas, principal obligations and management responsibilities.",
+    "check": "Check the complete executed lease chain."
+  },
+  "LHD002": {
+    "kind": "review",
+    "text": "Compare the leasehold title {title_number} with {superior_interest}. Describe the demise, access, support, service rights and restrictions affecting intended use, sale or mortgage.",
+    "check": "Verify continuing rights under superior grants."
+  },
+  "LHD003": {
+    "kind": "letter",
+    "text": "Please reconcile the area shown on {lease_plan} with {occupation_plan}. Identify the document granting rights over the disputed space and supply any later deed or signed replacement plan.",
+    "check": "Verify scale and distinguish ownership from use rights."
+  },
+  "LHD004": {
+    "kind": "review",
+    "text": "Trace the contractual commencement in {term_clause} through {later_instruments}. Recompute the expiry and remaining term at the proposed completion date. Explain any difference from the register.",
+    "check": "Check inclusivity, anniversaries and any regrant."
+  },
+  "LHD005": {
+    "kind": "review",
+    "text": "Refer the difference between {lease_provision} and {required_right} for specialist consideration. Identify the affected parties, practical exposure, possible amendment and consent dependencies.",
+    "check": "Check lender and superior landlord involvement."
+  },
+  "LHD006": {
+    "kind": "letter",
+    "text": "Please supply current management replies for {unit} in {building}, with accounts, budget, insurance, arrears, works proposals and transfer requirements. Identify the party responsible for outstanding sections.",
+    "check": "Check publisher access and authority to respond."
+  },
+  "LHD007": {
+    "kind": "review",
+    "text": "Compare the material received under {pack_reference} against {request_schedule}. Identify omitted attachments, inconsistent dates and stale balances. Assign each gap to the relevant manager or landlord.",
+    "check": "Request updates for changes before completion."
+  },
+  "LHD008": {
+    "kind": "review",
+    "text": "Apply the review mechanism in {rent_clause} to {rent_history}. Compare demands and disclosed figures, identify future increases and record any lender referral or unresolved interpretation.",
+    "check": "Check review dates, caps and variations."
+  },
+  "LHD009": {
+    "kind": "review",
+    "text": "Reconcile contributions for {accounting_period} against {service_accounts}. Compare the contractual share, demands, payments, balancing charge and budget. Identify disputed expenditure and allocation risks.",
+    "check": "Check the correct block and cost schedule."
+  },
+  "LHD010": {
+    "kind": "letter",
+    "text": "Please confirm the current scope of {works_reference} affecting {unit}. Provide consultation papers, estimated contribution, tender decisions, proposed dates and any arrangements for funding or retention.",
+    "check": "Separate estimates, demands and disputed amounts."
+  },
+  "LHD011": {
+    "kind": "letter",
+    "text": "Please provide the reserve balance for {fund_name} at {account_date}. Explain how funds are allocated, which works are committed and whether any additional contributions are expected.",
+    "check": "Verify restrictions on use and allocation by block."
+  },
+  "LHD012": {
+    "kind": "letter",
+    "text": "Please supply a current statement for {unit} showing the balance under {account_reference}. Identify disputed sums, payments awaiting allocation and the evidence available once any arrears are cleared.",
+    "check": "Check settlement independently of promised payment."
+  },
+  "LHD013": {
+    "kind": "review",
+    "text": "Match {policy_schedule} to {building_address}. Record insured parties, dates, reinstatement amount, risks, excesses and exclusions. Identify gaps affecting the unit, common parts or lender requirements.",
+    "check": "Confirm the correct block and current premium position."
+  },
+  "LHD014": {
+    "kind": "review",
+    "text": "Compare {audited_accounts} with {current_budget}. Explain significant variances, debtor movements, reserve transfers and unusual related-party expenditure. Identify potential balancing charges.",
+    "check": "Check accounting periods and management changes."
+  },
+  "LHD015": {
+    "kind": "letter",
+    "text": "Please confirm who currently holds {landlord_interest} affecting {unit}. Provide evidence of any transfer and identify the agent authorised to receive notices, payments or consent applications.",
+    "check": "Verify the agent’s appointment and scope."
+  },
+  "LHD016": {
+    "kind": "letter",
+    "text": "Please confirm the assignment requirements under {assignment_clause} for the proposed transfer of {unit}. Identify the decision maker, supporting references, charges and expected licence process.",
+    "check": "Request only. Obtain the separate executed licence if required."
+  },
+  "LHD017": {
+    "kind": "letter",
+    "text": "Please advise how to seek approval for {works_description} under {alteration_clause}. Identify plans, reports, supervision arrangements and any proposed reinstatement conditions.",
+    "check": "Check existing breach and insurance implications before contact."
+  },
+  "LHD018": {
+    "kind": "deed_intake",
+    "text": "Identify the covenant beneficiary in {lease_clause} and the incoming party in {transfer_record}. Map the obligations, commencement, indemnity scope and evidence required after delivery.",
+    "check": "Obtain the authorised deed wording and verify execution and delivery."
+  },
+  "LHD019": {
+    "kind": "letter",
+    "text": "Please confirm the evidence you require to issue a compliance certificate for {restriction_entry} on {title_number}. Identify the authorised issuer, prescribed wording, fee and delivery procedure.",
+    "check": "Verify the named issuer and actual certificate separately."
+  },
+  "LHD020": {
+    "kind": "letter",
+    "text": "Please confirm the procedure for {incoming_owner} to apply for membership of {management_company}. Provide the current application, approval requirements, costs and arrangements for updating the register.",
+    "check": "Obtain independent evidence of admission."
+  },
+  "LHD021": {
+    "kind": "notice_intake",
+    "text": "Compare {transfer_details} with {notice_clause}. Identify the correct recipient, instrument date, permitted service method, supporting evidence and requisite fee. Record the service trigger separately.",
+    "check": "Verify current notice wording, time and authority before service."
+  },
+  "LHD022": {
+    "kind": "notice_intake",
+    "text": "Match the lender and affected title in {charge_details} with {lease_notice_terms}. Record recipient, required particulars, timing, attachments and proposed method of service.",
+    "check": "Obtain any prescribed notice and approval. Track receipt separately."
+  },
+  "LHD023": {
+    "kind": "letter",
+    "text": "Please confirm whether you received {notice_reference} sent by {delivery_method}. Identify the recorded receipt date, any outstanding requirement and when a formal acknowledgement can be supplied.",
+    "check": "Check service evidence before relying on a response."
+  },
+  "LHD024": {
+    "kind": "letter",
+    "text": "Please confirm the share recorded against {unit} in {company_name}. Explain the process for transferring it or obtaining a replacement for a lost certificate, including any indemnity or fee.",
+    "check": "Verify registered membership and original certificate status."
+  },
+  "LHD025": {
+    "kind": "letter",
+    "text": "Please provide your current completion requirements for {unit} under {management_reference}. List each application, consent, notice, certificate, payment and recipient separately, including any lead time.",
+    "check": "Reconcile agent guidance with the lease and title."
+  },
+  "LHD026": {
+    "kind": "review",
+    "text": "Match {building_reference} to {assessment_record}. Record location, height, storeys, relevant lease history, defect information and remediation arrangements. Flag missing certificates and lender enquiries separately.",
+    "check": "Refer statutory scope and liability to a specialist."
+  },
+  "LHD027": {
+    "kind": "letter",
+    "text": "Please supply any completed leaseholder certificate relating to {unit} in {building}, with supporting records and evidence of when and to whom it was supplied. Identify any later corrections.",
+    "check": "Verify eligibility, current edition and disclosure authority."
+  },
+  "LHD028": {
+    "kind": "letter",
+    "text": "Please confirm whether a landlord certificate has been issued for {unit} under {building_reference}. Supply the dated certificate, supporting material and delivery record or explain its current status.",
+    "check": "Check applicable jurisdiction, request history and response timing."
+  },
+  "LHD029": {
+    "kind": "review",
+    "text": "Reconcile the defect in {technical_report} with {funding_proposal}. Separate the parties responsible for works, stated funding, exclusions and potential residual costs. Identify disputed charges and gaps.",
+    "check": "Obtain specialist liability advice before reporting exposure."
+  },
+  "LHD030": {
+    "kind": "review",
+    "text": "Escalate the exclusion in {insurance_terms} against {risk_assessment}. Identify uninsured risks, proposed mitigation, alternative cover and the lender’s response needed before progression.",
+    "check": "Obtain broker confirmation and current policy evidence."
+  },
+  "LHD031": {
+    "kind": "letter",
+    "text": "Please confirm your objectives for extending {lease_reference}, including preferred terms, budget and timing. Send copies of previous offers, valuations and notices relating to {property}.",
+    "check": "Review eligibility, procedural routes and deadlines independently."
+  },
+  "LHD032": {
+    "kind": "letter",
+    "text": "Please confirm your availability and fee for valuing {leasehold_interest} on {valuation_basis}. Identify the documents needed, inspection arrangements, assumptions and timing for your report.",
+    "check": "Confirm valuation date and scope before instruction."
+  },
+  "LHD033": {
+    "kind": "letter",
+    "text": "Please indicate whether you are interested in exploring collective acquisition of {building} in relation to {unit}. Please identify your interest and any existing participation arrangements for further discussion.",
+    "check": "Check qualifying interests and authority before any commitment."
+  },
+  "LHD034": {
+    "kind": "review",
+    "text": "Compare the premises in {building_plan} with {unit_schedule}. Identify participating interests, excluded areas, management functions, contracts and disputed boundaries requiring investigation.",
+    "check": "Obtain specialist eligibility and procedure review."
+  },
+  "LHD035": {
+    "kind": "review",
+    "text": "Allocate the demands in {charge_schedule} around {completion_date}. Show the period, paid status, allocation convention, seller and buyer shares, residual estimate and any proposed retention.",
+    "check": "Check contractual treatment of reserves and later balancing charges."
+  },
+  "SPC001": {
+    "kind": "review",
+    "text": "Freeze the catalogue and addenda for {lot_reference} at {review_time}. Identify missing documents, unusual liabilities, occupation, funding constraints and conditions affecting any bid.",
+    "check": "Recheck live revisions and actual exchange status."
+  },
+  "SPC002": {
+    "kind": "review",
+    "text": "Compare {special_conditions} with {auction_terms}. Identify overridden provisions, additional payments, deposit timing, completion mechanics and consequences of delay. Reconcile the total cash requirement.",
+    "check": "Check each cost basis against the latest addendum."
+  },
+  "SPC003": {
+    "kind": "review",
+    "text": "Match the plot in {warranty_certificate} to {developer_plan}. Check cover commencement, provider, beneficiary, exclusions, outstanding inspections and lender acceptance.",
+    "check": "Verify final cover independently of initial registration."
+  },
+  "SPC004": {
+    "kind": "review",
+    "text": "Compare {plot_revision} with {transfer_plan}. Trace reservations, services, road adoption, completion triggers, longstop, planning conditions and outstanding defects for the specific phase.",
+    "check": "Recheck revised layouts and warranty references."
+  },
+  "SPC005": {
+    "kind": "review",
+    "text": "Reconcile the current share in {provider_statement} with {proposed_acquisition}. Record the valuation basis, consideration, retained interest, revised rent and registration requirements.",
+    "check": "Confirm provider consent and treatment of adjustments."
+  },
+  "SPC006": {
+    "kind": "review",
+    "text": "Match the deceased’s interest in {title_record} with {grant_reference}. Identify each representative, limits on authority, power reserved, later grants and required signatories.",
+    "check": "Verify the operative grant and title history."
+  },
+  "SPC007": {
+    "kind": "review",
+    "text": "Review the proposed appointment under {trust_instrument} against {existing_trustees}. Identify appointing powers, eligibility, consent, vesting requirements and changes to registered ownership.",
+    "check": "Obtain specialist review of receipt and authority arrangements."
+  },
+  "SPC008": {
+    "kind": "review",
+    "text": "Compare the disposition in {court_order} with {lender_position}. Record beneficial adjustments, payment dependencies, borrower release, execution timing and outstanding consent.",
+    "check": "Keep transfer obligations distinct from mortgage release."
+  },
+  "SPC009": {
+    "kind": "letter",
+    "text": "Please arrange a private meeting with an independent adviser to discuss {proposed_product} and its effect on {property}. Ask about repayment triggers, occupancy conditions and alternatives before deciding.",
+    "check": "Check independence, capacity and any undue pressure."
+  },
+  "SPC010": {
+    "kind": "review",
+    "text": "Trace {disposal_restriction} to {original_purchase}. Review repayment information, consent, exemptions and any required offer process. Identify the authority responsible for confirming compliance.",
+    "check": "Verify dates and applicable terms before calculating liability."
+  },
+  "SPC011": {
+    "kind": "review",
+    "text": "Compare {occupation_history} with {land_agreement}. Record actual agricultural use, possession, payments, succession claims and areas occupied by others. Identify inconsistent commencement evidence.",
+    "check": "Refer classification and termination questions to a specialist."
+  },
+  "SPC012": {
+    "kind": "review",
+    "text": "Trace each obligation in {planning_agreement} to {development_phase}. Record affected land, trigger, responsible party, outstanding contribution, indexation basis and release evidence.",
+    "check": "Check variations and continuing liability after disposal."
+  },
+  "SPC013": {
+    "kind": "letter",
+    "text": "Please supply the executed infrastructure agreement for {scheme_reference} affecting {site}. Confirm works completed, outstanding conditions, bond status and the position on adoption or release.",
+    "check": "Verify the precise works and responsible authority."
+  },
+  "SPC014": {
+    "kind": "review",
+    "text": "Map the trigger in {overage_clause} to {proposed_event}. Record the valuation mechanism, exclusions, notification sequence, dispute process and security release. Assign each diary action to an owner.",
+    "check": "Verify actual event dates and contractual calculation rules."
+  },
+  "SPC015": {
+    "kind": "review",
+    "text": "Refer {proposed_design} and {neighbouring_openings} for specialist assessment. Identify affected owners, survey data, planning history and prior contact. Record potential design responses and timing constraints.",
+    "check": "Check insurance and dispute implications before approach."
+  },
+  "SPC016": {
+    "kind": "review",
+    "text": "Compare {unit_plan} with {community_statement}. Identify shared facilities, use restrictions, contributions, association governance and outstanding liabilities. Check the current edition and lender instructions.",
+    "check": "Verify the registered unit and association records."
+  },
+  "SPC017": {
+    "kind": "review",
+    "text": "Build a chronological chain from {root_instrument} to {current_owner}. Identify each disposition, parcel change, missing endorsement, charge, discharge and custody location.",
+    "check": "Refer gaps in title and review the first registration plan."
+  },
+  "SPC018": {
+    "kind": "review",
+    "text": "Record when {missing_instrument} was last seen and by whom. Compare {custody_history} with searches, copies and witness accounts. Identify competing claims and missing corroboration.",
+    "check": "Obtain specialist advice on evidence and registration risk."
+  },
+  "SPC019": {
+    "kind": "review",
+    "text": "Compare the selling capacity asserted in {sale_contract} against {security_instrument}. Review authority, title guarantee, occupiers, excluded replies and prior or subsequent charges.",
+    "check": "Verify sale power, release arrangements and residual interests."
+  },
+  "SPC020": {
+    "kind": "review",
+    "text": "Plot {transferred_land} against {retained_land}. For each access, service, support and maintenance arrangement identify the beneficiary, burden, cost allocation and plan reference.",
+    "check": "Check rights in both directions and lender consent."
+  },
+  "SPC021": {
+    "kind": "letter",
+    "text": "Please supply current registration particulars for {overseas_entity} and evidence of authority for {transaction}. Identify the signatories and any recent changes affecting ownership or registration status.",
+    "check": "Check current filing and title restrictions independently."
+  },
+  "SPC022": {
+    "kind": "review",
+    "text": "Compare apparatus shown on {site_survey} with the rights in {operator_agreement}. Identify equipment outside the agreed area, access demands, payments and proposed relocation.",
+    "check": "Refer operator rights and removal procedure for specialist advice."
+  },
+  "SPC023": {
+    "kind": "review",
+    "text": "Reconcile {property_schedule} against {business_sale_terms}. Identify premises, excluded assets, occupation arrangements, transfer consents, concurrent completion steps and dependencies on third parties.",
+    "check": "Assign property and business responsibilities separately."
+  },
+  "SPC024": {
+    "kind": "letter",
+    "text": "Please provide updated redemption requirements for {assistance_reference} based on {proposed_completion}. Confirm valuation requirements, figure validity, payment procedure and how the restriction will be addressed.",
+    "check": "Verify the current provider, figure and release evidence."
+  },
+  "SPC025": {
+    "kind": "review",
+    "text": "Prepare a chronology of {dispute} against {key_documents}. Identify the relief sought, urgency, preservation needs, counterparty position and transaction milestones potentially affected.",
+    "check": "Obtain separate litigation advice on deadlines and protective action."
+  }
+}
