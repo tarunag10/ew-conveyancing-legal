@@ -2,15 +2,15 @@
 
 This opt-in API does not alter the existing extractor or pack inventory. Install `pip install -e '.[structured-pdf]'` and call `parse_pdf` from `conveyancing_skill.pdfplumber_adapter`. `parse_pdf(path, borderless_tables=True).to_dict()` enables experimental text-alignment table candidates. The default remains off. The structured document schema is in `structured_document.py`. Keep output in approved private matter storage.
 
-The adapter captures and hashes a checked local PDF snapshot, runs no OCR, makes no network requests, and rejects encrypted PDFs. All pages require visual inspection. It flags image-containing pages, including mixed text-and-image pages, and pages with no extractable text for possible separately authorised OCR. Image flags are not a reliable scan detector: vector-drawn text or pictures, obscured text, broken encodings and misleading OCR layers can evade detection. Missing extracted text does not establish the absence of a provision.
+See [the dependency security review](DEPENDENCY_SECURITY.md) before using this feature on untrusted matter files. The adapter captures and hashes a checked local PDF snapshot, runs no OCR, makes no network requests, and rejects encrypted PDFs. All pages require visual inspection. It flags image-containing pages, including mixed text-and-image pages, and pages with no extractable text for possible separately authorised OCR. Image flags are not a reliable scan detector: vector-drawn text or pictures, obscured text, broken encodings and misleading OCR layers can evade detection. Missing extracted text does not establish the absence of a provision.
 
-Text elements are words ordered approximately by page geometry, not a reliable column-aware reading sequence. Heading entries are uppercase candidates; table and heading entries overlap words. Table entries are estimates. Ruled tables use default pdfplumber detection. Experimental borderless candidates use text alignment and can produce false tables, spurious blank rows, missed cells and truncated values. The adapter extends the last cell across words cut by its right edge where detectable, but this does not guarantee complete or correctly aligned data. Cell boxes are estimates. Never treat candidate order or a table as a verified reconstruction.
+Text elements are words ordered approximately by page geometry, not a reliable column-aware reading sequence. Heading entries are uppercase candidates; table and heading entries overlap words. Table entries are estimates. Ruled tables use intersecting lines and local grid heuristics. Experimental borderless candidates use text alignment and can produce false tables, spurious blank rows, missed cells and truncated values. The adapter extends the last cell across words cut by its right edge where detectable, but this does not guarantee complete or correctly aligned data. Cell boxes are estimates. Never treat candidate order or a table as a verified reconstruction.
 
-Coordinates are pdfplumber's top-origin PDF-point page coordinates. Crop-box discrepancies and rotation are explicitly flagged. Check them against the original, and check forms, annotations, headers, plans, signatures, hidden content and text boxes separately. Provider output is unverified evidence, not legal advice or proof of legal effect.
+Coordinates are top-origin PDF-point page coordinates. Crop-box discrepancies and rotation are explicitly flagged. Check them against the original, and check forms, annotations, headers, plans, signatures, hidden content and text boxes separately. Provider output is unverified evidence, not legal advice or proof of legal effect.
 
 ## Validation
 
-Run `REQUIRE_STRUCTURED_PDF=1 PYTHONPATH=src python -m unittest discover -s tests -p test_structured_document.py -v` with `pdfplumber`, `pypdf`, `reportlab` and Pillow installed. The synthetic tests exercise multi-column ordering warnings, ruled and borderless tables, a 90-degree page checked against rendered pixels, crop-box discrepancy, mixed selectable text and scanned imagery, image-only and blank pages, hashing and encrypted-file refusal. The test examples are deliberately small and cannot establish performance or accuracy on real legal packs. Other rotations, different crop offsets, merged cells, complex borderless tables, plans and inaccurate OCR layers remain unvalidated. No claim is made that resource use has been measured on an M1 Mac.
+Run `REQUIRE_STRUCTURED_PDF=1 PYTHONPATH=src python -m unittest discover -s tests -p test_structured_document.py -v` with `pdfminer.six`, `pypdf` and `pypdfium2` installed. The synthetic tests exercise multi-column ordering warnings, ruled and borderless tables, a 90-degree page checked against rendered pixels, crop-box discrepancy, mixed selectable text and scanned imagery, image-only and blank pages, hashing and encrypted-file refusal. The test examples are deliberately small and cannot establish performance or accuracy on real legal packs. Other rotations, different crop offsets, merged cells, complex borderless tables, plans and inaccurate OCR layers remain unvalidated. No claim is made that resource use has been measured on an M1 Mac.
 
 ## Resource limits and stable source snapshots
 
@@ -19,7 +19,7 @@ The structured parser now refuses the entire document rather than returning part
 | Control | Limit / behaviour |
 | --- | --- |
 | Source file | 40,000,000 bytes; local regular PDF only |
-| Pages | 250 actual pages, counted before creating pdfplumber page layouts; the PDF's declared page count is not trusted |
+| Pages | 250 actual pages, counted before creating page layouts; the PDF's declared page count is not trusted |
 | Extracted characters | 2,000,000 by default and as the maximum; callers can lower `max_chars` to a positive integer. Each word, heading and non-null table cell counts separately, even if duplicate text. Fixed metadata and warnings are not extracted text. |
 | Per-page glyphs | 30,000 rendering calls; decoded non-whitespace characters are additionally checked against the remaining text budget during rendering, before word grouping |
 | Per-page graphics | 4,000 path segments, image and figure events (conservative accounting) |
@@ -36,11 +36,11 @@ The wall-clock timeout limits parser work even where a PDF has unusual compresse
 
 ## CI and regression checks
 
-The parser uses pdfplumber layout and table extension points and requires pdfplumber 0.11.9 or newer in the 0.11 series. Standard CI on Python 3.10/3.11/3.12 and release testing install the structured-PDF extra and test-only ReportLab. `REQUIRE_STRUCTURED_PDF=1` makes missing test imports fail rather than skip the suite. The wheel job checks a base install without extras and then runs the structured suite against the installed wheel with extras. Minimal installs continue to support the rest of the toolkit and return a controlled optional-dependency error if structured parsing is requested.
+The parser uses pdfminer.six and local table geometry. Standard CI on Python 3.10/3.11/3.12 and release testing install the structured-PDF extra and the PDFium test renderer. `REQUIRE_STRUCTURED_PDF=1` makes missing test imports fail rather than skip the suite. The wheel job checks a base install without extras and then runs the structured suite against the installed wheel with extras. Minimal installs continue to support the rest of the toolkit and return a controlled optional-dependency error if structured parsing is requested.
 
 Run:
 ```sh
-python -m pip install -e '.[documents,ocr,structured-pdf]' reportlab
+python -m pip install -e '.[documents,ocr,structured-pdf,dev]'
 REQUIRE_STRUCTURED_PDF=1 PYTHONPATH=src python -m unittest discover -s tests -p test_structured_document.py -v
 ```
 

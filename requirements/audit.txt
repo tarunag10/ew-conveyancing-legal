@@ -1,0 +1,5 @@
+# Install in an isolated Python 3.11+ audit environment, not a Python 3.10 target.
+# FileLock release floors cover all the fixes reported in the 23 Dec 2026 CI run.
+pip-audit>=2.10.1
+filelock>=4.3.0
+setuptools>=84.1.0
