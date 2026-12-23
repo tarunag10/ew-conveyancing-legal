@@ -38,6 +38,7 @@ dev = [
 ]
 
 [project.scripts]
+conveyancing-workspace = "conveyancing_skill.workspace:main"
 conveyancing = "conveyancing_skill.cli:main"
 conveyancing-gift-deeds = "conveyancing_skill.gift_deeds:main"
 conveyancing-workbench = "conveyancing_skill.workbench:main"

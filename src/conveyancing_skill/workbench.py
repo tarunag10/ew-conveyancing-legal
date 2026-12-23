@@ -119,6 +119,15 @@ def build_parser():
         q.add_argument('input')
     for key in ('review','enquiries','deadlines','accounting','security-map','form-preflight'):
         q=sub.add_parser(key);q.add_argument('matter');q.add_argument('--output')
+    q = sub.add_parser('precedent', help='Prepare a private evidence-linked working text')
+    q.add_argument('matter')
+    q.add_argument('code')
+    q.add_argument('--answers', required=True)
+    export = q.add_mutually_exclusive_group()
+    export.add_argument('--output')
+    export.add_argument('--word-bundle', help='New private directory for Word and a separate evidence log')
+    q = sub.add_parser('library', help='List original precedent texts and intake requirements')
+    q.add_argument('--code')
     q = sub.add_parser('record-check', help='Append an evidence-bound scenario or correction')
     q.add_argument('matter')
     q.add_argument('--input', required=True)
@@ -194,6 +203,24 @@ def main(argv=None):
         elif action=='update-data':
             m=read_matter(args.matter);expected=digest(m);patch=read_json(args.patch)
             result=write_matter(args.matter,merge_manual(m,patch),'manual_data_patch',{'fields':sorted(patch)},expected_revision=expected)
+        elif action == 'library':
+            from .precedents import library
+            if args.code and args.code not in library():
+                raise MatterError('Unknown precedent')
+            result = library()[args.code] if args.code else library()
+        elif action == 'precedent':
+            from .precedents import prepare
+            prepared = prepare(read_matter(args.matter), args.code, read_json(args.answers))
+            if args.word_bundle:
+                from .form_outputs import publish
+                from .precedents import word_review
+                from hashlib import sha256
+                document = word_review(prepared)
+                prepared['word_sha256'] = sha256(document).hexdigest()
+                publish(args.word_bundle, prepared, document)
+                result = {'status': 'private_review', 'written': args.word_bundle}
+            else:
+                result = save_output(prepared, args.output)
         elif action == 'scenario':
             from .case_checks import assess
             result = save_output(assess(args.code, read_json(args.input), args.jurisdiction), args.output)
