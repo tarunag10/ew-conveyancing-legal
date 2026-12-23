@@ -1,0 +1,356 @@
+{
+  "RP01": {
+    "clean": {
+      "register_transfer_id": "TR-01",
+      "operative_transfer_id": "TR-01",
+      "register_plan_id": "PLAN-1",
+      "transfer_plan_id": "PLAN-1"
+    },
+    "adverse": {
+      "register_transfer_id": "TR-01",
+      "operative_transfer_id": null,
+      "register_plan_id": "PLAN-1",
+      "transfer_plan_id": "PLAN-1"
+    }
+  },
+  "RP02": {
+    "clean": {
+      "charge_id": "CH1",
+      "release_charge_id": "CH1",
+      "charged_title": "FICT-A",
+      "release_title": "FICT-A",
+      "release_kind": "ds1"
+    },
+    "adverse": {
+      "charge_id": "CH1",
+      "release_charge_id": "CH1",
+      "charged_title": "FICT-A",
+      "release_title": "FICT-A",
+      "release_kind": "marked_paid"
+    }
+  },
+  "RP03": {
+    "clean": {
+      "first_ownership": "tenants_in_common",
+      "second_ownership": "tenants_in_common",
+      "first_bps": 4000,
+      "second_bps": 6000
+    },
+    "adverse": {
+      "first_ownership": "tenants_in_common",
+      "second_ownership": "joint_tenants",
+      "first_bps": 4000,
+      "second_bps": 6000
+    }
+  },
+  "RP04": {
+    "clean": {
+      "cashback_pence": 80000,
+      "disclosed_cashback_pence": 80000,
+      "offer_lender_id": "L1",
+      "notified_lender_id": "L1"
+    },
+    "adverse": {
+      "cashback_pence": 80000,
+      "disclosed_cashback_pence": 0,
+      "offer_lender_id": "L1",
+      "notified_lender_id": "L1"
+    }
+  },
+  "RP05": {
+    "clean": {
+      "sale_date": "2027-01-15",
+      "chain_date": "2027-01-15",
+      "authorised_date": "2027-01-15"
+    },
+    "adverse": {
+      "sale_date": "2027-01-15",
+      "chain_date": "2027-01-16",
+      "authorised_date": "2027-01-15"
+    }
+  },
+  "RP06": {
+    "clean": {
+      "developer_plot_id": "P2",
+      "warranty_plot_id": "P2",
+      "developer_revision": "REV3",
+      "contract_revision": "REV3",
+      "planning_phase": "PH-1",
+      "development_phase": "PH-1",
+      "planning_conditions": "discharged",
+      "target_date": "2027-01-15",
+      "longstop_date": "2027-02-01"
+    },
+    "adverse": {
+      "developer_plot_id": "P2",
+      "warranty_plot_id": "P3",
+      "developer_revision": "REV3",
+      "contract_revision": "REV3",
+      "planning_phase": "PH-1",
+      "development_phase": "PH-1",
+      "planning_conditions": "discharged",
+      "target_date": "2027-01-15",
+      "longstop_date": "2027-02-01"
+    }
+  },
+  "RP07": {
+    "clean": {
+      "road_phase": "PH-2",
+      "adoption_phase": "PH-2",
+      "road_works": "complete",
+      "road_record": "adoption_record"
+    },
+    "adverse": {
+      "road_phase": "PH-2",
+      "adoption_phase": "PH-2",
+      "road_works": "unfinished",
+      "road_record": "adoption_record"
+    }
+  },
+  "RP08": {
+    "clean": {
+      "purchase_bps": 2500,
+      "provider_bps": 2500,
+      "existing_bps": 5000,
+      "retained_bps": 2500,
+      "valuation_pence": 40000000,
+      "share_price_pence": 10000000
+    },
+    "adverse": {
+      "purchase_bps": 2500,
+      "provider_bps": null,
+      "existing_bps": 5000,
+      "retained_bps": 2500,
+      "valuation_pence": 40000000,
+      "share_price_pence": 10000000
+    }
+  },
+  "RP09": {
+    "clean": {
+      "nomination_start_date": "2026-12-01",
+      "nomination_end_date": "2027-01-01",
+      "lease_provider_id": "HA1",
+      "resale_provider_id": "HA1",
+      "provider_response": "nomination_approved"
+    },
+    "adverse": {
+      "nomination_start_date": "2026-12-01",
+      "nomination_end_date": null,
+      "lease_provider_id": "HA1",
+      "resale_provider_id": "HA1",
+      "provider_response": "nomination_approved"
+    }
+  },
+  "RP10": {
+    "clean": {
+      "restriction_ref": "R-A",
+      "consent_ref": "R-A",
+      "discount_pence": 2500000,
+      "discount_statement_pence": 2500000
+    },
+    "adverse": {
+      "restriction_ref": "R-A",
+      "consent_ref": null,
+      "discount_pence": 2500000,
+      "discount_statement_pence": 2500000
+    }
+  },
+  "RP11": {
+    "clean": {
+      "cash_pence": 1500000,
+      "assumed_debt_pence": 1500000,
+      "reported_consideration_pence": 3000000
+    },
+    "adverse": {
+      "cash_pence": 0,
+      "assumed_debt_pence": 1500000,
+      "reported_consideration_pence": 1500000
+    }
+  },
+  "RP12": {
+    "clean": {
+      "order_party_id": "P1",
+      "released_party_id": "P1",
+      "order_title": "FICT-A",
+      "mortgage_release_title": "FICT-A"
+    },
+    "adverse": {
+      "order_party_id": "P1",
+      "released_party_id": "P2",
+      "order_title": "FICT-A",
+      "mortgage_release_title": "FICT-A"
+    }
+  },
+  "RP13": {
+    "clean": {
+      "borrower_id": "P2",
+      "proprietor_id": "P2",
+      "remortgage_title": "FICT-A",
+      "security_title": "FICT-A"
+    },
+    "adverse": {
+      "borrower_id": "P1",
+      "proprietor_id": "P2",
+      "remortgage_title": "FICT-A",
+      "security_title": "FICT-A"
+    }
+  },
+  "RP14": {
+    "clean": {
+      "sublet_unit_id": "UNIT-A",
+      "permission_unit_id": "UNIT-A",
+      "sublet_terms": "written_consent"
+    },
+    "adverse": {
+      "sublet_unit_id": "UNIT-A",
+      "permission_unit_id": "UNIT-A",
+      "sublet_terms": "prohibited"
+    }
+  },
+  "RP15": {
+    "clean": {
+      "title_guarantee": "full",
+      "sale_authority_title": "FICT-A",
+      "possession_title": "FICT-A"
+    },
+    "adverse": {
+      "title_guarantee": "limited",
+      "sale_authority_title": "FICT-A",
+      "possession_title": "FICT-A"
+    }
+  },
+  "RP16": {
+    "clean": {
+      "gift_pence": 2500000,
+      "donor_transfer_pence": 2500000,
+      "repayment_terms": "no_repayment",
+      "donor_interest": "none"
+    },
+    "adverse": {
+      "gift_pence": 2500000,
+      "donor_transfer_pence": 2500000,
+      "repayment_terms": "repayable_on_sale",
+      "donor_interest": "none"
+    }
+  },
+  "RP17": {
+    "clean": {
+      "buyer_workspace_id": "WORK-A",
+      "lender_workspace_id": "WORK-B",
+      "buyer_team_id": "TEAM-A",
+      "lender_team_id": "TEAM-B"
+    },
+    "adverse": {
+      "buyer_workspace_id": "WORK-A",
+      "lender_workspace_id": "WORK-A",
+      "buyer_team_id": "TEAM-A",
+      "lender_team_id": "TEAM-A"
+    }
+  },
+  "RP18": {
+    "clean": {
+      "occupier_id": "ADULT1",
+      "offer_occupier_id": "ADULT1",
+      "occupancy_address_id": "ADDRESS1",
+      "offer_address_id": "ADDRESS1"
+    },
+    "adverse": {
+      "occupier_id": "ADULT1",
+      "offer_occupier_id": null,
+      "occupancy_address_id": "ADDRESS1",
+      "offer_address_id": "ADDRESS1"
+    }
+  },
+  "RP19": {
+    "clean": {
+      "fence_line_id": "LINE-A",
+      "plan_line_id": "LINE-A",
+      "survey_line_id": "LINE-A"
+    },
+    "adverse": {
+      "fence_line_id": "LINE-B",
+      "plan_line_id": "LINE-A",
+      "survey_line_id": "LINE-A"
+    }
+  },
+  "RP20": {
+    "clean": {
+      "cover_start_date": "2027-01-01",
+      "risk_date": "2027-01-15",
+      "cover_end_date": "2027-12-31"
+    },
+    "adverse": {
+      "cover_start_date": "2027-01-01",
+      "risk_date": null,
+      "cover_end_date": "2027-12-31"
+    }
+  },
+  "RP21": {
+    "clean": {
+      "previous_grantee_id": "OWNER1",
+      "next_grantor_id": "OWNER1",
+      "previous_deed_date": "1997-01-01",
+      "next_deed_date": "2008-12-11"
+    },
+    "adverse": {
+      "previous_grantee_id": "OWNER1",
+      "next_grantor_id": "OWNER2",
+      "previous_deed_date": "1997-01-01",
+      "next_deed_date": "2008-12-11"
+    }
+  },
+  "RP22": {
+    "clean": {
+      "deed_extent_id": "EXT1",
+      "application_extent_id": "EXT1",
+      "survey_extent_id": "EXT1"
+    },
+    "adverse": {
+      "deed_extent_id": "EXT1",
+      "application_extent_id": "EXT2",
+      "survey_extent_id": "EXT1"
+    }
+  },
+  "RP23": {
+    "clean": {
+      "capacity_record": "no_concern_recorded",
+      "adviser_id": "TEAM-A",
+      "provider_adviser_id": "TEAM-B"
+    },
+    "adverse": {
+      "capacity_record": "concern_raised",
+      "adviser_id": "TEAM-A",
+      "provider_adviser_id": "TEAM-B"
+    }
+  },
+  "RP24": {
+    "clean": {
+      "estimate_date": "2027-01-01",
+      "completion_date": "2027-01-15",
+      "expires_date": "2027-01-31",
+      "assistance_ref": "HTB1",
+      "estimate_ref": "HTB1"
+    },
+    "adverse": {
+      "estimate_date": "2027-01-01",
+      "completion_date": "2027-01-15",
+      "expires_date": "2027-01-14",
+      "assistance_ref": "HTB1",
+      "estimate_ref": "HTB1"
+    }
+  },
+  "RP25": {
+    "clean": {
+      "community_id": "COM1",
+      "statement_community_id": "COM1",
+      "current_edition": "ED3",
+      "statement_edition": "ED3"
+    },
+    "adverse": {
+      "community_id": "COM1",
+      "statement_community_id": null,
+      "current_edition": "ED3",
+      "statement_edition": null
+    }
+  }
+}

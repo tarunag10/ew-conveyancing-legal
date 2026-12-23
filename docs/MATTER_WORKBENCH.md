@@ -225,3 +225,7 @@ The supplied date evaluates the diary against the current matter. It does not re
 Run the fictional ten-step purchase and CLI tests from the checkout with
 `PYTHONPATH=src python3.12 -m unittest discover -s tests -p test_matter_eval_vectors.py -v`.
 The example uses structured observations and a further fictional offer confirming the revised advance. It exercises adverse outcomes including a wrong lender on one title and missing closure evidence.
+
+## Residential review
+
+See [the residential workflow and examples](RESIDENTIAL_WORKBENCH.md) for buyer, seller and separate lender work, revision-bound observations, RP01–RP25 checks and role-specific working drafts.

@@ -123,6 +123,12 @@ def validate_matter(m: dict) -> list[str]:
                     or any(not isinstance(key, str) or key not in known for key in ids)
                     or len(set(ids)) != len(ids)):
                 errors.append('Financial source IDs must be unique registered documents')
+    if 'residential' in m and not errors:
+        from .residential import validate
+        try:
+            validate(m)
+        except ValueError as exc:
+            errors.append(str(exc))
     if 'transaction' in m and not errors:
         from .transaction import validate_log
         try:

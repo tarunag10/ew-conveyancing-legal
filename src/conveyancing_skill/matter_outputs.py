@@ -219,7 +219,7 @@ def _observed(m:dict,field:str)->str:
 
 def draft(matter:dict,report:dict,kind:str)->dict:
     if kind not in DRAFTS:raise MatterError('Unknown draft kind; available: '+', '.join(sorted(DRAFTS)))
-    visible = [x for x in report['issues'] if not x['id'].startswith('ENQUIRY-')]
+    visible = [x for x in report['issues'] if not x['id'].startswith(('ENQUIRY-', 'RES-'))]
     data={
         'reference':matter['matter_id'],
         'property':_observed(matter,'property_address'),

@@ -40,7 +40,15 @@ def check_date(value):
 
 def scope(m, row):
     keys = SCOPE.get(row['stage'], ())
-    return digest({key: m.get(key) for key in keys})
+    inputs = {key: m.get(key) for key in keys}
+    if 'residential' in m:
+        from .residential import ROUTES, SOURCES
+        stage = row['stage']
+        relevant = {key for spec in ROUTES.values() if spec['stage'] == stage for key in spec['required']}
+        relevant.update('core_' + key for key, spec in SOURCES.items() if spec[0] == stage)
+        inputs['residential'] = [(b['id'], k, v) for b in m['residential']
+                                 for k, v in sorted(b['observations'].items()) if k in relevant]
+    return digest(inputs)
 
 
 def validate_log(m):
@@ -143,6 +151,9 @@ def route(key):
 def transaction(m, profile, as_of, directory=None):
     check_date(as_of)
     plan = workflow(profile)
+    if 'residential' in m:
+        from .residential import check_profile
+        check_profile(m, profile)
     log = m.get('transaction', {'profile': profile, 'records': []})
     require(log['profile'] == profile, 'Transaction profile mismatch')
     validate_log(dict(m, transaction=log))
@@ -247,13 +258,18 @@ def transaction(m, profile, as_of, directory=None):
             flag(key, 'Outstanding evidence: ' + task['title'], task['title'], [])
             actions[key].update(deadline=task['deadline'], owner=task['owner'])
     post['outstanding'] = sum('POST-' + t['id'] in actions for t in post['tasks'])
+    targets = {}
+    if 'residential' in m:
+        from .residential import project
+        result['residential'] = project(m)
+        targets = {f['id']: f['stage'] for f in result['residential']['findings']}
     for item in result['issues']:
         key = item['id']
-        ids = stages[route(key)]['issue_ids']
+        ids = stages[targets.get(key, route(key))]['issue_ids']
         if key not in ids:
             ids.append(key)
     for key, action in actions.items():
-        target = route(key)
+        target = targets.get(key, route(key))
         stages[target]['action_ids'].append(key)
         action['past_due'] = bool(action['deadline'] and action['deadline'] < as_of)
     for key, stage in stages.items():
@@ -321,5 +337,7 @@ summary{cursor:pointer;font-weight:bold}a:focus,summary:focus{outline:4px solid}
     for key in ('register_comparison', 'financial_reconciliation', 'deadlines', 'requirements', 'enquiries',
                 'security', 'post_completion', 'issues', 'authority_sources', 'limitations'):
         parts.append(details(key.replace('_', ' ').capitalize(), report[key]))
+    if 'residential' in report:
+        parts.append(details('Residential evidence and checks', report['residential']))
     parts.append('</main></html>')
     return '\n'.join(parts)
