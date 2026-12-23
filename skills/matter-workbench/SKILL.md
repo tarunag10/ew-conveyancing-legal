@@ -40,3 +40,5 @@ When the lender is InterBay Funding Ltd / InterBay Commercial, use `../../skills
 ## Reconcile replies
 
 Follow [the enquiry register](../../docs/ENQUIRY_REGISTER.md). Use enquiries to review internal candidates, import-enquiries for a matching fresh tracker, record-enquiries for evidenced events and draft --kind enquiry-follow-ups for a controlled draft. Keep the question, reply, lender record and practitioner determination separate. Never infer dispatch, satisfaction or readiness from an empty list.
+
+For an end-to-end matter review, use the transaction and record-transaction commands in [the workbench guide](../../docs/MATTER_WORKBENCH.md). Confirm the workflow profile and diary date. Distinguish reported events from evidence review, preserve title-specific issues and keep the internal report private.
