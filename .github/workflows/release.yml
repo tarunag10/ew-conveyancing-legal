@@ -75,7 +75,12 @@ jobs:
         run: python tools/check_release_docs.py
 
       - name: Install package
-        run: python -m pip install -e ".[documents,ocr,structured-pdf]" reportlab
+        run: python -m pip install -e ".[documents,ocr,structured-pdf,dev]" reportlab
+
+      - name: Audit release dependencies (fail closed)
+        run: |
+          python -m pip check
+          python -m pip_audit --skip-editable
 
       - name: Validate package and run tests
         env:
