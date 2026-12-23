@@ -1,0 +1,41 @@
+{
+  "titles": {
+    "value": [
+      "AA-1",
+      "AA-2"
+    ],
+    "document_id": "FICTIONAL-1",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "offer": {
+    "value": [
+      "AA-1",
+      "AA-2"
+    ],
+    "document_id": "FICTIONAL-2",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "security": {
+    "value": [
+      "AA-1",
+      "AA-2"
+    ],
+    "document_id": "FICTIONAL-3",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "due_pence": {
+    "value": 40000000,
+    "document_id": "FICTIONAL-4",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "available_pence": {
+    "value": 40000000,
+    "document_id": "FICTIONAL-5",
+    "revision": 1,
+    "locator": "page 1"
+  }
+}

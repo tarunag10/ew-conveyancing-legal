@@ -50,6 +50,11 @@ def scope(m, row):
         relevant.update('core_' + key for key, spec in SOURCES.items() if spec[0] == stage)
         inputs['residential'] = [(b['id'], k, v) for b in m['residential']
                                  for k, v in sorted(b['observations'].items()) if k in relevant]
+    if 'case_checks' in m:
+        from .case_checks import project as checks
+        dependencies = [(r['event_id'], r['stale']) for r in checks(m) if r['stage'] == row['stage']]
+        if dependencies:
+            inputs['case_checks'] = dependencies
     return digest(inputs)
 
 
@@ -265,6 +270,10 @@ def transaction(m, profile, as_of, directory=None):
         from .residential import project
         result['residential'] = project(m)
         targets = {f['id']: f['stage'] for f in result['residential']['findings']}
+    if 'case_checks' in m:
+        from .case_checks import project as checks
+        result['case_checks'] = checks(m)
+        targets.update({r['id']: r['stage'] for r in result['case_checks']})
     for item in result['issues']:
         key = item['id']
         ids = stages[targets.get(key, route(key))]['issue_ids']
@@ -339,6 +348,8 @@ summary{cursor:pointer;font-weight:bold}a:focus,summary:focus{outline:4px solid}
     for key in ('register_comparison', 'financial_reconciliation', 'deadlines', 'requirements', 'enquiries',
                 'security', 'post_completion', 'issues', 'authority_sources', 'limitations'):
         parts.append(details(key.replace('_', ' ').capitalize(), report[key]))
+    if 'case_checks' in report:
+        parts.append(details('Scenario evidence and checks', report['case_checks']))
     if 'residential' in report:
         parts.append(details('Residential evidence and checks', report['residential']))
     parts.append('</main></html>')

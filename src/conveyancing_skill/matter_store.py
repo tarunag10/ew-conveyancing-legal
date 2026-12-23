@@ -129,6 +129,12 @@ def validate_matter(m: dict) -> list[str]:
             validate(m)
         except ValueError as exc:
             errors.append(str(exc))
+    if 'case_checks' in m and not errors:
+        from .case_checks import project
+        try:
+            project(m)
+        except ValueError as exc:
+            errors.append(str(exc))
     if 'transaction' in m and not errors:
         from .transaction import validate_log
         try:

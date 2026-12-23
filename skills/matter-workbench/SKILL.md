@@ -44,3 +44,5 @@ Follow [the enquiry register](../../docs/ENQUIRY_REGISTER.md). Use enquiries to 
 For an end-to-end matter review, use the transaction and record-transaction commands in [the workbench guide](../../docs/MATTER_WORKBENCH.md). Confirm the workflow profile and diary date. Distinguish reported events from evidence review, preserve title-specific issues and keep the internal report private.
 
 For residential matters, see [RP01–RP25](../../docs/RESIDENTIAL_WORKBENCH.md). Use residential --intake to identify the required observations and record-residential to append evidence. Use separate files for each represented side. Only REPLY and REFERRAL are blank outward templates. Keep BUY, SEL, CMP and REG private.
+
+Use [scenario checks](../../docs/CASE_CHECKS.md) for leasehold, specialist, commercial and occupation matters. Distinguish standalone previews from recorded checks. Keep the correct subject and jurisdiction, review all relevant overlays and retain earlier events. See [forms and Word delivery](../../docs/FORM_DELIVERY.md) before proposing any template.

@@ -119,6 +119,17 @@ def build_parser():
         q.add_argument('input')
     for key in ('review','enquiries','deadlines','accounting','security-map','form-preflight'):
         q=sub.add_parser(key);q.add_argument('matter');q.add_argument('--output')
+    q = sub.add_parser('record-check', help='Append an evidence-bound scenario or correction')
+    q.add_argument('matter')
+    q.add_argument('--input', required=True)
+    q = sub.add_parser('case-checks', help='Private current checks across all subjects')
+    q.add_argument('matter')
+    q.add_argument('--output')
+    q = sub.add_parser('scenario', help='Standalone unverified structured comparison')
+    q.add_argument('code')
+    q.add_argument('--input', required=True)
+    q.add_argument('--jurisdiction', choices=('England', 'Wales'), required=True)
+    q.add_argument('--output')
     q = sub.add_parser('record-residential', help='Append one private, revision-bound residential batch')
     q.add_argument('matter')
     q.add_argument('--input', required=True)
@@ -183,6 +194,9 @@ def main(argv=None):
         elif action=='update-data':
             m=read_matter(args.matter);expected=digest(m);patch=read_json(args.patch)
             result=write_matter(args.matter,merge_manual(m,patch),'manual_data_patch',{'fields':sorted(patch)},expected_revision=expected)
+        elif action == 'scenario':
+            from .case_checks import assess
+            result = save_output(assess(args.code, read_json(args.input), args.jurisdiction), args.output)
         elif action=='compare':result=save_output(compare_text_files([args.old_document,args.new_document]),args.output)
         elif action=='lender':result=save_output(lender_lookup(args.name,lender_data()),args.output)
         elif action=='audit':
@@ -198,7 +212,18 @@ def main(argv=None):
                 if result['matter_errors'] or not result['audit'].get('valid'):result['status']='FAIL'
         else:
             m=read_matter(args.matter);lr=lender_data()
-            if action == 'record-residential':
+            if action == 'record-check':
+                from .case_checks import append as append_check
+                expected = digest(m)
+                item = read_json(args.input)
+                result = {'added': append_check(m, item)}
+                if result['added']:
+                    result['save'] = write_matter(args.matter, m, 'case_check_recorded',
+                                                  {'event_id': item['id']}, expected_revision=expected)
+            elif action == 'case-checks':
+                from .case_checks import project as checks
+                result = save_output({'matter_id': m['matter_id'], 'checks': checks(m)}, args.output)
+            elif action == 'record-residential':
                 from .residential import append
                 expected = digest(m)
                 batch = read_json(args.input)

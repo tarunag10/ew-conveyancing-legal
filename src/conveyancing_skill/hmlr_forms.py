@@ -102,8 +102,13 @@ def main():
         if args.official_tr1 and result["form"] != "TR1":
             raise ValueError("--official-tr1 requires a TR1 evidence record")
         if source:
+            if any(row.get("value") and result["fields"][key]["status"] != "draft_value"
+                   for key, row in record.get("fields", {}).items()):
+                raise ValueError("Resolve unsupported or protected inputs before generating Word")
             with TemporaryDirectory(prefix=".hmlr-form-", dir=output.parent) as scratch:
                 document = populate_word(source, result, Path(scratch))
+            if result.get("word_manual_fields"):
+                raise ValueError("Conflicting or unsupported Word fields require manual review")
         publish(output, result, document)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
         parser.exit(2, f"Form review log failed: {exc}\n")

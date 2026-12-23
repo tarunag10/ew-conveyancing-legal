@@ -766,6 +766,14 @@ def review(m:dict,lender_dir:dict|None=None)->dict:
             item = issue(finding['id'], finding['title'], 'high', finding['evidence_refs'], finding['action'])
             item['stage'] = finding['stage']
             issues.append(item)
+    if 'case_checks' in m:
+        from .case_checks import project as case_reviews
+        for row in case_reviews(m):
+            if row['findings']:
+                refs = [f"{r['document_id']} r{r['revision']} {r['locator']}" for r in row['sources'].values()]
+                item = issue(row['id'], row['name'] + '. ' + ' '.join(row['findings']), 'high', refs, row['action'])
+                item['stage'] = row['stage']
+                issues.append(item)
     from .enquiries import project
     register = project(m, issues)
     for row in register['items']:

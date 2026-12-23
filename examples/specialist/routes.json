@@ -1,0 +1,1564 @@
+{
+  "AU01": {
+    "jurisdiction": "England",
+    "clean": {
+      "catalogue_revision": "CAT1",
+      "reviewed_catalogue": "CAT1",
+      "conditions_revision": "COND1",
+      "reviewed_conditions": "COND1",
+      "addenda": [
+        "ADD1"
+      ],
+      "reviewed_addenda": [
+        "ADD1"
+      ],
+      "exchange_state": "pre_bid",
+      "reviewed_topics": [
+        "lot_and_title",
+        "auction_and_contract_trigger",
+        "condition_versions_addenda",
+        "deposit_and_holder",
+        "buyer_premium_fees",
+        "completion_period",
+        "completion_day_definition",
+        "interest_and_default",
+        "notice_to_complete",
+        "search_reimbursements_and_extra_costs",
+        "tax_and_vat",
+        "insurance_risk",
+        "title_guarantee",
+        "restrictions_and_discharge",
+        "rights_and_covenants",
+        "occupation_and_vacant_possession",
+        "warranties_and_exclusions",
+        "transfer_execution",
+        "purchaser_indemnities"
+      ]
+    },
+    "adverse": {
+      "catalogue_revision": "CAT1",
+      "reviewed_catalogue": "CAT1",
+      "conditions_revision": "COND1",
+      "reviewed_conditions": "COND1",
+      "addenda": [
+        "ADD1"
+      ],
+      "reviewed_addenda": [
+        "ADD1"
+      ],
+      "exchange_state": "pre_bid",
+      "reviewed_topics": [
+        "lot_and_title",
+        "auction_and_contract_trigger",
+        "condition_versions_addenda",
+        "deposit_and_holder",
+        "buyer_premium_fees",
+        "completion_period",
+        "completion_day_definition",
+        "interest_and_default",
+        "notice_to_complete",
+        "search_reimbursements_and_extra_costs",
+        "tax_and_vat",
+        "insurance_risk",
+        "title_guarantee",
+        "restrictions_and_discharge",
+        "rights_and_covenants",
+        "occupation_and_vacant_possession",
+        "warranties_and_exclusions",
+        "transfer_execution"
+      ]
+    }
+  },
+  "AU02": {
+    "jurisdiction": "England",
+    "clean": {
+      "exchange_state": "not_exchanged",
+      "catalogue_lot": "LOT1",
+      "contract_lot": "LOT1"
+    },
+    "adverse": {
+      "exchange_state": "exchanged",
+      "catalogue_lot": "LOT1",
+      "contract_lot": "LOT1"
+    }
+  },
+  "AU03": {
+    "jurisdiction": "England",
+    "clean": {
+      "expected_lines": {
+        "fee": 101,
+        "search": 200
+      },
+      "actual_lines": {
+        "fee": 101,
+        "search": 200
+      }
+    },
+    "adverse": {
+      "expected_lines": {
+        "fee": 101,
+        "search": 200
+      },
+      "actual_lines": {
+        "search": 200
+      }
+    }
+  },
+  "AU04": {
+    "jurisdiction": "England",
+    "clean": {
+      "receipt_date": "2027-04-10",
+      "confirmed_receipt_date": "2027-04-10",
+      "service_status": "documented",
+      "calendar_reference": "CAL1",
+      "notice_date": "2027-04-08"
+    },
+    "adverse": {
+      "receipt_date": "2027-04-10",
+      "confirmed_receipt_date": "2027-04-20",
+      "service_status": "documented",
+      "calendar_reference": "CAL1",
+      "notice_date": "2027-04-08"
+    }
+  },
+  "AU05": {
+    "jurisdiction": "England",
+    "clean": {
+      "original_date": "2027-04-10",
+      "contract_id": "PINE",
+      "agreement_contract": "PINE",
+      "agreement_kind": "written_agreement",
+      "replacement_date": "2027-04-20"
+    },
+    "adverse": {
+      "original_date": "2027-04-10",
+      "contract_id": "PINE",
+      "agreement_contract": "PINE",
+      "agreement_kind": "request",
+      "replacement_date": "2027-04-20"
+    }
+  },
+  "AU06": {
+    "jurisdiction": "England",
+    "clean": {
+      "contracts": {
+        "PINE": "2027-04-10",
+        "ELM": "2027-04-10"
+      },
+      "agreements": {
+        "PINE": "2027-04-20",
+        "ELM": "2027-04-30"
+      }
+    },
+    "adverse": {
+      "contracts": {
+        "PINE": "2027-04-10",
+        "ELM": "2027-04-10"
+      },
+      "agreements": {
+        "PINE": "2027-04-20"
+      }
+    }
+  },
+  "AU07": {
+    "jurisdiction": "England",
+    "clean": {
+      "contract_possession": "vacant",
+      "inspection_possession": "vacant",
+      "occupiers_review": "recorded"
+    },
+    "adverse": {
+      "contract_possession": "vacant",
+      "inspection_possession": "occupied",
+      "occupiers_review": "recorded"
+    }
+  },
+  "AU08": {
+    "jurisdiction": "England",
+    "clean": {
+      "contract_holder": "FIRM1",
+      "deposit_holder": "FIRM1",
+      "deposit_capacity": "stakeholder"
+    },
+    "adverse": {
+      "contract_holder": "FIRM1",
+      "deposit_holder": "FIRM1",
+      "deposit_capacity": "uncertain"
+    }
+  },
+  "AU09": {
+    "jurisdiction": "England",
+    "clean": {
+      "facility": "F1",
+      "authority_facility": "F1",
+      "funding_state": "unconditional",
+      "funds_date": "2027-04-10",
+      "completion_date": "2027-04-10"
+    },
+    "adverse": {
+      "facility": "F1",
+      "authority_facility": "F1",
+      "funding_state": "conditional",
+      "funds_date": "2027-04-10",
+      "completion_date": "2027-04-10"
+    }
+  },
+  "AU10": {
+    "jurisdiction": "England",
+    "clean": {
+      "contract_rate_bps": 450,
+      "statement_rate_bps": 450,
+      "contract_days": 5,
+      "statement_days": 5,
+      "day_basis": "business",
+      "reviewed_basis": "business"
+    },
+    "adverse": {
+      "contract_rate_bps": 450,
+      "statement_rate_bps": 550,
+      "contract_days": 5,
+      "statement_days": 5,
+      "day_basis": "business",
+      "reviewed_basis": "business"
+    }
+  },
+  "LN01": {
+    "jurisdiction": "England",
+    "clean": {
+      "facility": "F1",
+      "schedule_facility": "F1",
+      "permission_facility": "F1",
+      "titles": [
+        "A",
+        "B"
+      ],
+      "scheduled_titles": [
+        "A",
+        "B"
+      ],
+      "permission_titles": [
+        "A",
+        "B"
+      ],
+      "schedule_ref": "schedule-1",
+      "permission_ref": "permission-1",
+      "decision": "funding_review_permission"
+    },
+    "adverse": {
+      "facility": "F1",
+      "schedule_facility": "F1",
+      "permission_facility": "F1",
+      "titles": [
+        "A",
+        "B"
+      ],
+      "scheduled_titles": [
+        "A"
+      ],
+      "permission_titles": [
+        "A",
+        "B"
+      ],
+      "schedule_ref": "schedule-1",
+      "permission_ref": "permission-1",
+      "decision": "funding_review_permission"
+    }
+  },
+  "LN02": {
+    "jurisdiction": "England",
+    "clean": {
+      "completion_date": "2027-04-10",
+      "redemption_date": "2027-04-10",
+      "old_charge": "CH1",
+      "redemption_charge": "CH1",
+      "release_charge": "CH1"
+    },
+    "adverse": {
+      "completion_date": "2027-04-10",
+      "redemption_date": "2027-04-20",
+      "old_charge": "CH1",
+      "redemption_charge": "CH1",
+      "release_charge": "CH1"
+    }
+  },
+  "LN03": {
+    "jurisdiction": "England",
+    "clean": {
+      "milestone": "M3",
+      "certified_milestone": "M3",
+      "surveyor": "SUR1",
+      "certificate_issuer": "SUR1"
+    },
+    "adverse": {
+      "milestone": "M3",
+      "certified_milestone": "M2",
+      "surveyor": "SUR1",
+      "certificate_issuer": "SUR1"
+    }
+  },
+  "LN04": {
+    "jurisdiction": "England",
+    "clean": {
+      "company_number": "01234567",
+      "debenture_number": "01234567",
+      "borrower": "CO1",
+      "chargor": "CO1"
+    },
+    "adverse": {
+      "company_number": "01234567",
+      "debenture_number": "01234568",
+      "borrower": "CO1",
+      "chargor": "CO1"
+    }
+  },
+  "LN05": {
+    "jurisdiction": "England",
+    "clean": {
+      "required_rank": 2,
+      "priority_rank": 2,
+      "existing_charge": "CH1",
+      "priority_charge": "CH1"
+    },
+    "adverse": {
+      "required_rank": 2,
+      "priority_rank": 1,
+      "existing_charge": "CH1",
+      "priority_charge": "CH1"
+    }
+  },
+  "LN06": {
+    "jurisdiction": "England",
+    "clean": {
+      "offer_cap_pence": 5000000,
+      "guarantee_cap_pence": 5000000,
+      "guarantor": "G1",
+      "signer": "G1"
+    },
+    "adverse": {
+      "offer_cap_pence": 5000000,
+      "guarantee_cap_pence": 6000000,
+      "guarantor": "G1",
+      "signer": "G1"
+    }
+  },
+  "LN07": {
+    "jurisdiction": "England",
+    "clean": {
+      "appointed_firm": "F1",
+      "recipient_firm": "F1",
+      "mandate_facility": "L1",
+      "conditions_facility": "L1"
+    },
+    "adverse": {
+      "appointed_firm": "F1",
+      "recipient_firm": "F2",
+      "mandate_facility": "L1",
+      "conditions_facility": "L1"
+    }
+  },
+  "LN08": {
+    "jurisdiction": "England",
+    "clean": {
+      "lender": "Interbay",
+      "current_offer": "V2",
+      "reviewed_offer": "V2",
+      "offer_facility": "L1",
+      "review_facility": "L1"
+    },
+    "adverse": {
+      "lender": "Interbay",
+      "current_offer": "V2",
+      "reviewed_offer": "V1",
+      "offer_facility": "L1",
+      "review_facility": "L1"
+    }
+  },
+  "LN09": {
+    "jurisdiction": "England",
+    "clean": {
+      "lender": "Together",
+      "undertaking": "U1",
+      "decision_scope": "U1",
+      "decision": "written_acceptance"
+    },
+    "adverse": {
+      "lender": "Together",
+      "undertaking": "U1",
+      "decision_scope": "U1",
+      "decision": "acknowledged"
+    }
+  },
+  "LN10": {
+    "jurisdiction": "England",
+    "clean": {
+      "titles": [
+        "A",
+        "B"
+      ],
+      "waiver_titles": [
+        "A",
+        "B"
+      ],
+      "facility": "F1",
+      "waiver_facility": "F1",
+      "condition": "C1",
+      "waiver_condition": "C1"
+    },
+    "adverse": {
+      "titles": [
+        "A",
+        "B"
+      ],
+      "waiver_titles": [
+        "A"
+      ],
+      "facility": "F1",
+      "waiver_facility": "F1",
+      "condition": "C1",
+      "waiver_condition": "C1"
+    }
+  },
+  "LN11": {
+    "jurisdiction": "England",
+    "clean": {
+      "principal": "A",
+      "counterparty": "B",
+      "authority_ref": "BOARD1"
+    },
+    "adverse": {
+      "principal": "A",
+      "counterparty": "A",
+      "authority_ref": "BOARD1"
+    }
+  },
+  "LN12": {
+    "jurisdiction": "England",
+    "clean": {
+      "security": "CH1",
+      "company_register_charge": "CH1",
+      "company_number": "00111111",
+      "registered_company": "00111111",
+      "land_register_charge": "CH1"
+    },
+    "adverse": {
+      "security": "CH1",
+      "company_register_charge": "missing",
+      "company_number": "00111111",
+      "registered_company": "00111111",
+      "land_register_charge": "CH1"
+    }
+  },
+  "LN13": {
+    "jurisdiction": "England",
+    "clean": {
+      "retained_adviser": "A",
+      "independent_adviser": "B",
+      "advice_for": "G1",
+      "guarantor": "G1"
+    },
+    "adverse": {
+      "retained_adviser": "A",
+      "independent_adviser": "A",
+      "advice_for": "G1",
+      "guarantor": "G1"
+    }
+  },
+  "LN14": {
+    "jurisdiction": "England",
+    "clean": {
+      "borrower": "CO1",
+      "opinion_entity": "CO1",
+      "signers": [
+        "S1",
+        "S2"
+      ],
+      "authorised_signers": [
+        "S1",
+        "S2"
+      ],
+      "capacity_opinion": "issued"
+    },
+    "adverse": {
+      "borrower": "CO1",
+      "opinion_entity": "CO1",
+      "signers": [
+        "S1",
+        "S2"
+      ],
+      "authorised_signers": [
+        "S1"
+      ],
+      "capacity_opinion": "issued"
+    }
+  },
+  "LN15": {
+    "jurisdiction": "England",
+    "clean": {
+      "retention_pence": 1000000,
+      "released_pence": 1000000,
+      "facility": "F1",
+      "release_facility": "F1",
+      "release_status": "documented"
+    },
+    "adverse": {
+      "retention_pence": 1000000,
+      "released_pence": 0,
+      "facility": "F1",
+      "release_facility": "F1",
+      "release_status": "documented"
+    }
+  },
+  "XT01": {
+    "jurisdiction": "England",
+    "clean": {
+      "cover_title": "A",
+      "operative_estate": "B",
+      "plan_estate": "B",
+      "linked_estate": "B",
+      "linked_register": "A"
+    },
+    "adverse": {
+      "cover_title": "A",
+      "operative_estate": "B",
+      "plan_estate": "missing",
+      "linked_estate": "B",
+      "linked_register": "A"
+    }
+  },
+  "XT02": {
+    "jurisdiction": "England",
+    "clean": {
+      "possession_date": "2027-04-10",
+      "statement_date": "2027-04-10",
+      "inspection_date": "2027-04-30"
+    },
+    "adverse": {
+      "possession_date": "2027-04-10",
+      "statement_date": "2027-04-20",
+      "inspection_date": "2027-04-30"
+    }
+  },
+  "XT03": {
+    "jurisdiction": "England",
+    "clean": {
+      "title_plan": "P1",
+      "survey_plan": "P1",
+      "site_line": "P1"
+    },
+    "adverse": {
+      "title_plan": "P1",
+      "survey_plan": "P2",
+      "site_line": "P1"
+    }
+  },
+  "XT04": {
+    "jurisdiction": "England",
+    "clean": {
+      "benefited_estate": "A",
+      "dominant_estate": "A",
+      "burdened_estate": "B",
+      "servient_estate": "B"
+    },
+    "adverse": {
+      "benefited_estate": "A",
+      "dominant_estate": "unknown",
+      "burdened_estate": "B",
+      "servient_estate": "B"
+    }
+  },
+  "XT05": {
+    "jurisdiction": "England",
+    "clean": {
+      "named_issuer": "S1",
+      "certificate_signer": "S1",
+      "restriction": "R1",
+      "certificate_entry": "R1"
+    },
+    "adverse": {
+      "named_issuer": "S1",
+      "certificate_signer": "S2",
+      "restriction": "R1",
+      "certificate_entry": "R1"
+    }
+  },
+  "XT06": {
+    "jurisdiction": "England",
+    "clean": {
+      "proposed_use": "office",
+      "reviewed_use": "office",
+      "covenant_review": "no_conflict_recorded"
+    },
+    "adverse": {
+      "proposed_use": "office",
+      "reviewed_use": "office",
+      "covenant_review": "restricted"
+    }
+  },
+  "XT07": {
+    "jurisdiction": "England",
+    "clean": {
+      "secondary_copy": "DOC1",
+      "independent_copy": "DOC1",
+      "chain_end": "P1",
+      "next_grantor": "P1"
+    },
+    "adverse": {
+      "secondary_copy": "DOC1",
+      "independent_copy": "DOC2",
+      "chain_end": "P1",
+      "next_grantor": "P1"
+    }
+  },
+  "XT08": {
+    "jurisdiction": "England",
+    "clean": {
+      "works": "WORK1",
+      "award_works": "WORK1",
+      "award_plan": "P1",
+      "works_plan": "P1"
+    },
+    "adverse": {
+      "works": "WORK1",
+      "award_works": "WORK2",
+      "award_plan": "P1",
+      "works_plan": "P1"
+    }
+  },
+  "XT09": {
+    "jurisdiction": "England",
+    "clean": {
+      "claim_status": "no_claim_recorded",
+      "survey_ref": "SUR1"
+    },
+    "adverse": {
+      "claim_status": "neighbour_claim",
+      "survey_ref": "SUR1"
+    }
+  },
+  "XT10": {
+    "jurisdiction": "England",
+    "clean": {
+      "operator": "OP1",
+      "agreement_operator": "OP1",
+      "site": "S1",
+      "rights_site": "S1"
+    },
+    "adverse": {
+      "operator": "OP1",
+      "agreement_operator": "unknown",
+      "site": "S1",
+      "rights_site": "S1"
+    }
+  },
+  "PS01": {
+    "jurisdiction": "England",
+    "clean": {
+      "grant_executors": [
+        "P1",
+        "P2"
+      ],
+      "signers": [
+        "P1",
+        "P2"
+      ],
+      "grant_deceased": "D1",
+      "registered_owner": "D1"
+    },
+    "adverse": {
+      "grant_executors": [
+        "P1",
+        "P2"
+      ],
+      "signers": [
+        "P1"
+      ],
+      "grant_deceased": "D1",
+      "registered_owner": "D1"
+    }
+  },
+  "PS02": {
+    "jurisdiction": "England",
+    "clean": {
+      "extent": "part",
+      "instrument_extent": "part",
+      "plan": "P1",
+      "assent_plan": "P1"
+    },
+    "adverse": {
+      "extent": "part",
+      "instrument_extent": "whole",
+      "plan": "P1",
+      "assent_plan": "P1"
+    }
+  },
+  "PS03": {
+    "jurisdiction": "England",
+    "clean": {
+      "current_trustees": [
+        "S1",
+        "S2"
+      ],
+      "signers": [
+        "S1",
+        "S2"
+      ],
+      "appointment_chain": "reviewed"
+    },
+    "adverse": {
+      "current_trustees": [
+        "S1",
+        "S2"
+      ],
+      "signers": [
+        "S1",
+        "S3"
+      ],
+      "appointment_chain": "reviewed"
+    }
+  },
+  "PS04": {
+    "jurisdiction": "England",
+    "clean": {
+      "instrument_attorneys": [
+        "A"
+      ],
+      "signers": [
+        "A"
+      ],
+      "required_power": "sell",
+      "instrument_power": "sell"
+    },
+    "adverse": {
+      "instrument_attorneys": [
+        "A"
+      ],
+      "signers": [
+        "A"
+      ],
+      "required_power": "sell",
+      "instrument_power": "manage"
+    }
+  },
+  "PS05": {
+    "jurisdiction": "England",
+    "clean": {
+      "occupiers": [
+        "A"
+      ],
+      "tenancy_parties": [
+        "A"
+      ],
+      "access_route": "LANE1",
+      "deed_route": "LANE1"
+    },
+    "adverse": {
+      "occupiers": [
+        "A"
+      ],
+      "tenancy_parties": [
+        "B"
+      ],
+      "access_route": "LANE1",
+      "deed_route": "LANE1"
+    }
+  },
+  "EN01": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "classification_ref": "R1"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "unknown",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "classification_ref": "R1"
+    }
+  },
+  "EN02": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "service_date": "2026-05-01",
+      "proceedings_date": "2026-09-01",
+      "service_record": "documented",
+      "reviewed_period": "current",
+      "form_code": "3A",
+      "form_country": "England",
+      "publisher_edition": "REV2",
+      "used_edition": "REV2",
+      "form_review_date": "2026-05-01"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "service_date": "2026-05-01",
+      "proceedings_date": "2026-09-01",
+      "service_record": "documented",
+      "reviewed_period": "current",
+      "form_code": "21",
+      "form_country": "England",
+      "publisher_edition": "REV2",
+      "used_edition": "REV2",
+      "form_review_date": "2026-05-01"
+    }
+  },
+  "EN03": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "company",
+      "contract_party": "CO1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "tenant_company": "CO1",
+      "permitted_occupier": "P1"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "company",
+      "contract_party": "CO1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "tenant_company": "CO1",
+      "permitted_occupier": "P2"
+    }
+  },
+  "EN04": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "lodger",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "yes",
+      "start_date": "2025-01-01",
+      "landlord_home": "UNIT1",
+      "property": "UNIT1"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "lodger",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "disputed",
+      "start_date": "2025-01-01",
+      "landlord_home": "UNIT1",
+      "property": "UNIT1"
+    }
+  },
+  "EN05": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "variation": "V2",
+      "guaranteed_variation": "V2",
+      "guarantor": "G1",
+      "consent_signer": "G1"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "variation": "V2",
+      "guaranteed_variation": "V1",
+      "guarantor": "G1",
+      "consent_signer": "G1"
+    }
+  },
+  "EN06": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "property": "UNIT1",
+      "protected_property": "UNIT1",
+      "deposit_pence": 100000,
+      "protected_pence": 100000
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "property": "UNIT1",
+      "protected_property": "UNIT2",
+      "deposit_pence": 100000,
+      "protected_pence": 100001
+    }
+  },
+  "EN07": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "form_country": "England",
+      "publisher_edition": "REV2",
+      "used_edition": "REV2",
+      "form_review_date": "2026-05-01",
+      "form_code": "4A",
+      "current_rent_pence": 80000,
+      "notice_base_pence": 80000,
+      "service_date": "2026-05-01"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "form_country": "England",
+      "publisher_edition": "REV2",
+      "used_edition": "REV1",
+      "form_review_date": "2026-05-01",
+      "form_code": "4A",
+      "current_rent_pence": 80000,
+      "notice_base_pence": 80000,
+      "service_date": "2026-05-01"
+    }
+  },
+  "EN08": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "service_date": "2026-05-01",
+      "proceedings_date": "2026-09-01",
+      "service_record": "documented",
+      "reviewed_period": "current",
+      "form_country": "England",
+      "publisher_edition": "REV2",
+      "used_edition": "REV2",
+      "form_review_date": "2026-05-01",
+      "form_code": "3A",
+      "grounds": [
+        "G1",
+        "G2"
+      ],
+      "supported_grounds": [
+        "G1",
+        "G2"
+      ],
+      "safety_record": "reviewed",
+      "licensing_record": "reviewed"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "service_date": "2026-05-01",
+      "proceedings_date": "2026-09-01",
+      "service_record": "documented",
+      "reviewed_period": "current",
+      "form_country": "England",
+      "publisher_edition": "REV2",
+      "used_edition": "REV2",
+      "form_review_date": "2026-05-01",
+      "form_code": "3A",
+      "grounds": [
+        "G1",
+        "G2"
+      ],
+      "supported_grounds": [
+        "G1"
+      ],
+      "safety_record": "reviewed",
+      "licensing_record": "reviewed"
+    }
+  },
+  "EN09": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "receipts_lines": {
+        "P1": 100,
+        "P2": 200
+      },
+      "ledger_lines": {
+        "P1": 100,
+        "P2": 200
+      },
+      "due_pence": 400
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "receipts_lines": {
+        "P1": 100,
+        "P2": 200
+      },
+      "ledger_lines": {
+        "P1": 100
+      },
+      "due_pence": 400
+    }
+  },
+  "EN10": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "outgoing_tenant": "P1",
+      "released_party": "P1",
+      "replacement": "P2",
+      "incoming_party": "P2"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "outgoing_tenant": "P1",
+      "released_party": "missing",
+      "replacement": "P2",
+      "incoming_party": "P2"
+    }
+  },
+  "EN11": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "keys_date": "2027-04-10",
+      "agreement_date": "2027-04-20",
+      "surrender_evidence": "documented_agreement"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "keys_date": "2027-04-10",
+      "agreement_date": "2027-04-20",
+      "surrender_evidence": "keys_only"
+    }
+  },
+  "EN12": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "licence_holder": "A",
+      "operator": "A",
+      "licence_property": "U1",
+      "property": "U1",
+      "council_record": "reviewed"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "licence_holder": "A",
+      "operator": "B",
+      "licence_property": "U1",
+      "property": "U1",
+      "council_record": "reviewed"
+    }
+  },
+  "EN13": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "complaint_date": "2027-04-10",
+      "access_date": "2027-04-20",
+      "repair_date": "2027-04-30",
+      "recorded_date": "2027-04-30"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "complaint_date": "2027-04-10",
+      "access_date": "2027-04-20",
+      "repair_date": "2027-04-30",
+      "recorded_date": "2027-04-10"
+    }
+  },
+  "EN14": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "check_in": "INV1",
+      "signed_inventory": "INV1",
+      "check_in_unit": "U1",
+      "check_out_unit": "U1"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "check_in": "INV1",
+      "signed_inventory": "unsigned",
+      "check_in_unit": "U1",
+      "check_out_unit": "U1"
+    }
+  },
+  "EN15": {
+    "jurisdiction": "England",
+    "clean": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "claimed_pence": 2000,
+      "agreed_pence": 2000,
+      "disputed_pence": 0,
+      "check_in_item": "CARPET",
+      "check_out_item": "CARPET"
+    },
+    "adverse": {
+      "property_country": "England",
+      "landlord_class": "private",
+      "regime": "assured_periodic",
+      "contract_party": "P1",
+      "actual_occupier": "P1",
+      "resident_landlord": "no",
+      "start_date": "2025-01-01",
+      "claimed_pence": 2000,
+      "agreed_pence": 1500,
+      "disputed_pence": 500,
+      "check_in_item": "CARPET",
+      "check_out_item": "CARPET"
+    }
+  },
+  "WA01": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "client_country": "Wales"
+    },
+    "adverse": {
+      "property_country": "uncertain",
+      "client_country": "England"
+    }
+  },
+  "WA02": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "tax_record": "LTT",
+      "use": "mixed"
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "tax_record": "SDLT",
+      "use": "mixed"
+    }
+  },
+  "WA03": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "allocation": "welsh_only"
+    },
+    "adverse": {
+      "property_country": "cross_border",
+      "allocation": "disputed"
+    }
+  },
+  "WA04": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "statement_kind": "periodic_standard"
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "statement_kind": "fixed_standard"
+    }
+  },
+  "WA05": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "fixed_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "variations": [
+        "V1",
+        "V2"
+      ],
+      "statement_variations": [
+        "V1",
+        "V2"
+      ]
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "fixed_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "variations": [
+        "V1",
+        "V2"
+      ],
+      "statement_variations": [
+        "V1"
+      ]
+    }
+  },
+  "WA06": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "community",
+      "regime": "secure",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "eligibility_record": "reviewed"
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "disputed",
+      "regime": "secure",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "eligibility_record": "reviewed"
+    }
+  },
+  "WA07": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "converted",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "previous_terms": [
+        "T1",
+        "T2"
+      ],
+      "traced_terms": [
+        "T1",
+        "T2"
+      ],
+      "conversion_date": "2024-02-01"
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "converted",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "previous_terms": [
+        "T1",
+        "T2"
+      ],
+      "traced_terms": [
+        "T1"
+      ],
+      "conversion_date": "2024-02-01"
+    }
+  },
+  "WA08": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "form_country": "Wales",
+      "form_code": "RHW1",
+      "reviewed_form": "RHW1",
+      "publisher_edition": "REV2",
+      "used_edition": "REV2",
+      "service_date": "2027-04-10",
+      "ending_review": "recorded"
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "form_country": "England",
+      "form_code": "3A",
+      "reviewed_form": "RHW1",
+      "publisher_edition": "REV2",
+      "used_edition": "REV2",
+      "service_date": "2027-04-10",
+      "ending_review": "recorded"
+    }
+  },
+  "WA09": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "inspection_property": "U1",
+      "property": "U1",
+      "inspection_date": "2027-04-10",
+      "review_date": "2027-04-20"
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "inspection_property": "U1",
+      "property": "U2",
+      "inspection_date": "2027-04-10",
+      "review_date": "2027-04-20"
+    }
+  },
+  "WA10": {
+    "jurisdiction": "Wales",
+    "clean": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "agent": "AG1",
+      "registered_agent": "AG1",
+      "landlord": "L1",
+      "registered_landlord": "L1",
+      "licensed_agent": "AG1"
+    },
+    "adverse": {
+      "property_country": "Wales",
+      "start_date": "2024-01-01",
+      "landlord_class": "private",
+      "regime": "periodic_standard",
+      "contract_holder": "P1",
+      "actual_occupier": "P1",
+      "fitness": "reviewed",
+      "rent_pence": 90000,
+      "statement_rent_pence": 90000,
+      "deposit_pence": 90000,
+      "recorded_deposit_pence": 90000,
+      "licensing": "reviewed",
+      "agent": "AG1",
+      "registered_agent": "AG2",
+      "landlord": "L1",
+      "registered_landlord": "L1",
+      "licensed_agent": "AG1"
+    }
+  }
+}

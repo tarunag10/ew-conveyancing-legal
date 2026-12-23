@@ -1,0 +1,294 @@
+{
+  "LH01": {
+    "clean": {
+      "advertised_spaces": [
+        "flat",
+        "store"
+      ],
+      "demised_spaces": [
+        "flat",
+        "store"
+      ]
+    },
+    "adverse": {
+      "advertised_spaces": [
+        "flat",
+        "store"
+      ],
+      "demised_spaces": [
+        "flat"
+      ]
+    }
+  },
+  "LH02": {
+    "clean": {
+      "requested_items": [
+        "accounts",
+        "budget"
+      ],
+      "reply_items": [
+        "accounts",
+        "budget"
+      ],
+      "manager": "M1",
+      "respondent": "M1",
+      "pack_date": "2026-12-01",
+      "required_since": "2026-10-01"
+    },
+    "adverse": {
+      "requested_items": [
+        "accounts",
+        "budget"
+      ],
+      "reply_items": [
+        "accounts"
+      ],
+      "manager": "M1",
+      "respondent": "M1",
+      "pack_date": "2026-12-01",
+      "required_since": "2026-10-01"
+    }
+  },
+  "LH03": {
+    "clean": {
+      "operative_start": "1990-01-01",
+      "reported_start": "1990-01-01",
+      "years": 99,
+      "stated_expiry": "2088-12-31",
+      "as_of": "2026-12-23"
+    },
+    "adverse": {
+      "operative_start": "1990-01-01",
+      "reported_start": "1991-01-01",
+      "years": 99,
+      "stated_expiry": "2088-12-31",
+      "as_of": "2026-12-23"
+    }
+  },
+  "LH04": {
+    "clean": {
+      "lease_formula": "RPI",
+      "reported_formula": "RPI",
+      "rent_pence": 20000,
+      "disclosed_pence": 20000
+    },
+    "adverse": {
+      "lease_formula": "RPI",
+      "reported_formula": "fixed",
+      "rent_pence": 20000,
+      "disclosed_pence": 20000
+    }
+  },
+  "LH05": {
+    "clean": {
+      "estimate_pence": 900000,
+      "allocated_pence": 900000,
+      "allocation_status": "agreed"
+    },
+    "adverse": {
+      "estimate_pence": 900000,
+      "allocated_pence": 900000,
+      "allocation_status": "disputed"
+    }
+  },
+  "LH06": {
+    "clean": {
+      "arrears_pence": 19000,
+      "settled_pence": 19000,
+      "seller_pence": 500,
+      "buyer_pence": 600,
+      "total_pence": 1100,
+      "reserve_pence": 50000
+    },
+    "adverse": {
+      "arrears_pence": 19000,
+      "settled_pence": 0,
+      "seller_pence": 500,
+      "buyer_pence": 600,
+      "total_pence": 1100,
+      "reserve_pence": 50000
+    }
+  },
+  "LH07": {
+    "clean": {
+      "block": "BLOCK-A",
+      "insured_block": "BLOCK-A",
+      "cover_start": "2026-01-01",
+      "cover_end": "2026-12-31",
+      "completion_date": "2026-12-01"
+    },
+    "adverse": {
+      "block": "BLOCK-A",
+      "insured_block": "BLOCK-B",
+      "cover_start": "2026-01-01",
+      "cover_end": "2026-12-31",
+      "completion_date": "2026-12-01"
+    }
+  },
+  "LH08": {
+    "clean": {
+      "named_issuer": "M1",
+      "actual_issuer": "M1",
+      "licence_request": "REQ",
+      "consent": "CON",
+      "certificate": "CER",
+      "covenant": "COV"
+    },
+    "adverse": {
+      "named_issuer": "M1",
+      "actual_issuer": "M1",
+      "licence_request": "REQ",
+      "consent": "CON",
+      "covenant": "COV"
+    }
+  },
+  "LH09": {
+    "clean": {
+      "alterations": [
+        "loft"
+      ],
+      "licensed_works": [
+        "loft"
+      ],
+      "licence_request": "REQ",
+      "consent": "CON"
+    },
+    "adverse": {
+      "alterations": [
+        "loft"
+      ],
+      "licensed_works": [
+        "loft"
+      ],
+      "licence_request": "REQ"
+    }
+  },
+  "LH10": {
+    "clean": {
+      "company": "MC1",
+      "share_issuer": "MC1",
+      "membership": "MEM",
+      "share_certificate": "SHA",
+      "share_status": "original"
+    },
+    "adverse": {
+      "company": "MC1",
+      "share_issuer": "MC1",
+      "membership": "MEM",
+      "share_certificate": "SHA",
+      "share_status": "lost"
+    }
+  },
+  "LH11": {
+    "clean": {
+      "building": "A1",
+      "assessment_building": "A1",
+      "height_cm": 1900,
+      "storeys": 6,
+      "remediation_plan": "P1",
+      "funding_record": "F1",
+      "lender_review": "LR1",
+      "fire_assessment": "FRA",
+      "landlord_certificate": "LLC",
+      "leaseholder_certificate": "LHC"
+    },
+    "adverse": {
+      "building": "A1",
+      "assessment_building": "A1",
+      "height_cm": 1900,
+      "storeys": 6,
+      "remediation_plan": "P1",
+      "funding_record": "F1",
+      "lender_review": "LR1",
+      "fire_assessment": "FRA",
+      "leaseholder_certificate": "LHC"
+    }
+  },
+  "LH12": {
+    "clean": {
+      "notice_date": "2026-10-12",
+      "service_record_date": "2026-10-12",
+      "valuer_ref": "VAL",
+      "eligibility_ref": "ELI",
+      "deadline_ref": "DUE",
+      "notice": "NOT",
+      "service": "SRV"
+    },
+    "adverse": {
+      "notice_date": "2026-10-12",
+      "service_record_date": "2026-10-13",
+      "valuer_ref": "VAL",
+      "eligibility_ref": "ELI",
+      "deadline_ref": "DUE",
+      "notice": "NOT",
+      "service": "SRV"
+    }
+  },
+  "LH13": {
+    "clean": {
+      "participants": [
+        "P1",
+        "P2"
+      ],
+      "confirmed_interests": [
+        "P1",
+        "P2"
+      ],
+      "eligibility_ref": "ELI",
+      "valuation_ref": "VAL"
+    },
+    "adverse": {
+      "participants": [
+        "P1",
+        "P2"
+      ],
+      "confirmed_interests": [
+        "P2"
+      ],
+      "eligibility_ref": "ELI",
+      "valuation_ref": "VAL"
+    }
+  },
+  "LH14": {
+    "clean": {
+      "plan_units": [
+        "A",
+        "B"
+      ],
+      "scheduled_units": [
+        "A",
+        "B"
+      ],
+      "eligibility_ref": "ELI"
+    },
+    "adverse": {
+      "plan_units": [
+        "A",
+        "B"
+      ],
+      "scheduled_units": [
+        "A"
+      ],
+      "eligibility_ref": "ELI"
+    }
+  },
+  "LH15": {
+    "clean": {
+      "charge": "CH1",
+      "acknowledged_charge": "CH1",
+      "recipient": "MC1",
+      "acknowledging_party": "MC1",
+      "notice": "NOT",
+      "service": "SRV",
+      "receipt": "REC"
+    },
+    "adverse": {
+      "charge": "CH1",
+      "acknowledged_charge": "CH1",
+      "recipient": "MC1",
+      "acknowledging_party": "MC1",
+      "notice": "NOT",
+      "service": "SRV"
+    }
+  }
+}
