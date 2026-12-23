@@ -1,0 +1,22 @@
+{
+  "records": [
+    {
+      "id": "A1",
+      "kind": "extension_request",
+      "date": "2027-04-06",
+      "verified": true,
+      "contract": "PINE",
+      "title": "FICT-P1",
+      "new_date": "2027-04-20"
+    },
+    {
+      "id": "B1",
+      "kind": "extension_agreement",
+      "date": "2027-04-07",
+      "verified": true,
+      "contract": "PINE",
+      "title": "FICT-P1",
+      "new_date": "2027-04-20"
+    }
+  ]
+}
