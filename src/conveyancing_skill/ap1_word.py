@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
 from .ap1 import CHECK_FIELDS, TEXT_FIELDS, WORD_SHA256
-from .form_outputs import publish, safe_output
+from .form_outputs import publish, safe_output, render_manifest
 
 
 def _convert(source, target, profile, kind):
@@ -116,6 +116,8 @@ def populate_word(source, output, result):
 
     source = source.resolve(strict=True)
     output = safe_output(output)
+    if any(row.get('status') == 'unsupported' for row in result['fields'].values()):
+        raise ValueError('Resolve unsupported AP1 evidence before generating Word')
     prepared = deepcopy(result)
     original = source.read_bytes()
     if hashlib.sha256(original).hexdigest() != WORD_SHA256:
@@ -158,5 +160,7 @@ def populate_word(source, output, result):
             "render_check": "Seven pages; prescribed text and positions retained against the converted blank.",
             "status": "Converted from the official .doc for review. Verify visually before any use.",
         }
-        publish(output, prepared, draft.read_bytes())
+        document = draft.read_bytes()
+        prepared['render_manifest'] = render_manifest(base.read_bytes(), document, prepared, len(rendered))
+        publish(output, prepared, document)
         result.update(prepared)

@@ -229,3 +229,7 @@ The example uses structured observations and a further fictional offer confirmin
 ## Residential review
 
 See [the residential workflow and examples](RESIDENTIAL_WORKBENCH.md) for buyer, seller and separate lender work, revision-bound observations, RP01–RP25 checks and role-specific working drafts.
+
+## Additional checks
+
+See [scenario checks and evidence replay](CASE_CHECKS.md) for leasehold, specialist, commercial, tax and occupation work, and [form delivery](FORM_DELIVERY.md) for the catalogue, production register and Word manifests.

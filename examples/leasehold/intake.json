@@ -1,0 +1,18 @@
+{
+  "expected_instruments": ["LEASE-1", "VAR-1"],
+  "instruments": [
+    {"id": "LEASE-1", "kind": "lease", "date": "1998-04-01", "plan": "P1", "landlord": "OWNER-1", "tenant": "TENANT-1", "extent": "Flat A", "operative_clause": "clause 2"},
+    {"id": "VAR-1", "kind": "variation", "lease": "LEASE-1", "date": "2010-09-01", "plan": "P2", "landlord": "OWNER-1", "tenant": "TENANT-1", "extent": "Flat A and store", "operative_clause": "schedule 1"}
+  ],
+  "transfer_covenant": "LEASE-1 clause 9",
+  "management_party": "MANAGER-1",
+  "insurance": "POLICY-1",
+  "term": "LEASE-1 schedule 1",
+  "rent_review": "VAR-1 clause 4",
+  "services": "PACK-1 page 2",
+  "arrears": "STATEMENT-1",
+  "major_works": "WORKS-1",
+  "reserve_fund": "ACCOUNTS-1 page 7",
+  "apportionment": "STATEMENT-2",
+  "building_safety_route": "England"
+}

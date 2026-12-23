@@ -1,0 +1,5010 @@
+{
+  "CA01": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "lease_rent_pence": 4500000,
+      "roll_rent_pence": 4500000
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "lease_rent_pence": 1,
+      "roll_rent_pence": 4500000
+    }
+  },
+  "CA02": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "listed_letter": "REF1",
+      "supplied_letter": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "listed_letter": "unknown",
+      "supplied_letter": "REF1"
+    }
+  },
+  "CA03": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "occupied_unit": "REF1",
+      "classified_unit": "REF1",
+      "allocation_basis": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "occupied_unit": "unknown",
+      "classified_unit": "REF1",
+      "allocation_basis": "REF1"
+    }
+  },
+  "CA04": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "contract_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "portfolio_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "completion_rule": "REF1",
+      "dependencies": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "contract_ids": [
+        "ID1",
+        "ID1"
+      ],
+      "portfolio_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "completion_rule": "REF1",
+      "dependencies": "REF1"
+    }
+  },
+  "CA05": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "sale_rent_pence": 4500000,
+      "lease_rent_pence": 4500000,
+      "sale_date": "2026-01-01",
+      "lease_date": "2026-01-01",
+      "sale_conditions": "REF1",
+      "lease_conditions": "REF1",
+      "sale_vat": "REF1",
+      "lease_vat": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "sale_rent_pence": 1,
+      "lease_rent_pence": 4500000,
+      "sale_date": "2026-01-01",
+      "lease_date": "2026-01-01",
+      "sale_conditions": "REF1",
+      "lease_conditions": "REF1",
+      "sale_vat": "REF1",
+      "lease_vat": "REF1"
+    }
+  },
+  "CA06": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "asset_owner": "REF1",
+      "inventory_owner": "REF1",
+      "valuation_basis": "REF1",
+      "warranties_owner": "REF1",
+      "employment_owner": "REF1",
+      "services_owner": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "asset_owner": "unknown",
+      "inventory_owner": "REF1",
+      "valuation_basis": "REF1",
+      "warranties_owner": "REF1",
+      "employment_owner": "REF1",
+      "services_owner": "REF1"
+    }
+  },
+  "CA07": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "condition_ref": "REF1",
+      "planning_decision_ref": "REF1",
+      "trigger_date": "2026-01-01"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "condition_ref": "unknown",
+      "planning_decision_ref": "REF1",
+      "trigger_date": "2026-01-01"
+    }
+  },
+  "CA08": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "site": "REF1",
+      "option_site": "REF1",
+      "option_record": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "site": "unknown",
+      "option_site": "REF1",
+      "option_record": "REF1"
+    }
+  },
+  "CA09": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "occupation": "continuous",
+      "tax_adviser": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "occupation": "unknown",
+      "tax_adviser": "REF1"
+    }
+  },
+  "CA10": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "fixtures_pence": 4500000,
+      "allocated_pence": 4500000,
+      "specialist_instructions": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "fixtures_pence": 1,
+      "allocated_pence": 4500000,
+      "specialist_instructions": "REF1"
+    }
+  },
+  "CA11": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "survey_extent": "REF1",
+      "building_extent": "REF1",
+      "asbestos_record": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "survey_extent": "unknown",
+      "building_extent": "REF1",
+      "asbestos_record": "REF1"
+    }
+  },
+  "CA12": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "rates_pence": 4500000,
+      "allocation_pence": 4500000,
+      "billing_record": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "rates_pence": 1,
+      "allocation_pence": 4500000,
+      "billing_record": "REF1"
+    }
+  },
+  "CA13": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "completion_date": "2026-01-01",
+      "expiry_date": "2026-01-01",
+      "certificate_site": "REF1",
+      "site": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "completion_date": "2035-01-01",
+      "expiry_date": "2026-01-01",
+      "certificate_site": "REF1",
+      "site": "REF1"
+    }
+  },
+  "CA14": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "contamination": "assessed",
+      "environment_report": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "contamination": "unknown",
+      "environment_report": "REF1"
+    }
+  },
+  "CA15": {
+    "clean": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "deposit_pence": 4500000,
+      "transferred_pence": 4500000,
+      "deposit_deed": "REF1"
+    },
+    "adverse": {
+      "schedule": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "leases": [
+        {
+          "unit": "U1",
+          "title": "REF1",
+          "extent": "REF1",
+          "tenant": "Tenant1",
+          "term": "REF1",
+          "rent_pence": 4500000,
+          "review_date": "2026-01-01",
+          "concessions": "REF1",
+          "side_letters": "REF1",
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "guarantees": "REF1",
+          "insurance": "REF1",
+          "service_charge_pence": 4500000,
+          "options": "REF1",
+          "breaks": "REF1",
+          "occupation": "commercial"
+        }
+      ],
+      "accounts": [
+        {
+          "unit": "U1",
+          "rent_pence": 4500000,
+          "deposit_pence": 4500000,
+          "arrears_pence": 4500000,
+          "service_charge_pence": 4500000
+        }
+      ],
+      "inspection": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "extent": "REF1",
+          "tenant": "Tenant1"
+        }
+      ],
+      "cpse": [
+        {
+          "unit": "U1",
+          "occupation": "commercial",
+          "tenant": "Tenant1",
+          "side_letters": "REF1",
+          "title": "REF1",
+          "question": "Q1",
+          "answer": "Answer1",
+          "evidence": "D1:p2",
+          "status": "answered"
+        }
+      ],
+      "vat": "reviewed_chargeable",
+      "vat_evidence": "VAT1",
+      "deposit_pence": 42,
+      "transferred_pence": 4500000,
+      "deposit_deed": "REF1"
+    }
+  },
+  "DV01": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "retained_access": "REF1",
+      "reserved_access": "REF1",
+      "services_plan": "REF1"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "retained_access": "unknown",
+      "reserved_access": "REF1",
+      "services_plan": "REF1"
+    }
+  },
+  "DV02": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "trigger_ref": "REF1",
+      "exercise_ref": "REF1",
+      "minimum_pence": 4500000,
+      "consideration_pence": 4500000
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "trigger_ref": "unknown",
+      "exercise_ref": "REF1",
+      "minimum_pence": 4500000,
+      "consideration_pence": 4500000
+    }
+  },
+  "DV03": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "waterfall_pence": 4500000,
+      "worked_fee_pence": 4500000,
+      "promotion_costs_pence": 4500000
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "waterfall_pence": 1,
+      "worked_fee_pence": 4500000,
+      "promotion_costs_pence": 4500000
+    }
+  },
+  "DV04": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "overage_security": "REF1",
+      "release_record": "REF1",
+      "trigger": "REF1",
+      "notice_date": "2026-01-01"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "overage_security": "unknown",
+      "release_record": "REF1",
+      "trigger": "REF1",
+      "notice_date": "2026-01-01"
+    }
+  },
+  "DV05": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "condition": "REF1",
+      "discharged_condition": "REF1"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "condition": "unknown",
+      "discharged_condition": "REF1"
+    }
+  },
+  "DV06": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "contribution_pence": 4500000,
+      "paid_pence": 4500000,
+      "obligation_ref": "REF1"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "contribution_pence": 1,
+      "paid_pence": 4500000,
+      "obligation_ref": "REF1"
+    }
+  },
+  "DV07": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "adoption_ref": "REF1",
+      "bond_ref": "REF1",
+      "roads": "REF1",
+      "drainage": "REF1"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "adoption_ref": "unknown",
+      "bond_ref": "REF1",
+      "roads": "REF1",
+      "drainage": "REF1"
+    }
+  },
+  "DV08": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "liable_party": "REF1",
+      "assumption_party": "REF1",
+      "liability_notice": "REF1"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "liable_party": "unknown",
+      "assumption_party": "REF1",
+      "liability_notice": "REF1"
+    }
+  },
+  "DV09": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "claimed_start_date": "2026-01-01",
+      "occupation_date": "2026-01-01",
+      "regime_review": "REF1"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "claimed_start_date": "2035-01-01",
+      "occupation_date": "2026-01-01",
+      "regime_review": "REF1"
+    }
+  },
+  "DV10": {
+    "clean": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "equipment_plan": "REF1",
+      "wayleave_plan": "REF1"
+    },
+    "adverse": {
+      "authority": "AUTH1",
+      "evidence_date": "2026-01-01",
+      "title_plan": "P1",
+      "mapped_land": "P1",
+      "services": "S1",
+      "access": "A1",
+      "open_conditions": [],
+      "equipment_plan": "unknown",
+      "wayleave_plan": "REF1"
+    }
+  },
+  "CL01": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "heads_repair": "REF1",
+      "lease_repair": "REF1",
+      "signed_condition_schedule": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "heads_repair": "unknown",
+      "lease_repair": "REF1",
+      "signed_condition_schedule": "REF1"
+    }
+  },
+  "CL02": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "required_access_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "granted_access_ids": [
+        "ID1",
+        "ID2"
+      ]
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "required_access_ids": [
+        "ID1",
+        "ID1"
+      ],
+      "granted_access_ids": [
+        "ID1",
+        "ID2"
+      ]
+    }
+  },
+  "CL03": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "intended_use": "REF1",
+      "permitted_use": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "intended_use": "unknown",
+      "permitted_use": "REF1"
+    }
+  },
+  "CL04": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "loading_area": "REF1",
+      "plan_area": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "loading_area": "unknown",
+      "plan_area": "REF1"
+    }
+  },
+  "CL05": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "fit_out_ref": "REF1",
+      "licence_ref": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "fit_out_ref": "unknown",
+      "licence_ref": "REF1"
+    }
+  },
+  "CL06": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "intended_hours": "REF1",
+      "permitted_hours": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "intended_hours": "unknown",
+      "permitted_hours": "REF1"
+    }
+  },
+  "CL07": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "works_scope": "REF1",
+      "completion_scope": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "works_scope": "unknown",
+      "completion_scope": "REF1"
+    }
+  },
+  "CL08": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "exclusive_possession": "absent",
+      "classification_review": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "exclusive_possession": "unknown",
+      "classification_review": "REF1"
+    }
+  },
+  "CL09": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "required_guarantee": "REF1",
+      "replacement_guarantee": "REF1",
+      "release_ref": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "required_guarantee": "unknown",
+      "replacement_guarantee": "REF1",
+      "release_ref": "REF1"
+    }
+  },
+  "CL10": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "underlease_end_date": "2030-01-01",
+      "superior_end_date": "2040-01-01"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "underlease_end_date": "2042-01-01",
+      "superior_end_date": "2040-01-01"
+    }
+  },
+  "CL11": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "works_ref": "REF1",
+      "reinstatement_ref": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "works_ref": "unknown",
+      "reinstatement_ref": "REF1"
+    }
+  },
+  "CL12": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "original_extent": "REF1",
+      "varied_extent": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "original_extent": "unknown",
+      "varied_extent": "REF1"
+    }
+  },
+  "CL13": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "interest_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "consent_ids": [
+        "ID1",
+        "ID2"
+      ]
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "interest_ids": [
+        "ID1",
+        "ID1"
+      ],
+      "consent_ids": [
+        "ID1",
+        "ID2"
+      ]
+    }
+  },
+  "CL14": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "proposed_end_date": "2030-01-01",
+      "intermediate_end_date": "2040-01-01",
+      "existing": {
+        "plan": "P1",
+        "term_end_date": "2026-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "reviewed_changes": [
+        "term_end_date"
+      ]
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "proposed_end_date": "2042-01-01",
+      "intermediate_end_date": "2040-01-01",
+      "existing": {
+        "plan": "P1",
+        "term_end_date": "2026-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "reviewed_changes": [
+        "term_end_date"
+      ]
+    }
+  },
+  "CL15": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "ground_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "evidenced_ground_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "existing": {
+        "plan": "P1",
+        "term_end_date": "2026-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "reviewed_changes": [
+        "term_end_date"
+      ]
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "ground_ids": [
+        "ID1",
+        "ID1"
+      ],
+      "evidenced_ground_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "existing": {
+        "plan": "P1",
+        "term_end_date": "2026-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "reviewed_changes": [
+        "term_end_date"
+      ]
+    }
+  },
+  "CL16": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "excluded",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "excluded",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "warning_date": "2026-01-01",
+      "declaration_date": "2027-01-01",
+      "binding_date": "2028-01-01",
+      "procedure_review": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "excluded",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "excluded",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "warning_date": "2035-01-01",
+      "declaration_date": "2027-01-01",
+      "binding_date": "2028-01-01",
+      "procedure_review": "REF1"
+    }
+  },
+  "CL17": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "index_date": "2026-01-01",
+      "clause_date": "2026-01-01"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "index_date": "2035-01-01",
+      "clause_date": "2026-01-01"
+    }
+  },
+  "CL18": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "service_address": "REF1",
+      "clause_address": "REF1",
+      "notice_clause": "REF1",
+      "method": "REF1",
+      "preconditions": "reviewed",
+      "service_date": "2026-01-01",
+      "arrears_pence": 4500000,
+      "subsequent_acts": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "service_address": "unknown",
+      "clause_address": "REF1",
+      "notice_clause": "REF1",
+      "method": "REF1",
+      "preconditions": "reviewed",
+      "service_date": "2026-01-01",
+      "arrears_pence": 4500000,
+      "subsequent_acts": "REF1"
+    }
+  },
+  "CL19": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "work_ids": [
+        "ID1",
+        "ID2"
+      ],
+      "condition_schedule": "REF1",
+      "mitigation": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "work_ids": [
+        "W1",
+        "W1"
+      ],
+      "condition_schedule": "REF1",
+      "mitigation": "REF1"
+    }
+  },
+  "CL20": {
+    "clean": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "trust_owner": "REF1",
+      "deed_owner": "REF1"
+    },
+    "adverse": {
+      "heads": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "draft": {
+        "plan": "P1",
+        "term_end_date": "2030-01-01",
+        "rent_pence": 4500000,
+        "repair": "internal",
+        "insurance": "block",
+        "alienation": "consent",
+        "guarantee": "G1",
+        "security": "protected",
+        "landlord": "L2",
+        "tenant": "T1"
+      },
+      "hierarchy": [
+        {
+          "owner": "L1",
+          "title": "A",
+          "plan": "P1",
+          "consent": "granted",
+          "consent_basis": "D1"
+        },
+        {
+          "owner": "L2",
+          "grantor": "L1",
+          "end_date": "2040-01-01",
+          "title": "B",
+          "plan": "P1",
+          "consent": "not_required",
+          "consent_basis": "D2"
+        }
+      ],
+      "recipient": "L2",
+      "competent_landlord": "L2",
+      "common_director": false,
+      "occupation_history": "O1",
+      "protection_basis": "D4",
+      "authority_record": "A1",
+      "decision_record": "R1",
+      "trust_owner": "unknown",
+      "deed_owner": "REF1"
+    }
+  },
+  "TAX": {
+    "clean": {
+      "extent": "England",
+      "kind": "freehold",
+      "property": "non_residential",
+      "transaction_date": "2026-01-01",
+      "effective_date": "2026-01-01",
+      "notification_date": null,
+      "vat": "no_vat",
+      "relief": "none",
+      "linked": false,
+      "prior_lease": false,
+      "debt_pence": 0,
+      "complexities": [],
+      "premium_pence": 27500000,
+      "whole_years": 0,
+      "annual_rents_pence": [],
+      "rent_basis": "none"
+    },
+    "adverse": {
+      "extent": "England",
+      "kind": "freehold",
+      "property": "non_residential",
+      "transaction_date": "2026-01-01",
+      "effective_date": "2026-01-01",
+      "notification_date": null,
+      "vat": "unknown",
+      "relief": "none",
+      "linked": false,
+      "prior_lease": false,
+      "debt_pence": 0,
+      "complexities": [],
+      "premium_pence": 27500000,
+      "whole_years": 0,
+      "annual_rents_pence": [],
+      "rent_basis": "none"
+    }
+  }
+}

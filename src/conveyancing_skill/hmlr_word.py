@@ -5,6 +5,7 @@ from typing import NamedTuple
 
 from .ap1_word import _convert, _positions
 from .engine import load
+from .form_outputs import render_manifest
 
 
 class TextTarget(NamedTuple):
@@ -260,6 +261,10 @@ def populate_word(source, result, folder):
             rendered[word] += count
     if requested - rendered:
         raise ValueError(f"Some {code} text did not render in full")
+    from copy import deepcopy
+    original_result = result
+    result = deepcopy(result)
+    fields = result["fields"]
     for field in inserted:
         fields[field]["status"] = "populated"
     for field in manual:
@@ -274,7 +279,10 @@ def populate_word(source, result, folder):
     )
     result["word_source_sha256"] = reference["word"]["sha256"]
     result["word_manual_fields"] = manual
-    return draft.read_bytes()
+    data = draft.read_bytes()
+    result["render_manifest"] = render_manifest(blank.read_bytes(), data, result, len(after))
+    original_result.update(result)
+    return data
 
 
 def tr1_word(source, result, folder):

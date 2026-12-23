@@ -1,0 +1,32 @@
+{
+  "heads": {
+    "value": "trust",
+    "document_id": "FICTIONAL-1",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "superior_lease": {
+    "value": "Plot A",
+    "document_id": "FICTIONAL-2",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "plan": {
+    "value": "Plot A",
+    "document_id": "FICTIONAL-3",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "guarantee": {
+    "value": "Guarantor 1",
+    "document_id": "FICTIONAL-4",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "deposit": {
+    "value": "trust",
+    "document_id": "FICTIONAL-5",
+    "revision": 1,
+    "locator": "page 1"
+  }
+}

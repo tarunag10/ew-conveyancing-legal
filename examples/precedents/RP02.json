@@ -1,0 +1,32 @@
+{
+  "authority": {
+    "value": "Authority A",
+    "document_id": "FICTIONAL-1",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "title": {
+    "value": "AA-1",
+    "document_id": "FICTIONAL-2",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "mortgage": {
+    "value": "Charge 1",
+    "document_id": "FICTIONAL-3",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "replies": {
+    "value": "Replies A",
+    "document_id": "FICTIONAL-4",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "discharge": {
+    "value": "Charge 1",
+    "document_id": "FICTIONAL-5",
+    "revision": 1,
+    "locator": "page 1"
+  }
+}

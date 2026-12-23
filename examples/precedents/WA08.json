@@ -1,0 +1,38 @@
+{
+  "jurisdiction": {
+    "value": "Wales",
+    "document_id": "FICTIONAL-1",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "start": {
+    "value": "2026-01-01",
+    "document_id": "FICTIONAL-2",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "landlord": {
+    "value": "Landlord A",
+    "document_id": "FICTIONAL-3",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "rent": {
+    "value": "GBP 1000 monthly",
+    "document_id": "FICTIONAL-4",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "notice": {
+    "value": "Wales",
+    "document_id": "FICTIONAL-5",
+    "revision": 1,
+    "locator": "page 1"
+  },
+  "service": {
+    "value": "Personal delivery",
+    "document_id": "FICTIONAL-6",
+    "revision": 1,
+    "locator": "page 1"
+  }
+}
