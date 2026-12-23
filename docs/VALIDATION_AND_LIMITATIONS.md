@@ -20,7 +20,7 @@
 - Calculate selected purely arithmetic due dates with explicit assumptions. No contractual notice analysis and no inferred holiday calendar.
 - Calculate narrow illustrative residential SDLT/LTT band estimates with freshness warnings and complexity refusal.
 - Extract selectable PDF/Word text with source paragraph/page pointers, identify candidate references, record empty scan pages, and warn that execution cannot be authenticated.
-- Run explicitly requested local OCR on bounded PDF or image input using installed Tesseract, Poppler and Pillow; results are unverified and must be compared against originals. Export action rows as a local CSV for manual case-system mapping; this does not connect to a vendor system.
+- Run explicitly requested local OCR on bounded PDF or image input using installed Tesseract, Poppler and Leptonica; results are unverified and must be compared against originals. Export action rows as a local CSV for manual case-system mapping; this does not connect to a vendor system.
 - Create editable **original** report Word documents, and replace explicit placeholders in a user-provided template while preserving unrelated runs and logging every change. Does not verify visual/layout fidelity or process tracked changes safely.
 - Check reference integrity, duplicate IDs, mandatory fields and skill architecture; run automated fictional scenario tests.
 - The local source watcher requires explicit network opt-in and checks **allowed public domains only**. It records technical fingerprints and HTTP metadata; it does not determine legal effect or approve a rule. The separately configured GitHub workflow has its own scheduled and manual triggers. See [coverage](SOURCE_WATCH_COVERAGE.md).

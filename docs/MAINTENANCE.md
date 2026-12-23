@@ -26,7 +26,7 @@
 
 ## GitHub Actions
 
-- `.github/workflows/checks.yml`: runs on every push, pull request and manual dispatch. It runs the release-document check, the test suite on Python 3.10, 3.11 and 3.12, the registry validator, ruff, mypy, `pip-audit` and a wheel build/install check. All actions are pinned to commit SHAs.
+- `.github/workflows/checks.yml`: runs on every push, pull request and manual dispatch. It runs the release-document check, the test suite on Python 3.10, 3.11 and 3.12, the registry validator, ruff, mypy, separate `pip-audit` toolchain and installed-target audits, and a wheel build/install check. All actions are pinned to commit SHAs.
 - `.github/workflows/codeql.yml`: CodeQL Python analysis on push and pull request to `main`, plus a weekly schedule.
 - `.github/workflows/source-watch.yml`: weekly check with `workflow_dispatch`; reports informational output/artifacts and flags changes; cannot merge anything or approve legal changes.
 - Keep the watcher read-only. Never give it client materials or repository write tokens.
@@ -39,3 +39,19 @@ If a source is found stale or a calculator wrong, mark the rule `suspended`, dis
 ## Persistent technical snapshot in GitHub Actions
 
 `source-watch.yml` restores the latest cached public URL SHA256 fingerprints, compares them against current publisher pages, emits a complete JSON artifact and fails the job if changed page contents require legal review. It saves the next **technical** fingerprints after a successful or changed run; this is never approval or silent rewriting of legal propositions. On a first run the baseline is `{}` and no comparison is possible until the following run. Failures to fetch retain the previous fingerprint. Cache expiration or eviction can reset detection continuity, so review the artifact and retain audit records in approved storage. CI alert delivery depends on the GitHub account's Actions notification configuration; nothing has been enabled remotely.
+
+### Run the dependency audit locally
+
+Use a supported Python for the target and a separate Python 3.11+ interpreter
+for the audit tool. Never install the audit tool in the target on 3.10.
+
+```bash
+python3.12 -m venv .audit-venv
+.audit-venv/bin/python -m pip install --upgrade pip -r requirements/audit.txt
+python3.12 -m venv .target-venv
+.target-venv/bin/python -m pip install --upgrade pip 'setuptools>=84.1.0'
+.target-venv/bin/python -m pip install -e '.[documents,dev,ocr,structured-pdf]'
+.audit-venv/bin/python tools/audit_environment.py --target-python .target-venv/bin/python
+```
+
+The audit fails for unresolved findings. See [dependency security review](DEPENDENCY_SECURITY.md).

@@ -40,7 +40,7 @@ class StructuredDocument:
     pages: list[Page]
     warnings: list[str] = field(default_factory=list)
     schema_version: str = '1.1'
-    coordinate_system: str = 'PDF points; pdfplumber top-origin page coordinates; verify crop and rotation against original'
+    coordinate_system: str = 'PDF points; top-origin media-box coordinates; verify crop and rotation against original'
     legal_status: str = 'UNVERIFIED EXTRACTION: inspect original; missing text is not evidence of absent provisions'
 
     def to_dict(self) -> dict:
