@@ -180,3 +180,47 @@ The update command replaces each supplied section in full. Preserve the ledger, 
 ## Enquiries and replies
 
 See the [enquiry register](ENQUIRY_REGISTER.md) for tracker import, the fictional replay, revised answers, lender referrals and follow-up drafts.
+
+## Transaction replay and private offline report
+
+Select the actual workflow ID. The command uses its stage order and dependencies, including overrides. Use a private working directory outside the checkout. With the workbench installed and a matter already containing D1, run
+
+```sh
+conveyancing-workbench transaction matter.json --profile registered-freehold-purchase --as-of 2027-01-13 --output review.json
+conveyancing-workbench record-transaction matter.json --profile registered-freehold-purchase --records records.json
+conveyancing-workbench transaction matter.json --profile registered-freehold-purchase --as-of 2027-01-13 --format html --output review.html
+```
+
+Example records.json for a fictional instruction recorded against the contract
+
+```json
+[
+  {
+    "id": "scope-001",
+    "stage": "intake",
+    "kind": "instruction",
+    "reviewer": "Demo reviewer",
+    "date": "2026-12-14",
+    "note": "Confirm that the instructions cover both estates.",
+    "references": [{"document_id": "D1", "locator": "clause 1"}]
+  }
+]
+```
+
+Every record uses these common fields. Each reference binds to the registered physical document revision and digest. Use a fresh ID for a correction. The first batch fixes the profile. Exact retries do not append audit events. Invalid batches are refused together. Use a real reviewer reference and explain scope and rationale in the note. Only enter a real-world event after checking its supporting record. The workbench cannot authenticate the reviewer or verify the truth of their input.
+
+| Kind | Additional fields | Meaning |
+|---|---|---|
+| instruction, lender_response | None | Context only. Use the requirement ledger for condition decisions. |
+| review | decision of reviewed, reopened or not_applicable | Latest record for the stage. Cite all controlling evidence. Non-applicability needs a reason and cannot override findings. |
+| event | event of exchanged, completed or submitted | Use exchange, completion or registration respectively. A recorded event does not clear earlier concerns. |
+| deed | required_id such as D3 | At title, cite the register entry referring to a missing deed. Ingest the deed under that ID with type deed. Cite it in a reviewed title record after checking extent. |
+| register | title_number, lender_id, other_entries | At registration cite an official_register document first. Compare ownership, rank and restrictions manually and use matched, disputed or unknown for other_entries. Record one comparison per title. |
+
+The report takes the union of security and registration titles and checks the expected single lender ID. Enter the complete schedule independently. An omitted title in both sources cannot be detected. Multi-lender, cash and non-registration routes require manual reconciliation. Post-completion evidence references must be physical document IDs. Keep distinct evidence for tax, notices and undertakings. Check the individual findings even when a later event has occurred.
+
+The supplied date evaluates the diary against the current matter. It does not reconstruct a historic snapshot. Replay saved revisions for historic views. Changes to cited evidence and selected structured inputs can make a decision stale. Recheck any uncited dependencies manually. Both outputs contain private internal material. Keep them in approved storage. There is no automated approval, external communication, funds release, filing or closure.
+
+Run the fictional ten-step purchase and CLI tests from the checkout with
+`PYTHONPATH=src python3.12 -m unittest discover -s tests -p test_matter_eval_vectors.py -v`.
+The example uses structured observations and a further fictional offer confirming the revised advance. It exercises adverse outcomes including a wrong lender on one title and missing closure evidence.

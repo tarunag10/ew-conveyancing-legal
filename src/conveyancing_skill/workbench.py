@@ -119,6 +119,16 @@ def build_parser():
         q.add_argument('input')
     for key in ('review','enquiries','deadlines','accounting','security-map','form-preflight'):
         q=sub.add_parser(key);q.add_argument('matter');q.add_argument('--output')
+    for name in ('transaction', 'record-transaction'):
+        q = sub.add_parser(name)
+        q.add_argument('matter')
+        q.add_argument('--profile', required=True)
+        if name == 'transaction':
+            q.add_argument('--as-of', required=True)
+            q.add_argument('--format', choices=('json', 'html'), default='json')
+            q.add_argument('--output')
+        else:
+            q.add_argument('--records', required=True)
     q=sub.add_parser('post-completion');q.add_argument('matter');q.add_argument('--as-of');q.add_argument('--output')
     q=sub.add_parser('requisitions');q.add_argument('matter');q.add_argument('--as-of');q.add_argument('--output')
     q=sub.add_parser('compare');q.add_argument('old_document');q.add_argument('new_document');q.add_argument('--output')
@@ -179,7 +189,19 @@ def main(argv=None):
                 if result['matter_errors'] or not result['audit'].get('valid'):result['status']='FAIL'
         else:
             m=read_matter(args.matter);lr=lender_data()
-            if action=='review': result=save_output(review(m,lr),args.output)
+            if action == 'transaction':
+                from .transaction import transaction, offline
+                report = transaction(m, args.profile, args.as_of, lr)
+                result = save_output(offline(report) if args.format == 'html' else report, args.output, args.format)
+            elif action == 'record-transaction':
+                from .transaction import record
+                expected = digest(m)
+                count = record(m, args.profile, read_json(args.records))
+                result = {'added': count}
+                if count:
+                    result['save'] = write_matter(args.matter, m, 'transaction_recorded',
+                                                  {'added': count}, expected_revision=expected)
+            elif action=='review': result=save_output(review(m,lr),args.output)
             elif action=='enquiries':
                 result=save_output(review(m,lr)['enquiries'],args.output)
             elif action=='deadlines':
