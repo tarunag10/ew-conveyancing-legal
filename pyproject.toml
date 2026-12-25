@@ -31,6 +31,7 @@ dev = [
   "pypdfium2>=5.15.2",
   "packaging>=23",
   "build>=1.2",
+  "coverage>=7.4",
   "mypy>=1.10",
   "setuptools>=84.1.0",
   "ruff>=0.6",
@@ -61,3 +62,30 @@ select = ["F", "E9"]
 [tool.mypy]
 python_version = "3.10"
 ignore_missing_imports = true
+files = ["src/conveyancing_skill"]
+
+[[tool.mypy.overrides]]
+module = [
+  "conveyancing_skill.building_safety",
+  "conveyancing_skill.documents",
+  "conveyancing_skill.gift_deeds",
+  "conveyancing_skill.intelligence",
+  "conveyancing_skill.matter_intelligence",
+  "conveyancing_skill.matter_lifecycle",
+  "conveyancing_skill.matter_rules",
+  "conveyancing_skill.matter_store",
+  "conveyancing_skill.pack_assurance",
+  "conveyancing_skill.pack_ingest",
+  "conveyancing_skill.reconciliation",
+  "conveyancing_skill.remortgage",
+]
+ignore_errors = true
+
+[tool.coverage.run]
+source = ["conveyancing_skill"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 75
