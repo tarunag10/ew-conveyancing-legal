@@ -14,6 +14,7 @@ from .matter_intelligence import ingest_into, compare_text_files
 from .matter_rules import review, deadlines, lender_lookup, AUTHORITIES, accounting
 from .matter_outputs import draft, export_handoff, html_dashboard, markdown_report, DRAFTS
 from .matter_lifecycle import security_map, requisitions, post_completion, form_preflight
+from . import __version__
 
 
 def read_json(path):
@@ -103,6 +104,7 @@ def obs_add(m:dict,field:str,value:str,document_id:str,locator:str)->dict:
 
 def build_parser():
     p=argparse.ArgumentParser(prog='conveyancing-workbench',description='Local solicitor-supervised conveyancing matter engine; NEVER signs, files, sends or releases funds.')
+    p.add_argument('--version',action='version',version=f'%(prog)s {__version__}')
     sub=p.add_subparsers(dest='command',required=True)
     q=sub.add_parser('init',help='Create a pseudonymous private matter JSON and chained audit')
     q.add_argument('file');q.add_argument('--matter-id',required=True);q.add_argument('--jurisdiction',required=True,choices=['England','Wales']);q.add_argument('--transaction-type',required=True)
@@ -297,7 +299,7 @@ def main(argv=None):
             else:raise MatterError('Unsupported command')
         print(json.dumps(result,indent=2,ensure_ascii=False,sort_keys=True))
         return 1 if isinstance(result,dict) and result.get('status')=='FAIL' else 0
-    except (MatterError,OSError,ValueError,TypeError,ImportError) as e:
+    except (MatterError,OSError,ValueError,TypeError,ImportError,AttributeError) as e:
         print(json.dumps({'status':'REFUSED_UNVERIFIED_OR_INVALID','error':str(e)},indent=2),file=sys.stderr)
         return 2
 

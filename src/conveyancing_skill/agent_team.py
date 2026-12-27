@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .engine import ROOT, LegalReviewRequired
+from . import __version__
 
 PREFIX = "knowledge/agents/"
 SPECIALISTS = (
@@ -417,6 +418,7 @@ def run_team(request, runner, *, approved_private_runtime=False, private_scopes=
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
     p = sub.add_parser("plan")

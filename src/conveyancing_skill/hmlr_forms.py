@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import re
 
 from .engine import load
+from . import __version__
 from .form_outputs import publish, safe_output
 from .hmlr_word import CHECK_TARGETS, TEXT_TARGETS, _INLINE_TARGETS, populate_word, tr1_word as tr1_word
 from .priority_search_dates import search_from_date_issue
@@ -87,6 +88,7 @@ def prepare(record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path, help="New JSON log path, or new bundle directory with --official-word")
     templates = parser.add_mutually_exclusive_group()

@@ -1,3 +1,12 @@
+## [Unreleased]
+
+- Report malformed registry, skill frontmatter, manifest and schema metadata as validation errors instead of raising on malformed entries.
+- Report non-object `financials.seller_adjustments` and `post_completion` records as structured workbench refusals.
+- Validate tax-estimate jurisdiction, boolean selector and date inputs with actionable messages before calculation.
+- Add `--version` to the CLI entry points and check boolean `care_of` in TR1 panel 6 validation.
+- Add deterministic CLI contract eval cases (`evals/cases/cli_core.json`, `tools/cli_evals.py`) and hardening regression tests.
+- Add pull request template, bug/feature issue templates, code of conduct, editorconfig and CI eval step.
+
 ## 0.6.10 — 9 December 2026
 
 - Validate OS1 panel 7 and OS2 panel 8 against evidenced register subsisting dates; add synthetic regressions.

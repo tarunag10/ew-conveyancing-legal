@@ -15,6 +15,8 @@ import re
 import sys
 from typing import Any
 
+from . import __version__
+
 VERSION = '0.5.4'
 REQUIRED_REPORT_SECTIONS = (
     'inventory', 'executive_summary', 'document_analysis', 'contract_schedule',
@@ -517,6 +519,7 @@ def validate(record: Any, source_root: Path | None = None) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     parser=argparse.ArgumentParser(description='Validate a documented legal pack review against pre-delivery completeness checks.')
+    parser.add_argument('--version',action='version',version=f'%(prog)s {__version__}')
     parser.add_argument('record', help='JSON evidence-linked review record in authorised private storage')
     parser.add_argument('--output',help='Optional JSON result output file in approved private storage')
     parser.add_argument('--source-root',help='Approved local directory containing original source files; verifies SHA-256 and duplicate integrity')

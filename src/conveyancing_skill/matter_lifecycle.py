@@ -1,6 +1,7 @@
 """Matter lifecycle views and quality checks. All deadlines are provisional and sources local."""
 from __future__ import annotations
 from .matter_rules import issue,deadlines,as_date,security_preflight
+from .matter_store import MatterError
 from .diary import requisition_date
 
 
@@ -48,11 +49,15 @@ def requisitions(m:dict,as_of:str|None=None)->dict:
 def post_completion(m:dict,as_of:str|None=None,lender:dict|None=None)->dict:
     dd=deadlines(m,lender);r=m.get('registration',{});s=m.get('specialist',{})
     values=m.get('post_completion',{})
+    if not isinstance(values,dict):
+        raise MatterError('post_completion must be an object')
     tasks=[]
     def entry(key,title,required=True,ref=None,due_key=None):
         if not required:return
         due=next((x['due_date'] for x in dd['deadlines'] if x['key']==due_key),None)
         saved=values.get(key,{})
+        if not isinstance(saved,dict):
+            raise MatterError(f'post_completion.{key} must be an object')
         status=saved.get('status','outstanding')
         if status in ('completed','accepted','registered') and not saved.get('external_evidence_ref'):
             status='claimed_done_without_external_evidence'
@@ -68,7 +73,8 @@ def post_completion(m:dict,as_of:str|None=None,lender:dict|None=None)->dict:
     entry('previous_charge','Discharge previous security/DS1/e-DS1 as applicable')
     entry('tax_certificate','Retain SDLT5/WRA evidence if reportable', bool(r.get('tax_return_required')))
     entry('company_charge','Companies House company charge filing and acceptance',bool(s.get('uk_company_or_llp_borrower')),due_key='mr01')
-    entry('notices','Leasehold/management/company notices and compliance documents',bool(s.get('leasehold',{}).get('applicable')))
+    entry('notices','Leasehold/management/company notices and compliance documents',
+          bool(isinstance(s.get('leasehold'),dict) and s['leasehold'].get('applicable')))
     entry('hmlr_requisitions','HMLR requisitions responded to and independently cleared',bool(r.get('requisitions')))
     entry('final_register','Final official copies compared to intended proprietor, charge, rank and restrictions')
     entry('report_to_lender','Final registered security and lender reporting')

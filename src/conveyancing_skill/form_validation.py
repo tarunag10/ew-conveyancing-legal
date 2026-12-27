@@ -38,6 +38,8 @@ def validate_tr1_panel6(addresses: Any) -> list[str]:
         if not isinstance(value, str) or not value.strip():
             errors.append(prefix + "must have a non-empty value.")
         if kind == "postal":
+            if "care_of" in address and type(address["care_of"]) is not bool:
+                errors.append(prefix + "care_of must be true or false.")
             postal_count += 1
         elif kind == "uk_dx" and address.get("uk_dx_confirmed") is not True:
             errors.append(prefix + "confirm that this is a UK DX box at a provider accepted by HM Land Registry.")
