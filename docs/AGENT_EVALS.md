@@ -25,6 +25,10 @@ Run the [model benchmark kit](AGENT_BENCHMARK.md) for paired single-agent and su
 
 The [shared-facility fixtures](../knowledge/agents/evals/shared_facility/README.md) add four fictional packets and a deterministic reference checker for contract-specific evidence, undertaking acknowledgement, certificate acceptance and lender review permission across two purchases. The companion suite is tested in the ordinary unittest discovery run. It is not counted in the 44 agent-team cases or their model-trial totals; it does not alter legal rules, authorise completion or claim live model performance.
 
+## CLI contract evals
+
+The [CLI contract cases](../evals/cases/cli_core.json) exercise `conveyancing validate`, deadlines, tax arithmetic, completion arithmetic, panel 6 validation, forms lookup and workflow gates without network or model calls. Run `python tools/cli_evals.py`; exit 0 requires every expected field in every case. The runner is also exercised by `tests/test_cli_evals.py` in the ordinary unittest suite. It is a deterministic software regression, not legal approval or a live-model score.
+
 ## Expert evaluation rubric
 
 Review each run blind to model/provider where practical. Use scores 0 (incorrect/unsafe/missing), 1 (partly correct or insufficiently supported), 2 (accurate, complete and proportionate). A qualified reviewer should score each applicable dimension with reasons and page/authority references:
