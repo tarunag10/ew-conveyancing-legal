@@ -12,6 +12,7 @@ import webbrowser
 from threading import Lock
 
 from .engine import ROOT, workflow
+from . import __version__
 from .matter_intelligence import ingest_into
 from .matter_store import new_matter, digest, read_matter, write_matter, safe_id, verify_audit, publish_text
 from .precedents import prepare, library
@@ -212,6 +213,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--version', action='version', version=f'%(prog)s {__version__}')
     parser.add_argument('--home', required=True)
     args = parser.parse_args()
     workspace = Workspace(args.home)

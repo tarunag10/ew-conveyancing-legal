@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 
 from .pack_assurance import file_digest
+from . import __version__
 
 SUPPORTED={'.pdf','.doc','.docx','.txt','.png','.jpg','.jpeg','.tif','.tiff','.xlsx','.xls','.odt'}
 
@@ -63,6 +64,7 @@ def inventory_directory(folder: Path) -> dict:
 
 def main(argv: list[str] | None=None) -> int:
     parser=argparse.ArgumentParser(description='Read-only SHA-256 and optional PDF page inventory; does not review original legal documents.')
+    parser.add_argument('--version',action='version',version=f'%(prog)s {__version__}')
     parser.add_argument('source_dir',help='Approved private local directory containing source documents')
     parser.add_argument('--output',required=True,help='JSON inventory path outside the source directory')
     args=parser.parse_args(argv)

@@ -6,6 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .form_outputs import publish, safe_output
+from . import __version__
 
 WORD_URL = "https://assets.publishing.service.gov.uk/media/6afc4dc3bbb9d6dfe1745bd7/AP1__2026-11-23_.doc"
 WORD_SHA256 = "2ddd3de16dd70b5192767d89cf55a2dede0c149e9271cd0545ffbe3f58219521"
@@ -288,6 +289,7 @@ def prepare(record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("record", type=Path)
     parser.add_argument("output", type=Path, help="New JSON log path, or new bundle directory with --official-word")
     parser.add_argument("--official-word", type=Path, help="Optional genuine HMLR AP1 .doc")
