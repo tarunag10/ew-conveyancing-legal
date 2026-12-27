@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from datetime import date
@@ -12,6 +13,68 @@ from .source_watch import watch
 from .form_validation import validate_tr1_panel6
 
 
+def _skill_errors(root: Path) -> list[str]:
+    errors = []
+    names: dict[str, str] = {}
+    for path in sorted((root / 'skills').glob('*/SKILL.md')):
+        rel = path.relative_to(root).as_posix()
+        text = path.read_text(encoding='utf-8')
+        if not text.startswith('---\n'):
+            errors.append(f'Skill frontmatter missing: {rel}')
+            continue
+        end = text.find('\n---', 4)
+        front = text[4:end] if end != -1 else ''
+        fields = {}
+        for line in front.splitlines():
+            if ':' in line and not line.startswith((' ', '\t', '-')):
+                key, value = line.split(':', 1)
+                fields[key.strip()] = value.strip()
+        name = fields.get('name', '').strip('"\'')
+        description = fields.get('description', '').strip('"\'')
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', name):
+            errors.append(f'Invalid skill name: {rel}')
+        if not description:
+            errors.append(f'Missing skill description: {rel}')
+        elif len(description) > 1024:
+            errors.append(f'Skill description too long: {rel}')
+        if name and name in names:
+            errors.append(f'Duplicate skill name: {name}')
+        names[name] = rel
+    return errors
+
+
+def _manifest_errors(root: Path) -> list[str]:
+    errors = []
+    for rel in ('plugin.json', '.codex-plugin/plugin.json', '.claude-plugin/plugin.json',
+                '.cursor-plugin/plugin.json', 'gemini-extension.json'):
+        path = root / rel
+        if not path.is_file():
+            if rel == 'plugin.json':
+                errors.append(f'Manifest missing: {rel}')
+            continue
+        try:
+            data = json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            errors.append(f'Manifest is not valid JSON: {rel}')
+            continue
+        if not isinstance(data, dict) or data.get('version') != __version__:
+            errors.append(f'Manifest version differs from runtime version: {rel}')
+    return errors
+
+
+def _schema_errors(root: Path) -> list[str]:
+    errors = []
+    for path in sorted((root / 'schemas').glob('*.json')):
+        try:
+            schema = json.loads(path.read_text(encoding='utf-8'))
+        except ValueError:
+            errors.append(f'Invalid schema JSON: {path.name}')
+            continue
+        if not isinstance(schema, dict) or not str(schema.get('$schema', '')).startswith('https://json-schema.org/'):
+            errors.append(f'Schema $schema missing: {path.name}')
+    return errors
+
+
 def validate() -> dict:
     errors=[]; warnings=[]
     expected=['SKILL.md','core/OPERATING_STANDARD.md','core/EVIDENCE_AND_RISK.md','core/SOURCE_POLICY.md','knowledge/forms/catalogue.json','knowledge/forms/TR1_PANEL6_VALIDATION.json','knowledge/legislation/source-index.json','knowledge/legislation/rules.json','knowledge/legislation/tax-rates.json','knowledge/workflows/stages.json','knowledge/workflows/profiles.json','plugin.json','skills/conveyancing-legal/SKILL.md','README.md','docs/VALIDATION_AND_LIMITATIONS.md']
@@ -19,58 +82,90 @@ def validate() -> dict:
         path=ROOT/s
         if not path.is_file() or not path.stat().st_size:errors.append(f'Missing or empty: {s}')
     f=load('knowledge/forms/catalogue.json'); sources=load('knowledge/legislation/source-index.json');rules=load('knowledge/legislation/rules.json');stages=load('knowledge/workflows/stages.json');profiles=load('knowledge/workflows/profiles.json')
-    src_ids=[s['id'] for s in sources]
-    if len(src_ids)!=len(set(src_ids)):errors.append('Duplicate source IDs')
+    src_ids=[s.get('id') for s in sources]
+    if any(not isinstance(x,str) or not x for x in src_ids):errors.append('Source without an ID')
+    if len(src_ids)!=len(set(map(str,src_ids))):errors.append('Duplicate source IDs')
     for s in sources:
-        if not s.get('url','').startswith('https://'):errors.append(f'Non-HTTPS source: {s["id"]}')
+        sid=s.get('id')
+        url=s.get('url')
+        if not isinstance(url,str) or not url.startswith('https://'):errors.append(f'Non-HTTPS source: {sid}')
         for prop in ('authority_type','jurisdiction','last_verified_date','verification_status','scope_note'):
-            if not s.get(prop): errors.append(f'Incomplete source {s["id"]}: {prop}')
-        try:date.fromisoformat(s['last_verified_date'])
-        except ValueError:errors.append(f'Invalid source date: {s["id"]}')
+            if not s.get(prop): errors.append(f'Incomplete source {sid}: {prop}')
+        verified=s.get('last_verified_date')
+        if verified:
+            try:date.fromisoformat(verified)
+            except (TypeError,ValueError):errors.append(f'Invalid source date: {sid}')
     today=date.today().isoformat()
-    stale=[s['id'] for s in sources if s.get('review_by') and s['review_by'] < today]
+    stale=[str(s.get('id')) for s in sources if isinstance(s.get('review_by'),str) and s['review_by'] < today]
     if stale:warnings.append('Source review dates have passed: '+', '.join(stale))
     warnings.append('Registry validation checks structure only; no live legal-source or form-binary verification performed')
     tax=load('knowledge/legislation/tax-rates.json')
-    if tax.get('review_reminder_date','9999-12-31') < today:
+    reminder=tax.get('review_reminder_date') if isinstance(tax,dict) else None
+    if isinstance(reminder,str) and reminder < today:
         warnings.append('Tax snapshot review reminder has passed; confirm applicable rates before reliance')
-    codes=[x['code'] for x in f]
-    if len(codes)!=len(set(codes)):errors.append('Duplicate form codes')
+    codes=[x.get('code') for x in f]
+    if len(codes)!=len(set(map(str,codes))):errors.append('Duplicate form codes')
     for x in f:
+        code=x.get('code')
         for prop in ('code','official_title','issuer','purpose','official_catalogue_url','status'):
-            if not x.get(prop):errors.append(f'Incomplete form {x.get("code")}: {prop}')
-        if x['status'] not in ('edition_or_provenance_requires_verification','pending_verification') and not x.get('publisher_date_last_checked'):
-            errors.append(f'Publisher listing date missing for claimed-checked form: {x["code"]}')
-        if x['file_revision_verified'] and not x['official_download_link']:
-            errors.append(f'Claimed verified version without binary link: {x["code"]}')
+            if not x.get(prop):errors.append(f'Incomplete form {code}: {prop}')
+        for prop in ('file_revision_verified','official_download_link','publisher_date_last_checked'):
+            if prop not in x:errors.append(f'Incomplete form {code}: {prop}')
+        if x.get('status') not in ('edition_or_provenance_requires_verification','pending_verification') and not x.get('publisher_date_last_checked'):
+            errors.append(f'Publisher listing date missing for claimed-checked form: {code}')
+        if x.get('file_revision_verified') and not x.get('official_download_link'):
+            errors.append(f'Claimed verified version without binary link: {code}')
+    rule_ids=[r.get('id') for r in rules]
+    if any(not isinstance(x,str) or not x for x in rule_ids):errors.append('Rule without an ID')
+    if len(rule_ids)!=len(set(map(str,rule_ids))):errors.append('Duplicate rule IDs')
     for r in rules:
+        rid=r.get('id')
         for prop in ('id','authority_type','jurisdiction','effective_date','last_verified_date','verification_status'):
-            if prop not in r:errors.append(f'Rule missing field: {r.get("id")}: {prop}')
+            if prop not in r:errors.append(f'Rule missing field: {rid}: {prop}')
         for ref in [r.get('source_id')] if r.get('source_id') else []:
-            if ref not in src_ids:errors.append(f'Rule {r["id"]} references unknown source {ref}')
-    pids=[p['id'] for p in profiles]
-    if len(pids)!=len(set(pids)):errors.append('Duplicate profiles')
-    stids=[x['id'] for x in stages]
-    if len(stids)!=len(set(stids)):errors.append('Duplicate stage IDs')
+            if ref not in src_ids:errors.append(f'Rule {rid} references unknown source {ref}')
+    pids=[p.get('id') for p in profiles]
+    if len(pids)!=len(set(map(str,pids))):errors.append('Duplicate profiles')
+    stids=[x.get('id') for x in stages]
+    if len(stids)!=len(set(map(str,stids))):errors.append('Duplicate stage IDs')
     for profile in profiles:
-        for stage in profile.get('additional_stages',[]):
-            if stage not in stids:warnings.append(f'Profile {profile["id"]} has external stage: {stage}')
-        for stage_id, override in profile.get('stage_overrides', {}).items():
+        pid=profile.get('id')
+        extra=profile.get('additional_stages',[])
+        if not isinstance(extra,list):
+            errors.append(f'Invalid additional stages: {pid}')
+        else:
+            for stage in extra:
+                if stage not in stids:warnings.append(f'Profile {pid} has external stage: {stage}')
+        overrides=profile.get('stage_overrides', {})
+        if not isinstance(overrides, dict):
+            errors.append(f'Invalid stage overrides: {pid}')
+            continue
+        for stage_id, override in overrides.items():
             if stage_id not in stids:
-                errors.append(f'Unknown override stage: {profile["id"]}: {stage_id}')
+                errors.append(f'Unknown override stage: {pid}: {stage_id}')
                 continue
             base_stage = stages[stids.index(stage_id)]
+            if not isinstance(override, dict):
+                errors.append(f'Invalid stage override: {pid}: {stage_id}')
+                continue
             for field, value in override.items():
-                if field not in WORKFLOW_OVERRIDE_FIELDS or type(value) is not type(base_stage[field]):
-                    errors.append(f'Invalid stage override: {profile["id"]}: {stage_id}: {field}')
-            if any(dep not in stids for dep in override.get('dependencies', [])):
-                errors.append(f'Unknown override dependency: {profile["id"]}: {stage_id}')
+                if (field not in WORKFLOW_OVERRIDE_FIELDS or not isinstance(base_stage, dict)
+                        or field not in base_stage or type(value) is not type(base_stage[field])):
+                    errors.append(f'Invalid stage override: {pid}: {stage_id}: {field}')
+            deps=override.get('dependencies', [])
+            if not isinstance(deps, list) or any(dep not in stids for dep in deps):
+                errors.append(f'Unknown override dependency: {pid}: {stage_id}')
     for s in stages:
-        if not s.get('expected_outputs'):errors.append(f'Stage has no expected outputs: {s["id"]}')
-        for dep in s['dependencies']:
-            if dep not in stids:errors.append(f'Unknown stage dependency: {s["id"]}: {dep}')
-        if s['default_status']!='outstanding':errors.append(f'Unproven stage is marked complete: {s["id"]}')
-    raw=(ROOT/'SKILL.md').read_text(encoding='utf-8')
+        sid=s.get('id')
+        if not s.get('expected_outputs'):errors.append(f'Stage has no expected outputs: {sid}')
+        deps=s.get('dependencies', [])
+        if not isinstance(deps, list):
+            errors.append(f'Stage dependencies must be a list: {sid}')
+        else:
+            for dep in deps:
+                if dep not in stids:errors.append(f'Unknown stage dependency: {sid}: {dep}')
+        if s.get('default_status')!='outstanding':errors.append(f'Unproven stage is marked complete: {sid}')
+    raw=(ROOT/'SKILL.md').read_text(encoding='utf-8') if (ROOT/'SKILL.md').is_file() else ''
     if not raw.startswith('---\n') or '\nname: conveyancing-legal\n' not in raw:errors.append('Canonical SKILL.md frontmatter invalid')
     for rel, up in [('.agents/skills/conveyancing-legal/SKILL.md','../../../SKILL.md'),('.claude/skills/conveyancing-legal/SKILL.md','../../../SKILL.md'),('.gemini/skills/conveyancing-legal/SKILL.md','../../../SKILL.md'),('skills/conveyancing-legal/SKILL.md','../../SKILL.md')]:
         path=ROOT/rel
@@ -83,6 +178,9 @@ def validate() -> dict:
     if not plugin.get('$schema','').startswith('https://agent-plugins.org/'):
         errors.append('Portable plugin manifest schema missing')
     if not (ROOT/'skills/setup/SKILL.md').is_file():errors.append('OpenAI onboarding skill missing')
+    errors.extend(_skill_errors(ROOT))
+    errors.extend(_manifest_errors(ROOT))
+    errors.extend(_schema_errors(ROOT))
     if any(x.get('file_revision_verified') for x in f):warnings.append('Some forms marked verified; confirm binary hashes and licensing manually')
     if not errors:
         warnings.append('Automated validation does not verify individual legal propositions, signed originals, lender Part 2 or actual form file revisions')
@@ -91,6 +189,7 @@ def validate() -> dict:
 
 def main(argv=None):
     parser=argparse.ArgumentParser(prog='conveyancing',description='Evidence-gated England & Wales conveyancing tools; not legal sign-off')
+    parser.add_argument('--version',action='version',version=f'%(prog)s {__version__}')
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
     p=sub.add_parser('validate-tr1-panel6');p.add_argument('file',help='JSON object with an addresses array for one transferee')

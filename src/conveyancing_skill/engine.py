@@ -97,6 +97,8 @@ def _cpse_lookup_records():
 
 
 def forms(query: str):
+    if not isinstance(query, str):
+        raise LegalReviewRequired('Form query must be text')
     q = query.casefold().strip()
     # Replace the historical CPSE catalogue rows in lookups without changing the base
     # reference registry used to validate versioned inventory counts.
@@ -162,8 +164,15 @@ def tax_estimate(jurisdiction: str, price, as_of: str, additional=False, *, ackn
         raise LegalReviewRequired('Must explicitly acknowledge this is a simple residential illustrative case')
     if complexity_flags:
         raise LegalReviewRequired('Complex tax issue requires specialist review: '+', '.join(complexity_flags))
+    if not isinstance(jurisdiction, str) or not jurisdiction.strip():
+        raise LegalReviewRequired('Jurisdiction must be text: england or wales')
+    if type(additional) is not bool:
+        raise LegalReviewRequired('Additional-property arithmetic selector must be an explicit boolean')
+    try:
+        d = date.fromisoformat(as_of)
+    except (TypeError, ValueError) as exc:
+        raise LegalReviewRequired('Requested date (--as-of) must be YYYY-MM-DD') from exc
     data=load('knowledge/legislation/tax-rates.json')
-    d=date.fromisoformat(as_of)
     review_reminder=data.get('review_reminder_date')
     verified_date=data.get('last_verified_date')
     verification_notes=[]
@@ -182,8 +191,6 @@ def tax_estimate(jurisdiction: str, price, as_of: str, additional=False, *, ackn
     if d<date.fromisoformat(rate['effective_from']):
         verification_notes.append(f'Requested date predates the available rate schedule effective {rate["effective_from"]}; this illustration may not represent tax due. Check the historical schedule.')
     verification_notes.append('Check effective date, contract exchange and transitional provisions, eligibility, chargeable consideration, reliefs and the applicable official schedule; bands alone do not establish liability.')
-    if type(additional) is not bool:
-        raise LegalReviewRequired('Additional-property arithmetic selector must be an explicit boolean')
     if additional:
         verification_notes.append('Higher-rate eligibility and any relevant transaction threshold must be checked separately; the selected flag does not establish that higher rates apply.')
     value=money(price)
