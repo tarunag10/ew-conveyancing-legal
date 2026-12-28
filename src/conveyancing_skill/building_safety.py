@@ -6,6 +6,8 @@ from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
+from . import __version__
+
 QUALIFYING_DATE = date(2022, 2, 14)
 SOURCE = 'https://www.legislation.gov.uk/uksi/2022/859/regulation/6'
 DISCLAIMER = ('PROVISIONAL: mechanical calculations and evidence prompts only. Confirm operative England law, '
@@ -267,6 +269,7 @@ def preflight(data):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description='England building safety certificate preflight, no legal sign-off')
+    p.add_argument('--version',action='version',version=f'%(prog)s {__version__}')
     p.add_argument('input', help='private JSON record; no network')
     p.add_argument('--output', help='optional approved private output path')
     args=p.parse_args(argv)

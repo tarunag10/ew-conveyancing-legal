@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a software defect in the CLI, validators, workbench, tests or packaging.
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Include the command, input shape and observed output. Use fictional data only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should the deterministic tool have returned or refused?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands, Python version and optional extras installed.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `conveyancing --version` or the commit SHA.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Screenshots, logs or legal-source links. Do not include client or confidential material.
+    validations:
+      required: false

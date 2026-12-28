@@ -8,3 +8,13 @@
 - The `fill-docx` feature only changes allowlisted same-run placeholders; do not attempt to process live protected statutory forms, macros, tracked changes or confidential certificates without separate file review and explicit instructions.
 - Live lender compliance, ILA and AML require qualified solicitors, internal controls and firm-approved records. Never give legal sign-off to an automated heuristic.
 - Security issues should be raised privately to project maintainers rather than with live client examples in a public issue tracker.
+
+## Reporting a vulnerability
+
+Open a private GitHub security advisory (or contact a maintainer privately) with
+the affected version (`conveyancing --version`), the command or module, minimal
+synthetic input and the observed output. Include a synthetic example only. Do
+not paste client, lender or privileged material into a public issue. Scope
+includes the offline CLI, validators, document workers, path/publication
+handling, schema checks and packaging. Automated checks never constitute legal
+approval; security fixes are reported separately from legal-source review.

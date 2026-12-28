@@ -314,11 +314,16 @@ def accounting(m:dict)->dict:
 
 def _aggregate_accounting(m:dict)->dict:
     f=m.get('financials',{})
+    if not isinstance(f,dict):
+        raise MatterError('financials must be an object')
     required=['purchase_price','deposit_paid','seller_balance_stated','lender_net_advance','client_funds_confirmed','costs_and_disbursements','tax_and_filing']
     missing=[k for k in required if f.get(k) is None]
     if missing:return {'state':'insufficient_data','missing':missing,'approved_for_funds_release':False}
     vals={k:money(f[k],k) for k in required}
-    adj=sum((money(x.get('amount'),'adjustment') for x in f.get('seller_adjustments',[])),Decimal('0'))
+    adjustments=f.get('seller_adjustments',[])
+    if not isinstance(adjustments,list) or any(not isinstance(x,dict) or 'amount' not in x for x in adjustments):
+        raise MatterError('seller_adjustments must be a list of objects with an amount')
+    adj=sum((money(x.get('amount'),'adjustment') for x in adjustments),Decimal('0'))
     expected=vals['purchase_price']-vals['deposit_paid']+adj
     total_need=vals['seller_balance_stated']+vals['costs_and_disbursements']+vals['tax_and_filing']
     total_source=vals['lender_net_advance']+vals['client_funds_confirmed']

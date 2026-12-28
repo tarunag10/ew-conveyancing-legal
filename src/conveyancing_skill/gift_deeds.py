@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from .engine import ROOT, LegalReviewRequired
+from . import __version__
 
 TEMPLATE = ROOT / 'templates' / 'DEED_OF_GIFT_TEMPLATE.docx'
 DOTTED_SHORT = '.' * 39
@@ -289,6 +290,7 @@ def generate_gift_deeds(payload: dict, output_dir: str | Path, template: str | P
 
 def main(argv=None) -> int:
     parser=argparse.ArgumentParser(description='Produce individual draft Deeds of Gift from confidential JSON, for supervised English/Welsh property work only')
+    parser.add_argument('--version',action='version',version=f'%(prog)s {__version__}')
     parser.add_argument('--input',required=True,help='Path to local private JSON instructions')
     parser.add_argument('--output-dir',required=True,help='Output folder (new filenames only; no overwrites)')
     parser.add_argument('--review-out',help='Optional JSON review report path (must not already exist)')

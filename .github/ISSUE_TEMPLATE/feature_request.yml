@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an improvement to the offline CLI, evidence workbench, skills or documentation.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: Which supervised conveyancing workflow or tool gap should be addressed?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe inputs, outputs and how the evidence audit remains preserved.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Jurisdiction, affected modules and evidence
+      description: England/Wales extent, affected skills or stages, authority links and any countersign-off needs.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: Preference for standard library and deterministic offline behaviour
+          required: false
+        - label: No automatic legal sign-off, filing, exchange, service or funds release
+          required: false

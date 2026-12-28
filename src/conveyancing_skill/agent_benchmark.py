@@ -242,6 +242,7 @@ def write_line(stream, value):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--provider", choices=("mock", *KEYS), default="mock")
     parser.add_argument("--model")
     parser.add_argument("--case", action="append", dest="case_ids")

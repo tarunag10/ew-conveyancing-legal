@@ -44,6 +44,7 @@ jobs:
       - run: python -m pip install --upgrade pip 'setuptools>=84.1.0'
       - run: python -m pip install -e '.[documents,dev]'
       - run: ruff check src tools tests
+      - run: PYTHONPATH=src python tools/cli_evals.py
       - run: mypy src/conveyancing_skill tools/check_release_docs.py tools/package_release.py
 
   audit:

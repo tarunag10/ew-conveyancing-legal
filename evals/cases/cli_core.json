@@ -1,0 +1,109 @@
+{
+  "description": "Deterministic CLI contract regression cases. All facts and dates are fictional; no network or model calls.",
+  "cases": [
+    {
+      "id": "validate-current-registries",
+      "command": ["validate"],
+      "expect": {"status": "PASS", "version": "0.6.10"}
+    },
+    {
+      "id": "deadline-sdlt-14-calendar-days",
+      "command": ["deadline", "sdlt", "2026-12-01"],
+      "expect": {"due_date": "2026-12-15", "day_type": "calendar", "status": "provisional_requires_case_check"}
+    },
+    {
+      "id": "deadline-ltt-30-calendar-days",
+      "command": ["deadline", "ltt", "2026-12-01"],
+      "expect": {"due_date": "2026-12-31", "day_type": "calendar"}
+    },
+    {
+      "id": "deadline-mr01-21-calendar-days",
+      "command": ["deadline", "mr01", "2026-12-01"],
+      "expect": {"due_date": "2026-12-22", "day_type": "calendar"}
+    },
+    {
+      "id": "deadline-os1-without-calendar-is-unresolved",
+      "command": ["deadline", "os1", "2026-12-01"],
+      "expect": {"due_date": null, "status": "unresolved", "reason": "calendar_missing"}
+    },
+    {
+      "id": "deadline-os2-working-days-with-labelled-calendar",
+      "command": ["deadline", "os2", "2026-12-01", "--holidays", "{input}"],
+      "input": {
+        "region": "england-and-wales",
+        "version": "eval-2026-12-01",
+        "source": "https://www.gov.uk/bank-holidays",
+        "verified_on": "2026-12-01",
+        "from": "2026-01-01",
+        "through": "2027-12-31",
+        "holidays": ["2026-12-25", "2026-12-28"]
+      },
+      "expect": {"due_date": "2027-01-14", "status": "provisional_requires_case_check", "unit": "working_days"}
+    },
+    {
+      "id": "tax-estimate-england-standard-300000",
+      "command": ["tax-estimate", "--jurisdiction", "england", "--price", "300000", "--as-of", "2026-12-04", "--acknowledge-simple"],
+      "expect": {"tax": "5000.00", "regime": "england-standard", "jurisdiction": "england"}
+    },
+    {
+      "id": "tax-estimate-wales-standard-300000",
+      "command": ["tax-estimate", "--jurisdiction", "wales", "--price", "300000", "--as-of", "2026-12-04", "--acknowledge-simple"],
+      "expect": {"tax": "4500.00", "regime": "wales-standard", "jurisdiction": "wales"}
+    },
+    {
+      "id": "tax-estimate-requires-acknowledgement",
+      "command": ["tax-estimate", "--jurisdiction", "england", "--price", "300000", "--as-of", "2026-12-04"],
+      "stream": "stderr",
+      "exit": 2,
+      "expect": {"status": "REFUSED_UNVERIFIED_OR_INVALID"}
+    },
+    {
+      "id": "tax-estimate-refuses-invalid-date",
+      "command": ["tax-estimate", "--jurisdiction", "england", "--price", "300000", "--as-of", "2026-12-32", "--acknowledge-simple"],
+      "stream": "stderr",
+      "exit": 2,
+      "expect": {"status": "REFUSED_UNVERIFIED_OR_INVALID"}
+    },
+    {
+      "id": "completion-buyer-statement-balanced",
+      "command": ["completion", "{input}"],
+      "input": {
+        "side": "buyer",
+        "purchase_price": "100000",
+        "deposit_paid": "10000",
+        "cleared_client_funds": "90000",
+        "cleared_lender_funds": "0"
+      },
+      "expect": {"balance_due_to_seller": "90000.00", "total_required_at_completion": "90000.00", "surplus_or_shortfall": "0.00", "ready_to_send_funds": false}
+    },
+    {
+      "id": "review-structured-matter-has-no-automated-signoff",
+      "command": ["review", "{input}"],
+      "input": {"matter_id": "EVAL-1", "jurisdiction": "England", "documents": []},
+      "expect": {"completion_readiness": "NOT ASSESSED / NO AUTOMATED SIGN-OFF", "observed_document_count": 0, "completion_blockers": []}
+    },
+    {
+      "id": "tr1-panel6-postal-address-passes",
+      "command": ["validate-tr1-panel6", "{input}"],
+      "input": {"addresses": [{"type": "postal", "value": "1 High Street, London, N1 1AA"}]},
+      "expect": {"status": "PASS"}
+    },
+    {
+      "id": "tr1-panel6-email-only-needs-postal",
+      "command": ["validate-tr1-panel6", "{input}"],
+      "input": {"addresses": [{"type": "email", "value": "person@example.test"}]},
+      "exit": 1,
+      "expect": {"status": "FAIL"}
+    },
+    {
+      "id": "forms-lookup-tr1",
+      "command": ["forms", "TR1"],
+      "expect": {"0.code": "TR1", "0.file_revision_verified": true}
+    },
+    {
+      "id": "workflow-seller-profile-keeps-gates-outstanding",
+      "command": ["workflow", "registered-freehold-sale"],
+      "expect": {"profile.id": "registered-freehold-sale", "approval_state": "none; all evidence gates remain outstanding"}
+    }
+  ]
+}
